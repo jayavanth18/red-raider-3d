@@ -1,0 +1,4 @@
+{
+  "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), description, website. Leave this file empty ({}) to use OSM only. Example: \"w77612531\": {\"floors\": 4, \"source\": \"https://...\", \"verified\": \"2026-11-27\"}",
+  "buildings": {}
+}

@@ -1,0 +1,10 @@
+{
+  "_doc": "Dated notices shown in the app only while 'from'..'to' (inclusive, local date) contains today. Each must cite its official source. Add the next semester's breaks here.",
+  "dining": [
+    {"from": "2026-11-23", "to": "2026-11-25", "text": "Thanksgiving week: adjusted dining hours (some locations closed or closing early).", "url": "https://www.depts.ttu.edu/hospitality/Dining-Hours-Temporary.php"},
+    {"from": "2026-11-26", "to": "2026-11-29", "text": "All Hospitality Services dining locations are closed for Thanksgiving (Nov 26–29). Regular hours resume Nov 30.", "url": "https://www.depts.ttu.edu/hospitality/Dining-Hours-Temporary.php"},
+    {"from": "2026-12-03", "to": "2026-12-11", "text": "Fall finals: special dining hours Dec 3–11; from Dec 10 only a few Student Union outlets are open. Check the official finals schedule.", "url": "https://www.depts.ttu.edu/hospitality/Dining-Hours-Temporary.php"},
+    {"from": "2026-12-12", "to": "2026-12-13", "text": "All dining locations are closed for Fall Commencement (Dec 12–13). Winter interim hours start Dec 13.", "url": "https://www.depts.ttu.edu/hospitality/Dining-Hours-Temporary.php"},
+    {"from": "2026-12-14", "to": "2027-01-15", "text": "Winter interim: the regular weekly hours shown here may not apply. Check Hospitality Services for interim hours.", "url": "https://www.depts.ttu.edu/hospitality/"}
+  ]
+}

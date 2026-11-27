@@ -1,0 +1,50 @@
+{
+  "_doc": "Height model used by scripts/build_campus.py. Edit values here; no code changes needed. Priority: curated measured height > OSM height tag > floors x floor_height (curated floors, then OSM building:levels) > category placeholder.",
+  "floor_height_m": {
+    "default": 4.0,
+    "residence": 3.3,
+    "offcampus_housing": 3.2,
+    "context": 3.2,
+    "parking": 3.2,
+    "athletics": 5.0
+  },
+  "roof_allowance_m": 1.0,
+  "placeholder": {
+    "_doc": "Used only when there is no height or floor data. floors are chosen by footprint area (m2) thresholds; result is labelled 'placeholder'.",
+    "campus": [
+      {"max_area": 150, "floors": 1},
+      {"max_area": 600, "floors": 1.5},
+      {"max_area": 2500, "floors": 2.5},
+      {"max_area": 8000, "floors": 3},
+      {"max_area": 1e12, "floors": 3.5}
+    ],
+    "residence": [
+      {"max_area": 800, "floors": 3},
+      {"max_area": 1e12, "floors": 4}
+    ],
+    "athletics": [
+      {"max_area": 1500, "floors": 1.5},
+      {"max_area": 1e12, "floors": 3}
+    ],
+    "research": [
+      {"max_area": 400, "floors": 1},
+      {"max_area": 1e12, "floors": 1.5}
+    ],
+    "services": [
+      {"max_area": 400, "floors": 1},
+      {"max_area": 1e12, "floors": 2}
+    ],
+    "offcampus_housing": [
+      {"max_area": 400, "floors": 2},
+      {"max_area": 1e12, "floors": 3}
+    ],
+    "context_house": [
+      {"max_area": 1e12, "floors": 1.2}
+    ],
+    "context": [
+      {"max_area": 300, "floors": 1.2},
+      {"max_area": 3000, "floors": 1.6},
+      {"max_area": 1e12, "floors": 2}
+    ]
+  }
+}

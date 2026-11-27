@@ -1,0 +1,27 @@
+[out:json][timeout:300][bbox:33.560,-101.915,33.606,-101.835];
+(
+  nwr["amenity"="university"];
+  nwr["amenity"="college"];
+  way["building"];
+  relation["building"];
+  way["building:part"];
+  way["highway"];
+  nwr["landuse"];
+  nwr["leisure"];
+  nwr["natural"];
+  nwr["amenity"="parking"];
+  nwr["water"];
+  nwr["waterway"];
+  node["natural"="tree"];
+  nwr["amenity"]["name"];
+  nwr["shop"]["name"];
+  nwr["tourism"]["name"];
+  nwr["sport"]["name"];
+  nwr["historic"]["name"];
+  nwr["entrance"];
+  nwr["public_transport"];
+  nwr["highway"="bus_stop"];
+  way["railway"];
+  way["barrier"="wall"];
+);
+out geom qt;

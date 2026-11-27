@@ -1,0 +1,433 @@
+import * as maplibregl from 'maplibre-gl';
+import type { ExpressionSpecification, GeoJSONSource, LngLatBoundsLike, MapGeoJSONFeature } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre 6 ships its web worker as a separate ES module. scripts/copy-maplibre-worker.mjs copies it to
+// public/vendor (run automatically before dev/build) so it is served byte-for-byte.
+maplibregl.setWorkerUrl(`${import.meta.env.BASE_URL}vendor/maplibre-gl-worker.mjs`);
+import { baseStyle, CATEGORY_STYLE, SCARLET } from './style';
+import type { Category, LngLat, Selection } from '../lib/types';
+
+export const CAMPUS_CENTER: LngLat = [-101.8775, 33.5845];
+export const MAX_BOUNDS: LngLatBoundsLike = [[-101.99, 33.50], [-101.78, 33.66]];
+
+const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
+
+export interface DiningGroup { building: string; lonlat: LngLat; title: string; count: number; outlets: { id: string; name: string; initials: string; category: string }[] }
+
+export interface PlanDrawing {
+  walk: LngLat[][];
+  rides: { coords: LngLat[]; color: string }[];
+  points: { lonlat: LngLat; kind: 'origin' | 'destination' | 'board' | 'alight' | 'transfer'; label?: string }[];
+}
+
+type Handler = (sel: Selection | null) => void;
+
+export class CampusMap {
+  readonly map: maplibregl.Map;
+  private ready: Promise<void>;
+  private selectedBuilding: string | null = null;
+  private hoverBuilding: string | null = null;
+  private diningMarkers: maplibregl.Marker[] = [];
+  private pinMarker: maplibregl.Marker | null = null;
+  private is3D = true;
+  onSelect: Handler = () => {};
+  onReady: () => void = () => {};
+  onRendered: () => void = () => {};
+
+  constructor(container: HTMLElement) {
+    this.map = new maplibregl.Map({
+      container,
+      style: baseStyle(),
+      center: CAMPUS_CENTER,
+      zoom: 15.6,
+      pitch: 58,
+      bearing: -28,
+      maxPitch: 75,
+      minZoom: 12,
+      maxZoom: 20,
+      maxBounds: MAX_BOUNDS,
+      attributionControl: false,
+      canvasContextAttributes: { antialias: true },
+    } as maplibregl.MapOptions);
+    this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+    this.map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
+    this.map.addControl(new maplibregl.AttributionControl({
+      compact: true,
+      // OpenFreeMap's TileJSON already supplies "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
+      // our own campus layers are OSM-derived too, so name the licence explicitly once.
+      customAttribution: [
+        'Campus data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)',
+        'Schedules: Citibus GTFS',
+        'Dining/housing info: Texas Tech University',
+      ],
+    }), 'bottom-right');
+    this.ready = new Promise((res) => this.map.on('load', () => res()));
+  }
+
+  whenReady() { return this.ready; }
+
+  async addData(base: string) {
+    await this.ready;
+    const m = this.map;
+    const src = (id: string, file: string, extra: Record<string, unknown> = {}) =>
+      m.addSource(id, { type: 'geojson', data: `${base}${file}`, ...extra } as maplibregl.GeoJSONSourceSpecification);
+    src('ground', 'ground.geojson');
+    src('campus', 'campus.geojson');
+    src('housing_areas', 'housing_areas.geojson', { promoteId: 'id' });
+    src('paths', 'lines.geojson');
+    src('transit_shapes', 'transit_shapes.geojson');
+    src('buildings', 'buildings.geojson', { promoteId: 'id' });
+    src('trees', 'trees.geojson');
+    m.addSource('labels', { type: 'geojson', data: empty() });
+    m.addSource('stops', { type: 'geojson', data: empty(), promoteId: 'id' });
+    m.addSource('facilities', { type: 'geojson', data: empty() });
+    m.addSource('food', { type: 'geojson', data: empty() });
+    m.addSource('plan', { type: 'geojson', data: empty() });
+
+    m.addLayer({
+      id: 'ground', type: 'fill', source: 'ground',
+      paint: {
+        'fill-color': ['match', ['get', 'k'],
+          'grass', '#cfe2ad', 'park', '#c7df9f', 'garden', '#bfdc94', 'pitch', '#a9d38a', 'track', '#d9967a', 'parking', '#dad7d1',
+          'water', '#94c6e6', 'sand', '#eedfb8', 'wood', '#b5d397', 'scrub', '#cbd9a6', 'farmland', '#e7e2c6', 'plaza', '#ece2cf', 'wetland', '#c3dccb', '#dfe8c9'],
+        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 15, 0.95],
+      },
+    });
+    m.addLayer({
+      id: 'parking-outline', type: 'line', source: 'ground', minzoom: 16, filter: ['==', ['get', 'k'], 'parking'],
+      paint: { 'line-color': '#c4c0b8', 'line-width': 0.8 },
+    });
+    m.addLayer({ id: 'campus-tint', type: 'fill', source: 'campus', paint: { 'fill-color': '#cc0000', 'fill-opacity': 0.025 } });
+    m.addLayer({
+      id: 'campus-line', type: 'line', source: 'campus',
+      paint: { 'line-color': SCARLET, 'line-opacity': 0.55, 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.2, 17, 2.5], 'line-dasharray': [3, 2] },
+    });
+    m.addLayer({
+      id: 'housing-fill', type: 'fill', source: 'housing_areas',
+      paint: { 'fill-color': '#5b8fd6', 'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0.18, 0.06] },
+    });
+    m.addLayer({
+      id: 'housing-line', type: 'line', source: 'housing_areas',
+      paint: { 'line-color': '#3d6fb8', 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 2.5, 1.2], 'line-dasharray': [2, 1.5], 'line-opacity': 0.8 },
+    });
+    m.addLayer({
+      id: 'paths', type: 'line', source: 'paths', minzoom: 14.5,
+      filter: ['match', ['get', 'k'], ['path', 'sidewalk', 'crossing', 'steps', 'service'], true, false],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': ['match', ['get', 'k'], 'service', '#ffffff', 'steps', '#c9a88f', 'crossing', '#ffffff', '#fbf7ef'],
+        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 15, ['match', ['get', 'k'], 'service', 2, 1], 19, ['match', ['get', 'k'], 'service', 12, 'steps', 5, 6]],
+        'line-opacity': 0.95,
+      },
+    });
+    m.addLayer({
+      id: 'paths-edge', type: 'line', source: 'paths', minzoom: 16.5,
+      filter: ['match', ['get', 'k'], ['path', 'sidewalk'], true, false],
+      paint: { 'line-color': '#d9cdb8', 'line-width': 0.6, 'line-gap-width': ['interpolate', ['exponential', 1.6], ['zoom'], 16.5, 2, 19, 6] },
+    });
+    m.addLayer({
+      id: 'transit-routes', type: 'line', source: 'transit_shapes', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 2, 17, 5], 'line-opacity': 0.85 },
+    });
+    // 2D footprints (used in 2D mode and as a crisp base under 3D)
+    m.addLayer({
+      id: 'buildings-2d', type: 'fill', source: 'buildings', layout: { visibility: 'none' },
+      paint: { 'fill-color': this.colorExpr(), 'fill-outline-color': '#9b8f80' },
+    });
+    m.addLayer({
+      id: 'trees', type: 'fill-extrusion', source: 'trees', minzoom: 14,
+      paint: {
+        'fill-extrusion-color': '#7fae5e', 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': ['get', 'b'],
+        'fill-extrusion-opacity': 0.92,
+      },
+    });
+    m.addLayer({
+      id: 'buildings-3d', type: 'fill-extrusion', source: 'buildings',
+      paint: {
+        'fill-extrusion-color': this.colorExpr(),
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['get', 'h']],
+        'fill-extrusion-base': ['coalesce', ['get', 'b'], 0],
+        'fill-extrusion-opacity': 1,
+        'fill-extrusion-vertical-gradient': true,
+      },
+    });
+    m.addLayer({
+      id: 'building-labels', type: 'symbol', source: 'labels', minzoom: 15.3,
+      layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15.3, 10.5, 18, 13.5],
+        'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 'a']], 'text-padding': 4, 'text-variable-anchor': ['center', 'top', 'bottom'],
+        'text-radial-offset': 0.4,
+      },
+      paint: { 'text-color': '#3a3530', 'text-halo-color': 'rgba(255,255,255,0.92)', 'text-halo-width': 1.6 },
+    });
+    m.addLayer({
+      id: 'stops', type: 'circle', source: 'stops', minzoom: 13.5, layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 13.5, 2.5, 18, 7],
+        'circle-color': ['case', ['boolean', ['feature-state', 'sel'], false], SCARLET, ['boolean', ['feature-state', 'hl'], false], '#1f5fbf', '#ffffff'],
+        'circle-stroke-color': '#1f5fbf', 'circle-stroke-width': 2,
+      },
+    });
+    m.addLayer({
+      id: 'stop-labels', type: 'symbol', source: 'stops', minzoom: 17, layout: {
+        visibility: 'none', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 8,
+      },
+      paint: { 'text-color': '#1f4f99', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
+    });
+    m.addLayer({
+      id: 'facilities', type: 'circle', source: 'facilities', minzoom: 14, layout: { visibility: 'none' },
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 3, 18, 6], 'circle-color': '#6b4fa3', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 },
+    });
+    m.addLayer({
+      id: 'facility-labels', type: 'symbol', source: 'facilities', minzoom: 16.5, layout: {
+        visibility: 'none', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-max-width': 8,
+      },
+      paint: { 'text-color': '#4d3780', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
+    });
+    m.addLayer({
+      id: 'food', type: 'circle', source: 'food', minzoom: 14, layout: { visibility: 'none' },
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 3, 18, 6], 'circle-color': '#e08a1e', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 },
+    });
+    m.addLayer({
+      id: 'food-labels', type: 'symbol', source: 'food', minzoom: 16.5, layout: {
+        visibility: 'none', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-max-width': 8,
+      },
+      paint: { 'text-color': '#8a4d00', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
+    });
+    // journey drawing
+    m.addLayer({
+      id: 'plan-ride-casing', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'ride'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 9 },
+    });
+    m.addLayer({
+      id: 'plan-ride', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'ride'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 5.5 },
+    });
+    m.addLayer({
+      id: 'plan-walk', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'walk'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1f5fbf', 'line-width': 4.5, 'line-dasharray': [0.1, 1.8] },
+    });
+    m.addLayer({
+      id: 'plan-points', type: 'circle', source: 'plan', filter: ['==', ['geometry-type'], 'Point'],
+      paint: {
+        'circle-radius': ['match', ['get', 'k'], 'origin', 8, 'destination', 8, 6],
+        'circle-color': ['match', ['get', 'k'], 'origin', '#1f5fbf', 'destination', SCARLET, '#ffffff'],
+        'circle-stroke-color': ['match', ['get', 'k'], 'origin', '#fff', 'destination', '#fff', '#1f5fbf'], 'circle-stroke-width': 2.5,
+      },
+    });
+    m.addLayer({
+      id: 'plan-labels', type: 'symbol', source: 'plan', filter: ['all', ['==', ['geometry-type'], 'Point'], ['has', 'label']],
+      layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 11.5, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 10, 'text-allow-overlap': false },
+      paint: { 'text-color': '#1d3d6e', 'text-halo-color': '#fff', 'text-halo-width': 1.6 },
+    });
+
+    this.bindEvents();
+    // keep the campus centred in the part of the map not covered by the panel
+    this.map.jumpTo({ center: CAMPUS_CENTER, padding: this.padding() });
+    window.addEventListener('resize', () => this.refreshPadding());
+    // start with the compact attribution collapsed (it is still one tap away via the (i) button)
+    this.map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    this.map.once('idle', () => this.onRendered());
+    this.onReady();
+  }
+
+  private colorExpr(dimmed?: Set<Category>): ExpressionSpecification {
+    const pairs: (string | ExpressionSpecification)[] = [];
+    for (const [k, v] of Object.entries(CATEGORY_STYLE)) {
+      pairs.push(k, dimmed && dimmed.size && !dimmed.has(k as Category) && k !== 'context' ? '#ebe8e3' : v.color);
+    }
+    return [
+      'case',
+      ['boolean', ['feature-state', 'sel'], false], SCARLET,
+      ['boolean', ['feature-state', 'hover'], false], '#fff1cf',
+      ['boolean', ['feature-state', 'related'], false], '#f6a6a6',
+      ['has', 'rc'], ['to-color', ['get', 'rc'], '#dcd8d1'],
+      ['match', ['get', 'c'], ...pairs, '#dcd8d1'],
+    ] as unknown as ExpressionSpecification;
+  }
+
+  /** Highlight only the given categories (empty set = all normal). */
+  setCategoryFocus(cats: Set<Category>) {
+    const e = this.colorExpr(cats);
+    this.map.setPaintProperty('buildings-3d', 'fill-extrusion-color', e);
+    this.map.setPaintProperty('buildings-2d', 'fill-color', e);
+  }
+
+  private bindEvents() {
+    const m = this.map;
+    const pick = (f: MapGeoJSONFeature | undefined): Selection | null => {
+      if (!f) return null;
+      const lid = f.layer.id;
+      const p = f.properties as Record<string, string>;
+      if (lid === 'stops') return { kind: 'stop', id: String(p.id) };
+      if (lid === 'facilities') return { kind: 'facility', id: String(p.id) };
+      if (lid === 'food') return { kind: 'food', id: String(p.id) };
+      if (lid === 'housing-fill') return { kind: 'housing', id: String(p.id) };
+      if (lid === 'buildings-3d' || lid === 'buildings-2d') {
+        if (p.c === 'context') return null;
+        if (p.hid) return { kind: 'building', id: String(p.id) };
+        return { kind: 'building', id: String(p.id) };
+      }
+      return null;
+    };
+    const clickable = ['stops', 'facilities', 'food', 'buildings-3d', 'buildings-2d', 'housing-fill'];
+    m.on('click', (e) => {
+      const layers = clickable.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
+      const feats = m.queryRenderedFeatures(e.point, { layers });
+      const order = ['stops', 'facilities', 'food', 'buildings-3d', 'buildings-2d', 'housing-fill'];
+      feats.sort((a, b) => order.indexOf(a.layer.id) - order.indexOf(b.layer.id));
+      const nonContext = feats.find((f) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context'));
+      this.onSelect(pick(nonContext) ?? { kind: 'point', id: `${e.lngLat.lng},${e.lngLat.lat}`, lonlat: [e.lngLat.lng, e.lngLat.lat] });
+    });
+    m.on('mousemove', (e) => {
+      const layers = clickable.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
+      const f = m.queryRenderedFeatures(e.point, { layers }).find((f) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context'));
+      m.getCanvas().style.cursor = f ? 'pointer' : '';
+      const id = f && f.layer.id.startsWith('buildings') ? String((f.properties as { id: string }).id) : null;
+      if (id !== this.hoverBuilding) {
+        if (this.hoverBuilding) m.setFeatureState({ source: 'buildings', id: this.hoverBuilding }, { hover: false });
+        if (id) m.setFeatureState({ source: 'buildings', id }, { hover: true });
+        this.hoverBuilding = id;
+      }
+    });
+  }
+
+  setLabels(points: { n: string; ll: LngLat; a: number }[]) {
+    (this.map.getSource('labels') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: points.map((p) => ({ type: 'Feature', properties: { n: p.n, a: p.a }, geometry: { type: 'Point', coordinates: p.ll } })),
+    });
+  }
+
+  setPointSource(id: 'stops' | 'facilities' | 'food', pts: { id: string; n: string; ll: LngLat }[]) {
+    (this.map.getSource(id) as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: pts.map((p) => ({ type: 'Feature', id: undefined, properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
+    });
+  }
+
+  setLayerGroupVisible(group: 'stops' | 'facilities' | 'food' | 'routes' | 'trees' | 'labels', on: boolean) {
+    const ids = { stops: ['stops', 'stop-labels'], facilities: ['facilities', 'facility-labels'], food: ['food', 'food-labels'], routes: ['transit-routes'], trees: ['trees'], labels: ['building-labels'] }[group];
+    for (const id of ids) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+  }
+
+  setRouteColors(colors: Record<string, string>, only?: string | null) {
+    const pairs: string[] = [];
+    for (const [k, v] of Object.entries(colors)) pairs.push(k, v);
+    this.map.setPaintProperty('transit-routes', 'line-color', ['match', ['get', 'route'], ...pairs, '#888'] as unknown as ExpressionSpecification);
+    this.map.setFilter('transit-routes', only ? ['==', ['get', 'route'], only] : null);
+    this.map.setPaintProperty('transit-routes', 'line-width', ['interpolate', ['linear'], ['zoom'], 12, only ? 4 : 2, 17, only ? 8 : 5]);
+  }
+
+  highlightStops(ids: string[], selected?: string | null) {
+    const src = this.map.getSource('stops') as GeoJSONSource;
+    if (!src) return;
+    this.map.removeFeatureState({ source: 'stops' });
+    for (const id of ids) this.map.setFeatureState({ source: 'stops', id }, { hl: true });
+    if (selected) this.map.setFeatureState({ source: 'stops', id: selected }, { sel: true });
+  }
+
+  selectBuilding(id: string | null, related: string[] = []) {
+    const m = this.map;
+    m.removeFeatureState({ source: 'buildings' });
+    this.hoverBuilding = null;
+    this.selectedBuilding = id;
+    for (const r of related) m.setFeatureState({ source: 'buildings', id: r }, { related: true });
+    if (id) m.setFeatureState({ source: 'buildings', id }, { sel: true });
+  }
+
+  selectHousingArea(id: string | null) {
+    this.map.removeFeatureState({ source: 'housing_areas' });
+    if (id) this.map.setFeatureState({ source: 'housing_areas', id }, { sel: true });
+  }
+
+  get selected() { return this.selectedBuilding; }
+
+  padding() {
+    const mobile = window.innerWidth < 760;
+    return mobile ? { top: 70, bottom: Math.round(window.innerHeight * 0.52), left: 20, right: 20 } : { top: 60, bottom: 40, left: 420, right: 60 };
+  }
+
+  // The panel area is kept as persistent map padding (set at load and on resize); MapLibre adds any
+  // per-call padding on top of it, so camera moves only add a small margin.
+  flyToBounds(b: [number, number, number, number], maxZoom = 17.7) {
+    // fitBounds with a pitch option is very conservative (zooms far out), so compute a top-down fit and tilt after.
+    const cam = this.map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50 });
+    if (!cam) return;
+    const zoom = Math.min(maxZoom, (cam.zoom ?? 16) - (this.is3D ? 0.35 : 0));
+    this.map.flyTo({ center: cam.center, zoom, pitch: this.is3D ? 55 : 0, bearing: this.map.getBearing(), duration: 1400, essential: true });
+  }
+
+  flyTo(ll: LngLat, zoom = 17.5) {
+    this.map.flyTo({ center: ll, zoom, pitch: this.is3D ? 55 : 0, duration: 1400, essential: true });
+  }
+
+  refreshPadding() { this.map.setPadding(this.padding()); }
+
+  setPin(ll: LngLat | null) {
+    this.pinMarker?.remove();
+    this.pinMarker = null;
+    if (ll) this.pinMarker = new maplibregl.Marker({ color: SCARLET }).setLngLat(ll).addTo(this.map);
+  }
+
+  set3D(on: boolean) {
+    this.is3D = on;
+    const m = this.map;
+    m.setLayoutProperty('buildings-3d', 'visibility', on ? 'visible' : 'none');
+    m.setLayoutProperty('trees', 'visibility', on ? 'visible' : 'none');
+    m.setLayoutProperty('buildings-2d', 'visibility', on ? 'none' : 'visible');
+    m.easeTo({ pitch: on ? 55 : 0, bearing: on ? m.getBearing() || -28 : 0, duration: 900 });
+    if (!on) m.dragRotate.disable(); else m.dragRotate.enable();
+  }
+
+  resetView() {
+    this.map.flyTo({ center: CAMPUS_CENTER, zoom: 15.6, pitch: this.is3D ? 58 : 0, bearing: this.is3D ? -28 : 0, duration: 1500 });
+  }
+
+  setDiningGroups(groups: DiningGroup[], onClick: (g: DiningGroup) => void, visible: boolean) {
+    for (const mk of this.diningMarkers) mk.remove();
+    this.diningMarkers = [];
+    if (!visible) return;
+    for (const g of groups) {
+      const el = document.createElement('button');
+      el.className = 'dine-pin';
+      el.setAttribute('aria-label', `${g.title}: ${g.count} dining ${g.count === 1 ? 'outlet' : 'outlets'}`);
+      const badges = g.outlets.slice(0, 3).map((o) => `<span class="dine-badge" data-cat="${o.category}">${o.initials}</span>`).join('');
+      el.innerHTML = `<span class="dine-head">${badges}${g.count > 3 ? `<span class="dine-more">+${g.count - 3}</span>` : ''}</span><span class="dine-stem"></span>`;
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); onClick(g); });
+      const mk = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(g.lonlat).addTo(this.map);
+      this.diningMarkers.push(mk);
+    }
+    this.updateDiningScale();
+    this.map.off('zoom', this.updateDiningScale);
+    this.map.on('zoom', this.updateDiningScale);
+  }
+
+  private updateDiningScale = () => {
+    const z = this.map.getZoom();
+    for (const mk of this.diningMarkers) {
+      const el = mk.getElement();
+      el.style.display = z < 14 ? 'none' : '';
+      el.classList.toggle('compact', z < 16);
+    }
+  };
+
+  drawPlan(d: PlanDrawing | null) {
+    if (!this.map.getSource('plan')) return; // not loaded yet
+    const feats: GeoJSON.Feature[] = [];
+    if (d) {
+      for (const w of d.walk) if (w.length > 1) feats.push({ type: 'Feature', properties: { k: 'walk' }, geometry: { type: 'LineString', coordinates: w } });
+      for (const r of d.rides) if (r.coords.length > 1) feats.push({ type: 'Feature', properties: { k: 'ride', color: r.color }, geometry: { type: 'LineString', coordinates: r.coords } });
+      for (const p of d.points) feats.push({ type: 'Feature', properties: { k: p.kind, ...(p.label ? { label: p.label } : {}) }, geometry: { type: 'Point', coordinates: p.lonlat } });
+    }
+    (this.map.getSource('plan') as GeoJSONSource).setData({ type: 'FeatureCollection', features: feats });
+    if (d) {
+      const all = [...d.walk.flat(), ...d.rides.flatMap((r) => r.coords), ...d.points.map((p) => p.lonlat)];
+      if (all.length) {
+        const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const c of all) { b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[0]); b[3] = Math.max(b[3], c[1]); }
+        this.flyToBounds(b, 17);
+      }
+    }
+  }
+}

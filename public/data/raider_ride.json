@@ -1,0 +1,18 @@
+{
+  "_doc": "Raider Ride information, summarised from the official TTU Transportation & Parking Services page. The app does not book rides; it links to TechRide.",
+  "verified": "2026-11-27",
+  "source": "https://www.depts.ttu.edu/parking/Transportation/shuttle-services.php",
+  "name": "Raider Ride",
+  "summary": "On-demand nighttime shuttle for Texas Tech students, on campus.",
+  "hours": "6:00 p.m. – 2:45 a.m., 7 days a week",
+  "season": "Runs from the night before the first day of class through the Sunday morning after commencement in the fall, spring and summer II semesters (summer I: first day of class through the morning after the last final). Does not operate on Texas Tech holidays.",
+  "how_to": ["Download the TechRide app (App Store & Google Play).", "Sign in with your Texas Tech eRaider credentials.", "Choose pickup and drop-off locations and request a ride."],
+  "requirements": "A valid student ID is needed.",
+  "vehicles": "12-passenger shuttle bus and 6-passenger minivans with Texas Tech branding.",
+  "contact": {"phone": "806.742.7275", "email": "parking@ttu.edu", "office": "Transportation & Parking Services, Student Union Building, 1502 Akron Ave, Suite 005"},
+  "links": [
+    {"label": "Official Raider Ride page", "url": "https://www.depts.ttu.edu/parking/Transportation/shuttle-services.php"},
+    {"label": "TechRide on the App Store", "url": "https://apps.apple.com/us/app/techride/id6475752259"},
+    {"label": "TechRide on Google Play (search \"TechRide\")", "url": "https://play.google.com/store/search?q=TechRide&c=apps"}
+  ]
+}

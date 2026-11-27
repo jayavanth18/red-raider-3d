@@ -1,0 +1,3128 @@
+{
+  "source": "Resources/T_LBB01.pdf (TTU Operations Division, Planning & Administration, TTU Main Campus map, revision 29-Jan-2018)",
+  "method": "affine georeference + point-in-footprint; see scripts/match_official_numbers.py",
+  "georeference": {
+    "control_points_used": 83,
+    "control_points_total": 21,
+    "residual_m_median": 15.5,
+    "residual_m_max_kept": 45.3
+  },
+  "by_osm_id": {
+    "w177627452": [
+      {
+        "number": "0444",
+        "confidence": "medium",
+        "map_label_words": "COMPLEX SOCCER JOHN"
+      }
+    ],
+    "w78079416": [
+      {
+        "number": "1001",
+        "confidence": "high",
+        "map_label_words": "LIBRARY SMITH PRESTON"
+      }
+    ],
+    "w455584354": [
+      {
+        "number": "0502",
+        "confidence": "medium",
+        "map_label_words": "SERVICES COMMUNICATION"
+      }
+    ],
+    "w1012597996": [
+      {
+        "number": "1003",
+        "confidence": "high",
+        "map_label_words": "PLAZA MEDICAL PHYSICIAN'S TEXAS TECH"
+      }
+    ],
+    "w337426994": [
+      {
+        "number": "1005",
+        "confidence": "medium",
+        "map_label_words": "CENTER PAIN INTL. TECH"
+      }
+    ],
+    "r9104954": [
+      {
+        "number": "0040",
+        "confidence": "medium",
+        "map_label_words": "OFFICES DIRECTOR ATHLETIC"
+      },
+      {
+        "number": "0445",
+        "confidence": "medium",
+        "map_label_words": "EXPANSION SIDE EAST"
+      },
+      {
+        "number": "0041",
+        "confidence": "medium",
+        "map_label_words": "OFFICE TICKET"
+      },
+      {
+        "number": "NC0040",
+        "confidence": "medium",
+        "map_label_words": "SIDE WEST"
+      }
+    ],
+    "w1012597993": [
+      {
+        "number": "1501",
+        "confidence": "high",
+        "map_label_words": "PLAZA OFFICE MEDICAL"
+      }
+    ],
+    "w78960324": [
+      {
+        "number": "1700",
+        "confidence": "medium",
+        "map_label_words": "MEDICAL UNIVERSITY"
+      },
+      {
+        "number": "1000",
+        "confidence": "medium",
+        "map_label_words": "CENTER SCIENCES HEALTH"
+      }
+    ],
+    "w1012597995": [
+      {
+        "number": "1002",
+        "confidence": "medium",
+        "map_label_words": "CENTER CONFERENCE McINTURFF"
+      }
+    ],
+    "w406115842": [
+      {
+        "number": "0245",
+        "confidence": "high",
+        "map_label_words": "MUSEUM"
+      }
+    ],
+    "w78068009": [
+      {
+        "number": "0326",
+        "confidence": "medium",
+        "map_label_words": "BUILDING DEVITT MALLET RANCH &"
+      }
+    ],
+    "w77807810": [
+      {
+        "number": "0389",
+        "confidence": "high",
+        "map_label_words": "CENTER SUPPORT ADMINISTRATIVE"
+      }
+    ],
+    "w406116836": [
+      {
+        "number": "0394",
+        "confidence": "medium",
+        "map_label_words": "T.T.U.P.D."
+      }
+    ],
+    "w78068010": [
+      {
+        "number": "0403",
+        "confidence": "high",
+        "map_label_words": "PAVILION GARST"
+      }
+    ],
+    "w177627451": [
+      {
+        "number": "0441",
+        "confidence": "high",
+        "map_label_words": "FACILITY SOFTBALL WOMEN'S"
+      }
+    ],
+    "w177621747": [
+      {
+        "number": "0418",
+        "confidence": "high",
+        "map_label_words": "FACILITY TRAINING FOOTBALL"
+      }
+    ],
+    "w77809690": [
+      {
+        "number": "0385",
+        "confidence": "high",
+        "map_label_words": "CENTER CULTURAL INTERNATIONAL"
+      }
+    ],
+    "w177618620": [
+      {
+        "number": "0419",
+        "confidence": "high",
+        "map_label_words": "MARSHA CENTER SHARP"
+      }
+    ],
+    "w77712974": [
+      {
+        "number": "0273",
+        "confidence": "high",
+        "map_label_words": "PLANT COOLING HEATING CENTRAL &"
+      }
+    ],
+    "w78290251": [
+      {
+        "number": "0274",
+        "confidence": "high",
+        "map_label_words": "LAW"
+      },
+      {
+        "number": "0440",
+        "confidence": "medium",
+        "map_label_words": "LANIER"
+      }
+    ],
+    "w177621743": [
+      {
+        "number": "0397",
+        "confidence": "high",
+        "map_label_words": "SCIENCES FOOD & LAB ANIMAL &"
+      }
+    ],
+    "w78290254": [
+      {
+        "number": "0390",
+        "confidence": "high",
+        "map_label_words": "ARENA SUPERMARKETS UNITED"
+      }
+    ],
+    "w78064480": [
+      {
+        "number": "0342",
+        "confidence": "high",
+        "map_label_words": "MEAT ARENA LAB LIVESTOCK &"
+      }
+    ],
+    "w77606345": [
+      {
+        "number": "0232",
+        "confidence": "medium",
+        "map_label_words": "HALL STANGEL"
+      },
+      {
+        "number": "0233",
+        "confidence": "medium",
+        "map_label_words": "HALL MURDOUGH"
+      }
+    ],
+    "w78055455": [
+      {
+        "number": "0388",
+        "confidence": "medium",
+        "map_label_words": "SERVICE ATHLETIC MECH. BASEBALL"
+      }
+    ],
+    "w77698786": [
+      {
+        "number": "0133",
+        "confidence": "medium",
+        "map_label_words": "ED. & COMM. AG."
+      }
+    ],
+    "w337402492": [
+      {
+        "number": "0401",
+        "confidence": "high",
+        "map_label_words": "SCIENCE EXPERIMENTAL"
+      }
+    ],
+    "r4771132": [
+      {
+        "number": "0012",
+        "confidence": "high",
+        "map_label_words": "HALL HOLDEN"
+      }
+    ],
+    "w77692094": [
+      {
+        "number": "0001",
+        "confidence": "high",
+        "map_label_words": "SCIENCES HUMAN"
+      }
+    ],
+    "w78290525": [
+      {
+        "number": "0016",
+        "confidence": "high",
+        "map_label_words": "ENGINEERING AND MANUFACTURING SYSTEMS INDUSTRIAL, TEMP."
+      }
+    ],
+    "w75509109": [
+      {
+        "number": "0322",
+        "confidence": "high",
+        "map_label_words": "CENTER RESEARCH ENGINEERING"
+      }
+    ],
+    "w77612510": [
+      {
+        "number": "0006",
+        "confidence": "medium",
+        "map_label_words": "SCIENCES MATHEMATICAL"
+      }
+    ],
+    "w77698787": [
+      {
+        "number": "0211",
+        "confidence": "high",
+        "map_label_words": "WILDLIFE & FISHERIES ANNEX CASNR"
+      }
+    ],
+    "w77688008": [
+      {
+        "number": "0210",
+        "confidence": "high",
+        "map_label_words": "LAB TECHNOLOGY AND ENGINEERING"
+      }
+    ],
+    "w405803331": [
+      {
+        "number": "0190",
+        "confidence": "high",
+        "map_label_words": "MOVEMENT CREATIVE"
+      }
+    ],
+    "w77606347": [
+      {
+        "number": "0034",
+        "confidence": "high",
+        "map_label_words": "HALL SNEED"
+      }
+    ],
+    "w77688006": [
+      {
+        "number": "0009",
+        "confidence": "high",
+        "map_label_words": "ENGINEERING CIVIL LAB"
+      }
+    ],
+    "w531605595": [
+      {
+        "number": "0470",
+        "confidence": "medium",
+        "map_label_words": "CENTER LIVERMORE FIELD"
+      }
+    ],
+    "w77698773": [
+      {
+        "number": "0246",
+        "confidence": "high",
+        "map_label_words": "COMMUNICATION MEDIA &"
+      }
+    ],
+    "w77698778": [
+      {
+        "number": "0272",
+        "confidence": "high",
+        "map_label_words": "ARCHITECTURE"
+      }
+    ],
+    "w77698775": [
+      {
+        "number": "0335",
+        "confidence": "medium",
+        "map_label_words": "ART"
+      }
+    ],
+    "r3618990": [
+      {
+        "number": "0321",
+        "confidence": "high",
+        "map_label_words": "MANAGEMENT WILDLIFE SW GODDARD RANGE"
+      }
+    ],
+    "w77692095": [
+      {
+        "number": "0011",
+        "confidence": "high",
+        "map_label_words": "MUSIC BUILDING"
+      }
+    ],
+    "w75509106": [
+      {
+        "number": "0010",
+        "confidence": "high",
+        "map_label_words": "BUILDING UNION STUDENT"
+      }
+    ],
+    "w77693444": [
+      {
+        "number": "0025",
+        "confidence": "high",
+        "map_label_words": "HALL MCCLELLAN OFFICE"
+      }
+    ],
+    "w77693456": [
+      {
+        "number": "0028",
+        "confidence": "high",
+        "map_label_words": "HALL DRANE"
+      }
+    ],
+    "w77692092": [
+      {
+        "number": "0443",
+        "confidence": "medium",
+        "map_label_words": "ADDICTIONS STUDY & OF CENTER FOR CDRC"
+      }
+    ],
+    "w78290252": [
+      {
+        "number": "0343",
+        "confidence": "high",
+        "map_label_words": "CENTER RECREATION STUDENT EWALT"
+      }
+    ],
+    "w78290253": [
+      {
+        "number": "0323",
+        "confidence": "medium",
+        "map_label_words": "FACILITIES AQUATIC RECREATIONAL"
+      }
+    ],
+    "w1088962638": [
+      {
+        "number": "0374",
+        "confidence": "high",
+        "map_label_words": "NORTH ENGINEERING MECHANICAL"
+      }
+    ],
+    "w1088962637": [
+      {
+        "number": "0003",
+        "confidence": "high",
+        "map_label_words": "SOUTH ENGINEERING MECHANICAL"
+      }
+    ],
+    "w1088962635": [
+      {
+        "number": "0206",
+        "confidence": "high",
+        "map_label_words": "CENTER ENGINEERING SOUTH CENTER ENGINEERING"
+      }
+    ],
+    "w177618257": [
+      {
+        "number": "0437",
+        "confidence": "high",
+        "map_label_words": "HALL MURRAY"
+      }
+    ],
+    "r10012648": [
+      {
+        "number": "0391",
+        "confidence": "medium",
+        "map_label_words": "HALLS RESIDENCE CARPENTER/WELLS"
+      }
+    ],
+    "w177618619": [
+      {
+        "number": "0420",
+        "confidence": "high",
+        "map_label_words": "CENTER WELLNESS STUDENT"
+      }
+    ],
+    "w77712994": [
+      {
+        "number": "0372",
+        "confidence": "high",
+        "map_label_words": "SERVICES HOUSING"
+      }
+    ],
+    "w178113807": [
+      {
+        "number": "0319",
+        "confidence": "high",
+        "map_label_words": "GREENHOUSE UNIVERSITY"
+      }
+    ],
+    "w77697909": [
+      {
+        "number": "0231",
+        "confidence": "high",
+        "map_label_words": "THEATRE MAEDGEN, CHARLES JR. E."
+      }
+    ],
+    "r4771131": [
+      {
+        "number": "0242",
+        "confidence": "medium",
+        "map_label_words": "AND LIT MOD. CLASS. LANG & BARN DAIRY"
+      }
+    ],
+    "w77612539": [
+      {
+        "number": "0392",
+        "confidence": "medium",
+        "map_label_words": "EDUCATION"
+      }
+    ],
+    "w270670718": [
+      {
+        "number": "0209",
+        "confidence": "medium",
+        "map_label_words": "SCIENCE (SOUTH) BAYER PLANT (WEST) MANAGEMENT PLANT WILDLIFE"
+      }
+    ],
+    "r9403464": [
+      {
+        "number": "0226",
+        "confidence": "high",
+        "map_label_words": "HALL WALL"
+      },
+      {
+        "number": "0227",
+        "confidence": "high",
+        "map_label_words": "HALL GATES"
+      }
+    ],
+    "w177618618": [
+      {
+        "number": "0406",
+        "confidence": "high",
+        "map_label_words": "GARAGE PARKING FLINT"
+      }
+    ],
+    "w77712944": [
+      {
+        "number": "0267",
+        "confidence": "high",
+        "map_label_words": "FACILITY DINING COMPLEX"
+      }
+    ],
+    "w1116086967": [
+      {
+        "number": "0325",
+        "confidence": "high",
+        "map_label_words": "TECHNOLOGY FOOD AG. SCIENCE AGRICULTURAL"
+      }
+    ],
+    "w77612529": [
+      {
+        "number": "0191",
+        "confidence": "high",
+        "map_label_words": "HALL WEEKS"
+      }
+    ],
+    "w75509110": [
+      {
+        "number": "0005",
+        "confidence": "high",
+        "map_label_words": "CHEMISTRY"
+      }
+    ],
+    "w77698785": [
+      {
+        "number": "0007",
+        "confidence": "high",
+        "map_label_words": "SCIENCE AGRICULTURAL"
+      }
+    ],
+    "w75508850": [
+      {
+        "number": "0205",
+        "confidence": "high",
+        "map_label_words": "LIBRARY LIBRARY COLL./SPECIAL"
+      }
+    ],
+    "w77692091": [
+      {
+        "number": "0027",
+        "confidence": "high",
+        "map_label_words": "HALL DOAK COTTAGE"
+      }
+    ],
+    "w77612519": [
+      {
+        "number": "0008",
+        "confidence": "medium",
+        "map_label_words": "SCIENCE"
+      }
+    ],
+    "w77606346": [
+      {
+        "number": "0033",
+        "confidence": "medium",
+        "map_label_words": "HALL WEST"
+      }
+    ],
+    "w77697918": [
+      {
+        "number": "0387",
+        "confidence": "high",
+        "map_label_words": "COLL. LIBRARY COLL./SPECIAL SW PAVILLION"
+      }
+    ],
+    "w464250209": [
+      {
+        "number": "0442",
+        "confidence": "medium",
+        "map_label_words": "(MAIN) INNOVATION SEEDS CROPSCIENCE"
+      }
+    ],
+    "w531605594": [
+      {
+        "number": "0439",
+        "confidence": "medium",
+        "map_label_words": "ENGINEERING CHEMICAL ENGINEERING CHEMICAL"
+      }
+    ],
+    "w177619518": [
+      {
+        "number": "0026",
+        "confidence": "high",
+        "map_label_words": "CENTER ALUMNI MERKET"
+      }
+    ],
+    "w335654157": [
+      {
+        "number": "0479",
+        "confidence": "medium",
+        "map_label_words": "HALL TALKINGTON & MARGARET JT"
+      }
+    ],
+    "w383931842": [
+      {
+        "number": "0223",
+        "confidence": "medium",
+        "map_label_words": "MANAGEMENT SPORT & KINESIOLOGY"
+      }
+    ],
+    "w77698788": [
+      {
+        "number": "0081",
+        "confidence": "medium",
+        "map_label_words": "ANNEX CASNR"
+      }
+    ],
+    "w340313065": [
+      {
+        "number": "0478",
+        "confidence": "high",
+        "map_label_words": "FACILITY COMMONS DINING THE"
+      }
+    ],
+    "w340313066": [
+      {
+        "number": "0398",
+        "confidence": "high",
+        "map_label_words": "AUTISM FOR CENTER BURKHART"
+      }
+    ],
+    "w77712986": [
+      {
+        "number": "0237",
+        "confidence": "high",
+        "map_label_words": "ANNEX 3D ART"
+      }
+    ],
+    "w77688027": [
+      {
+        "number": "0036",
+        "confidence": "high",
+        "map_label_words": "HALL GORDON"
+      },
+      {
+        "number": "0035",
+        "confidence": "medium",
+        "map_label_words": "HALL BLEDSOE"
+      }
+    ],
+    "w77693451": [
+      {
+        "number": "0029",
+        "confidence": "high",
+        "map_label_words": "HALL HORN HALL KNAPP"
+      },
+      {
+        "number": "0030",
+        "confidence": "high",
+        "map_label_words": "HALL KNAPP HALL HORN"
+      }
+    ],
+    "r9403465": [
+      {
+        "number": "0235",
+        "confidence": "high",
+        "map_label_words": "HALL CLEMENT"
+      },
+      {
+        "number": "0234",
+        "confidence": "high",
+        "map_label_words": "HALL HULEN"
+      }
+    ],
+    "w177619519": [
+      {
+        "number": "0264",
+        "confidence": "medium",
+        "map_label_words": "HALL CHITWOOD"
+      },
+      {
+        "number": "0266",
+        "confidence": "high",
+        "map_label_words": "HALL WEYMOUTH"
+      }
+    ],
+    "w337421261": [
+      {
+        "number": "0265",
+        "confidence": "high",
+        "map_label_words": "HALL COLEMAN"
+      }
+    ],
+    "w78057635": [
+      {
+        "number": "NI1000",
+        "confidence": "high",
+        "map_label_words": "EDUCATION CARE CENTER GERIATRIC GARRISON &"
+      }
+    ],
+    "w177850971": [
+      {
+        "number": "0452",
+        "confidence": "medium",
+        "map_label_words": "FACILITY INDOOR GERALD"
+      }
+    ],
+    "w77697917": [
+      {
+        "number": "0024",
+        "confidence": "medium",
+        "map_label_words": "PAVILLION AG. TECHNOLOGY FOOD ED."
+      }
+    ],
+    "w77612525": [
+      {
+        "number": "0271",
+        "confidence": "high",
+        "map_label_words": "BIOLOGY"
+      }
+    ],
+    "w75509107": [
+      {
+        "number": "0002",
+        "confidence": "high",
+        "map_label_words": "ADMINISTRATION"
+      }
+    ],
+    "w270670719": [
+      {
+        "number": "0189",
+        "confidence": "high",
+        "map_label_words": "ENGINEERING PETROLEUM TERRY FULLER"
+      }
+    ],
+    "w77712935": [
+      {
+        "number": "0212",
+        "confidence": "high",
+        "map_label_words": "PLANT PHYSICAL"
+      }
+    ],
+    "w77692097": [
+      {
+        "number": "0230",
+        "confidence": "medium",
+        "map_label_words": "SCIENCES PSYCHOLOGICAL"
+      }
+    ],
+    "w464250212": [
+      {
+        "number": "0379",
+        "confidence": "medium",
+        "map_label_words": "GREENHOUSE SCIENCE BAYER CROP"
+      }
+    ],
+    "w472210740": [
+      {
+        "number": "0482",
+        "confidence": "high",
+        "map_label_words": "RESEARCH INNOVATION PARK"
+      }
+    ],
+    "w464136806": [
+      {
+        "number": "0377",
+        "confidence": "high",
+        "map_label_words": "BUILDING SYSTEM OFFICE"
+      }
+    ],
+    "w78290533": [
+      {
+        "number": "0368",
+        "confidence": "medium",
+        "map_label_words": ""
+      }
+    ],
+    "w531384578": [
+      {
+        "number": "0454",
+        "confidence": "high",
+        "map_label_words": "HALL COLLEGE HONORS"
+      }
+    ],
+    "w567946419": [
+      {
+        "number": "0408",
+        "confidence": "high",
+        "map_label_words": "CENTRE PERFORMANCE SPORTS"
+      }
+    ]
+  },
+  "all_labels": [
+    {
+      "number": "0236",
+      "map_label_words": "FACILITIES ANTENNA",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.89893,
+        33.590301
+      ]
+    },
+    {
+      "number": "0444",
+      "map_label_words": "COMPLEX SOCCER JOHN",
+      "osm_id": "w177627452",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.899599,
+        33.585151
+      ]
+    },
+    {
+      "number": "0436",
+      "map_label_words": "FACILITY SOFTBALL REC.",
+      "osm_id": "w769002943",
+      "osm_name": "",
+      "method": "nearest footprint (8 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.89443,
+        33.583929
+      ]
+    },
+    {
+      "number": "1004",
+      "map_label_words": "BUILDING INCINERATOR",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.893766,
+        33.586865
+      ]
+    },
+    {
+      "number": "0324",
+      "map_label_words": "PLANT COOLING #2 HEATING CENTRAL &",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.895235,
+        33.58741
+      ]
+    },
+    {
+      "number": "1001",
+      "map_label_words": "LIBRARY SMITH PRESTON",
+      "osm_id": "w78079416",
+      "osm_name": "Preston Smith Library",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "LIBRARY",
+        "PRESTON",
+        "SMITH"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.894131,
+        33.589489
+      ]
+    },
+    {
+      "number": "0502",
+      "map_label_words": "SERVICES COMMUNICATION",
+      "osm_id": "w455584354",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.89539,
+        33.577244
+      ]
+    },
+    {
+      "number": "1003",
+      "map_label_words": "PLAZA MEDICAL PHYSICIAN'S TEXAS TECH",
+      "osm_id": "w1012597996",
+      "osm_name": "Texas Tech Physicians Medical Pavilion",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MEDICAL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.891093,
+        33.590041
+      ]
+    },
+    {
+      "number": "1005",
+      "map_label_words": "CENTER PAIN INTL. TECH",
+      "osm_id": "w337426994",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.89029,
+        33.590128
+      ]
+    },
+    {
+      "number": "0040",
+      "map_label_words": "OFFICES DIRECTOR ATHLETIC",
+      "osm_id": "r9104954",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.87293,
+        33.590303
+      ]
+    },
+    {
+      "number": "0445",
+      "map_label_words": "EXPANSION SIDE EAST",
+      "osm_id": "r9104954",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.871655,
+        33.590999
+      ]
+    },
+    {
+      "number": "0041",
+      "map_label_words": "OFFICE TICKET",
+      "osm_id": "r9104954",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.87292,
+        33.591884
+      ]
+    },
+    {
+      "number": "0356",
+      "map_label_words": "TX/FM KTTZ 3 - BLDG.",
+      "osm_id": "w78064479",
+      "osm_name": "",
+      "method": "nearest footprint (11 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.890578,
+        33.581786
+      ]
+    },
+    {
+      "number": "0405",
+      "map_label_words": "PLAZA TTU",
+      "osm_id": "w405039151",
+      "osm_name": "Texas Tech Plaza Office Building",
+      "method": "nearest footprint (15 m)",
+      "name_token_overlap": [
+        "PLAZA"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.869827,
+        33.577305
+      ]
+    },
+    {
+      "number": "1501",
+      "map_label_words": "PLAZA OFFICE MEDICAL",
+      "osm_id": "w1012597993",
+      "osm_name": "Medical Office Plaza I",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MEDICAL",
+        "OFFICE",
+        "PLAZA"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.890027,
+        33.588435
+      ]
+    },
+    {
+      "number": "1700",
+      "map_label_words": "MEDICAL UNIVERSITY",
+      "osm_id": "w78960324",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.891267,
+        33.588563
+      ]
+    },
+    {
+      "number": "1002",
+      "map_label_words": "CENTER CONFERENCE McINTURFF",
+      "osm_id": "w1012597995",
+      "osm_name": "Health Sciences Center Academic Classroom Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.892968,
+        33.590137
+      ]
+    },
+    {
+      "number": "1000",
+      "map_label_words": "CENTER SCIENCES HEALTH",
+      "osm_id": "w78960324",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.892044,
+        33.589317
+      ]
+    },
+    {
+      "number": "0245",
+      "map_label_words": "MUSEUM",
+      "osm_id": "w406115842",
+      "osm_name": "Museum of Texas Tech University",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MUSEUM"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.885869,
+        33.590284
+      ]
+    },
+    {
+      "number": "0326",
+      "map_label_words": "BUILDING DEVITT MALLET RANCH &",
+      "osm_id": "w78068009",
+      "osm_name": "National Ranching Heritage Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.884061,
+        33.590812
+      ]
+    },
+    {
+      "number": "0389",
+      "map_label_words": "CENTER SUPPORT ADMINISTRATIVE",
+      "osm_id": "w77807810",
+      "osm_name": "University Parking Services / Administrative Support Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ADMINISTRATIVE",
+        "SUPPORT"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.880653,
+        33.591722
+      ]
+    },
+    {
+      "number": "0394",
+      "map_label_words": "T.T.U.P.D.",
+      "osm_id": "w406116836",
+      "osm_name": "Texas Tech Police Department",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.879768,
+        33.591878
+      ]
+    },
+    {
+      "number": "0403",
+      "map_label_words": "PAVILION GARST",
+      "osm_id": "w78068010",
+      "osm_name": "Garst Pavilion",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "GARST",
+        "PAVILION"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.892779,
+        33.585412
+      ]
+    },
+    {
+      "number": "0441",
+      "map_label_words": "FACILITY SOFTBALL WOMEN'S",
+      "osm_id": "w177627451",
+      "osm_name": "Women's Softball Facility",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "FACILITY",
+        "SOFTBALL",
+        "WOMEN"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.891067,
+        33.585093
+      ]
+    },
+    {
+      "number": "0418",
+      "map_label_words": "FACILITY TRAINING FOOTBALL",
+      "osm_id": "w177621747",
+      "osm_name": "Athletic Training Complex",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "TRAINING"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.871536,
+        33.58957
+      ]
+    },
+    {
+      "number": "0383",
+      "map_label_words": "ROOM LOCKER",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.876992,
+        33.589299
+      ]
+    },
+    {
+      "number": "0301",
+      "map_label_words": "E.S. CLUBHOUSE BASEBALL",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.875842,
+        33.588971
+      ]
+    },
+    {
+      "number": "0385",
+      "map_label_words": "CENTER CULTURAL INTERNATIONAL",
+      "osm_id": "w77809690",
+      "osm_name": "International Cultural Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CULTURAL",
+        "INTERNATIONAL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.886728,
+        33.588967
+      ]
+    },
+    {
+      "number": "0414",
+      "map_label_words": "CLUBHOUSE BASEBALL",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.876205,
+        33.589246
+      ]
+    },
+    {
+      "number": "0381",
+      "map_label_words": "OFFICE TICKET",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.877879,
+        33.589236
+      ]
+    },
+    {
+      "number": "0419",
+      "map_label_words": "MARSHA CENTER SHARP",
+      "osm_id": "w177618620",
+      "osm_name": "Marsha Sharp Center for Student Athletics",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MARSHA",
+        "SHARP"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874731,
+        33.589034
+      ]
+    },
+    {
+      "number": "0407",
+      "map_label_words": "PRESSBOX PEVEHOUSE BEVERLY",
+      "osm_id": "w769001063",
+      "osm_name": "",
+      "method": "nearest footprint (1 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.891892,
+        33.584867
+      ]
+    },
+    {
+      "number": "0273",
+      "map_label_words": "PLANT COOLING HEATING CENTRAL &",
+      "osm_id": "w77712974",
+      "osm_name": "Central Heating & Cooling I",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CENTRAL",
+        "COOLING",
+        "HEATING"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.88574,
+        33.584231
+      ]
+    },
+    {
+      "number": "0274",
+      "map_label_words": "LAW",
+      "osm_id": "w78290251",
+      "osm_name": "Texas Tech School of Law",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "LAW"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.886685,
+        33.578956
+      ]
+    },
+    {
+      "number": "0125",
+      "map_label_words": "STATION T.V. EDUCATIONAL",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.889245,
+        33.581514
+      ]
+    },
+    {
+      "number": "0397",
+      "map_label_words": "SCIENCES FOOD & LAB ANIMAL &",
+      "osm_id": "w177621743",
+      "osm_name": "Animal and Food Sciences",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ANIMAL",
+        "FOOD",
+        "SCIENCES"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.888511,
+        33.583072
+      ]
+    },
+    {
+      "number": "0390",
+      "map_label_words": "ARENA SUPERMARKETS UNITED",
+      "osm_id": "w78290254",
+      "osm_name": "United Supermarkets Arena",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ARENA",
+        "SUPERMARKETS",
+        "UNITED"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.886596,
+        33.581282
+      ]
+    },
+    {
+      "number": "0342",
+      "map_label_words": "MEAT ARENA LAB LIVESTOCK &",
+      "osm_id": "w78064480",
+      "osm_name": "Livestock Arena / Meat Lab",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ARENA",
+        "LAB",
+        "LIVESTOCK",
+        "MEAT"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.889361,
+        33.582878
+      ]
+    },
+    {
+      "number": "0232",
+      "map_label_words": "HALL STANGEL",
+      "osm_id": "w77606345",
+      "osm_name": "Stangel Murdough Residence Hall",
+      "method": "nearest footprint (2 m)",
+      "name_token_overlap": [
+        "STANGEL"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.879923,
+        33.58345
+      ]
+    },
+    {
+      "number": "0388",
+      "map_label_words": "SERVICE ATHLETIC MECH. BASEBALL",
+      "osm_id": "w78055455",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.877681,
+        33.588349
+      ]
+    },
+    {
+      "number": "0299",
+      "map_label_words": "E.S. ADDICTIONS STUDY OF FOR",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.873229,
+        33.582307
+      ]
+    },
+    {
+      "number": "0298",
+      "map_label_words": "E.S.",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.873887,
+        33.58081
+      ]
+    },
+    {
+      "number": "0297",
+      "map_label_words": "E.S.",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.881163,
+        33.582749
+      ]
+    },
+    {
+      "number": "0384",
+      "map_label_words": "ROOM LOCKER DAN CONCESSIONS",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.877043,
+        33.588631
+      ]
+    },
+    {
+      "number": "0133",
+      "map_label_words": "ED. & COMM. AG.",
+      "osm_id": "w77698786",
+      "osm_name": "Agricultural Education",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.877296,
+        33.582851
+      ]
+    },
+    {
+      "number": "0401",
+      "map_label_words": "SCIENCE EXPERIMENTAL",
+      "osm_id": "w337402492",
+      "osm_name": "Experimental Sciences Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "EXPERIMENTAL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.877505,
+        33.585678
+      ]
+    },
+    {
+      "number": "0207",
+      "map_label_words": "ENGINEERING CHEMICAL FIELD",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.876694,
+        33.587852
+      ]
+    },
+    {
+      "number": "0012",
+      "map_label_words": "HALL HOLDEN",
+      "osm_id": "r4771132",
+      "osm_name": "Holden Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HOLDEN"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873537,
+        33.585752
+      ]
+    },
+    {
+      "number": "0001",
+      "map_label_words": "SCIENCES HUMAN",
+      "osm_id": "w77692094",
+      "osm_name": "Human Sciences Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HUMAN",
+        "SCIENCES"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873056,
+        33.583385
+      ]
+    },
+    {
+      "number": "0345",
+      "map_label_words": "TEMP. ENGINEERING CHEMICAL ENGINEERING CHEMICAL",
+      "osm_id": "w78290525",
+      "osm_name": "Industrial, Mechanical & Systems Engineering",
+      "method": "nearest footprint (24 m)",
+      "name_token_overlap": [
+        "ENGINEERING"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.876842,
+        33.587513
+      ]
+    },
+    {
+      "number": "0016",
+      "map_label_words": "ENGINEERING AND MANUFACTURING SYSTEMS INDUSTRIAL, TEMP.",
+      "osm_id": "w78290525",
+      "osm_name": "Industrial, Mechanical & Systems Engineering",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "INDUSTRIAL",
+        "SYSTEMS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.876301,
+        33.587018
+      ]
+    },
+    {
+      "number": "0322",
+      "map_label_words": "CENTER RESEARCH ENGINEERING",
+      "osm_id": "w75509109",
+      "osm_name": "Engineering and Materials Research Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "RESEARCH"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.875408,
+        33.585242
+      ]
+    },
+    {
+      "number": "0013",
+      "map_label_words": "INSTITUTE WIND NATIONAL MAINTENANCE/CANTON GROUNDS",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.876269,
+        33.585573
+      ]
+    },
+    {
+      "number": "0006",
+      "map_label_words": "SCIENCES MATHEMATICAL",
+      "osm_id": "w77612510",
+      "osm_name": "Mathematics & Statistics",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.876213,
+        33.584932
+      ]
+    },
+    {
+      "number": "0211",
+      "map_label_words": "WILDLIFE & FISHERIES ANNEX CASNR",
+      "osm_id": "w77698787",
+      "osm_name": "Fisheries & Wildlife Research",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "FISHERIES",
+        "WILDLIFE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.878875,
+        33.582883
+      ]
+    },
+    {
+      "number": "0210",
+      "map_label_words": "LAB TECHNOLOGY AND ENGINEERING",
+      "osm_id": "w77688008",
+      "osm_name": "Engineering & Technology Lab",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "LAB",
+        "TECHNOLOGY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.87371,
+        33.587018
+      ]
+    },
+    {
+      "number": "0190",
+      "map_label_words": "MOVEMENT CREATIVE",
+      "osm_id": "w405803331",
+      "osm_name": "Creative Motion Dance Studio",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CREATIVE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872706,
+        33.588069
+      ]
+    },
+    {
+      "number": "0034",
+      "map_label_words": "HALL SNEED",
+      "osm_id": "w77606347",
+      "osm_name": "Sneed Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "SNEED"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.87141,
+        33.585463
+      ]
+    },
+    {
+      "number": "0348",
+      "map_label_words": "E.S.",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.872617,
+        33.587358
+      ]
+    },
+    {
+      "number": "0300",
+      "map_label_words": "E.S.",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.87267,
+        33.584623
+      ]
+    },
+    {
+      "number": "0009",
+      "map_label_words": "ENGINEERING CIVIL LAB",
+      "osm_id": "w77688006",
+      "osm_name": "Civil Engineering",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CIVIL",
+        "ENGINEERING"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873886,
+        33.586486
+      ]
+    },
+    {
+      "number": "0470",
+      "map_label_words": "CENTER LIVERMORE FIELD",
+      "osm_id": "w531605595",
+      "osm_name": "Livermore Center",
+      "method": "nearest footprint (2 m)",
+      "name_token_overlap": [
+        "LIVERMORE"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.875944,
+        33.587899
+      ]
+    },
+    {
+      "number": "0246",
+      "map_label_words": "COMMUNICATION MEDIA &",
+      "osm_id": "w77698773",
+      "osm_name": "College of Media and Communication",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "COMMUNICATION",
+        "MEDIA"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.8805,
+        33.581988
+      ]
+    },
+    {
+      "number": "0272",
+      "map_label_words": "ARCHITECTURE",
+      "osm_id": "w77698778",
+      "osm_name": "Architecture Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ARCHITECTURE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.880818,
+        33.58081
+      ]
+    },
+    {
+      "number": "0335",
+      "map_label_words": "ART",
+      "osm_id": "w77698775",
+      "osm_name": "Art Building",
+      "method": "nearest footprint (4 m)",
+      "name_token_overlap": [
+        "ART"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.880156,
+        33.580795
+      ]
+    },
+    {
+      "number": "0321",
+      "map_label_words": "MANAGEMENT WILDLIFE SW GODDARD RANGE",
+      "osm_id": "r3618990",
+      "osm_name": "Goddard Range and Wildlife Management Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "GODDARD",
+        "MANAGEMENT",
+        "RANGE",
+        "WILDLIFE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.878183,
+        33.582122
+      ]
+    },
+    {
+      "number": "0011",
+      "map_label_words": "MUSIC BUILDING",
+      "osm_id": "w77692095",
+      "osm_name": "Music Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MUSIC"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874557,
+        33.581057
+      ]
+    },
+    {
+      "number": "0010",
+      "map_label_words": "BUILDING UNION STUDENT",
+      "osm_id": "w75509106",
+      "osm_name": "Student Union",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "STUDENT",
+        "UNION"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874822,
+        33.581528
+      ]
+    },
+    {
+      "number": "0025",
+      "map_label_words": "HALL MCCLELLAN OFFICE",
+      "osm_id": "w77693444",
+      "osm_name": "McClellan Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MCCLELLAN"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873286,
+        33.58138
+      ]
+    },
+    {
+      "number": "0302",
+      "map_label_words": "E.S. CENTER",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.881119,
+        33.5856
+      ]
+    },
+    {
+      "number": "0028",
+      "map_label_words": "HALL DRANE",
+      "osm_id": "w77693456",
+      "osm_name": "Drane Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "DRANE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872327,
+        33.5816
+      ]
+    },
+    {
+      "number": "0443",
+      "map_label_words": "ADDICTIONS STUDY & OF CENTER FOR CDRC",
+      "osm_id": "w77692092",
+      "osm_name": "Child Development Research Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.873394,
+        33.582687
+      ]
+    },
+    {
+      "number": "0343",
+      "map_label_words": "CENTER RECREATION STUDENT EWALT",
+      "osm_id": "w78290252",
+      "osm_name": "Student Recreation Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "RECREATION",
+        "STUDENT"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.884839,
+        33.582592
+      ]
+    },
+    {
+      "number": "0323",
+      "map_label_words": "FACILITIES AQUATIC RECREATIONAL",
+      "osm_id": "w78290253",
+      "osm_name": "Student Pool",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.884292,
+        33.583786
+      ]
+    },
+    {
+      "number": "0374",
+      "map_label_words": "NORTH ENGINEERING MECHANICAL",
+      "osm_id": "w1088962638",
+      "osm_name": "Mechnical Engineering North",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "NORTH"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874921,
+        33.588444
+      ]
+    },
+    {
+      "number": "0003",
+      "map_label_words": "SOUTH ENGINEERING MECHANICAL",
+      "osm_id": "w1088962637",
+      "osm_name": "Mechanical Engineering South",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "MECHANICAL",
+        "SOUTH"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874693,
+        33.5879
+      ]
+    },
+    {
+      "number": "0004",
+      "map_label_words": "ENGINEERING ELECTRICAL ENGINEERING",
+      "osm_id": "w78290533",
+      "osm_name": "Pulse Lab",
+      "method": "nearest footprint (9 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.875642,
+        33.586531
+      ]
+    },
+    {
+      "number": "0206",
+      "map_label_words": "CENTER ENGINEERING SOUTH CENTER ENGINEERING",
+      "osm_id": "w1088962635",
+      "osm_name": "Engineering Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.87533,
+        33.587482
+      ]
+    },
+    {
+      "number": "0437",
+      "map_label_words": "HALL MURRAY",
+      "osm_id": "w177618257",
+      "osm_name": "Murray Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "MURRAY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.878732,
+        33.586594
+      ]
+    },
+    {
+      "number": "0310",
+      "map_label_words": "ROOM DRESSING TRACK",
+      "osm_id": "w78055459",
+      "osm_name": "",
+      "method": "nearest footprint (0 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.878241,
+        33.587259
+      ]
+    },
+    {
+      "number": "0391",
+      "map_label_words": "HALLS RESIDENCE CARPENTER/WELLS",
+      "osm_id": "r10012648",
+      "osm_name": "Carpenter/Wells Residential Complex",
+      "method": "nearest footprint (7 m)",
+      "name_token_overlap": [
+        "CARPENTER",
+        "WELLS"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.880158,
+        33.585777
+      ]
+    },
+    {
+      "number": "0420",
+      "map_label_words": "CENTER WELLNESS STUDENT",
+      "osm_id": "w177618619",
+      "osm_name": "Student Wellness Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "STUDENT",
+        "WELLNESS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.881646,
+        33.585964
+      ]
+    },
+    {
+      "number": "0305",
+      "map_label_words": "ANNEX PLANT PHYSICAL",
+      "osm_id": "w77712927",
+      "osm_name": "",
+      "method": "nearest footprint (4 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.884693,
+        33.585404
+      ]
+    },
+    {
+      "number": "0372",
+      "map_label_words": "SERVICES HOUSING",
+      "osm_id": "w77712994",
+      "osm_name": "Housing Services",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HOUSING",
+        "SERVICES"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.885545,
+        33.585751
+      ]
+    },
+    {
+      "number": "0319",
+      "map_label_words": "GREENHOUSE UNIVERSITY",
+      "osm_id": "w178113807",
+      "osm_name": "Plant Sciences Greenhouse",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "GREENHOUSE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.886961,
+        33.584111
+      ]
+    },
+    {
+      "number": "0440",
+      "map_label_words": "LANIER",
+      "osm_id": "w78290251",
+      "osm_name": "Texas Tech School of Law",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.887444,
+        33.579043
+      ]
+    },
+    {
+      "number": "0231",
+      "map_label_words": "THEATRE MAEDGEN, CHARLES JR. E.",
+      "osm_id": "w77697909",
+      "osm_name": "University Theatre",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "THEATRE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.877732,
+        33.580115
+      ]
+    },
+    {
+      "number": "0393",
+      "map_label_words": "ENGLISH/PHILOSOPHY MOD. SCIENCE",
+      "osm_id": "w77612541",
+      "osm_name": "English/Philosophy Building",
+      "method": "nearest footprint (13 m)",
+      "name_token_overlap": [
+        "ENGLISH",
+        "PHILOSOPHY"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.879299,
+        33.581253
+      ]
+    },
+    {
+      "number": "0242",
+      "map_label_words": "AND LIT MOD. CLASS. LANG & BARN DAIRY",
+      "osm_id": "r4771131",
+      "osm_name": "Foreign Language Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.878542,
+        33.580967
+      ]
+    },
+    {
+      "number": "0392",
+      "map_label_words": "EDUCATION",
+      "osm_id": "w77612539",
+      "osm_name": "Education Building",
+      "method": "nearest footprint (8 m)",
+      "name_token_overlap": [
+        "EDUCATION"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.879267,
+        33.580349
+      ]
+    },
+    {
+      "number": "0209",
+      "map_label_words": "SCIENCE (SOUTH) BAYER PLANT (WEST) MANAGEMENT PLANT WILDLIFE",
+      "osm_id": "w270670718",
+      "osm_name": "Bayer Plant Science Building",
+      "method": "nearest footprint (4 m)",
+      "name_token_overlap": [
+        "BAYER",
+        "PLANT",
+        "SCIENCE"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.878521,
+        33.581707
+      ]
+    },
+    {
+      "number": "0226",
+      "map_label_words": "HALL WALL",
+      "osm_id": "r9403464",
+      "osm_name": "Wall/Gates Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "WALL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.876626,
+        33.579027
+      ]
+    },
+    {
+      "number": "0406",
+      "map_label_words": "GARAGE PARKING FLINT",
+      "osm_id": "w177618618",
+      "osm_name": "Flint Ave Garage",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "FLINT",
+        "GARAGE"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.881068,
+        33.579296
+      ]
+    },
+    {
+      "number": "0267",
+      "map_label_words": "FACILITY DINING COMPLEX",
+      "osm_id": "w77712944",
+      "osm_name": "Wiggins Complex/Dining Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "COMPLEX",
+        "DINING"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.883741,
+        33.579617
+      ]
+    },
+    {
+      "number": "0325",
+      "map_label_words": "TECHNOLOGY FOOD AG. SCIENCE AGRICULTURAL",
+      "osm_id": "w1116086967",
+      "osm_name": "Food Technology",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "FOOD",
+        "TECHNOLOGY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.876412,
+        33.582584
+      ]
+    },
+    {
+      "number": "0191",
+      "map_label_words": "HALL WEEKS",
+      "osm_id": "w77612529",
+      "osm_name": "Weeks Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "WEEKS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.871347,
+        33.583482
+      ]
+    },
+    {
+      "number": "0005",
+      "map_label_words": "CHEMISTRY",
+      "osm_id": "w75509110",
+      "osm_name": "Chemistry Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CHEMISTRY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.876267,
+        33.584033
+      ]
+    },
+    {
+      "number": "0007",
+      "map_label_words": "SCIENCE AGRICULTURAL",
+      "osm_id": "w77698785",
+      "osm_name": "Agricultural Sciences Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "AGRICULTURAL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.875991,
+        33.582994
+      ]
+    },
+    {
+      "number": "0031",
+      "map_label_words": "COTTAGE SCIENCE HUMAN",
+      "osm_id": "w77612529",
+      "osm_name": "Weeks Hall",
+      "method": "nearest footprint (32 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.872172,
+        33.583393
+      ]
+    },
+    {
+      "number": "0205",
+      "map_label_words": "LIBRARY LIBRARY COLL./SPECIAL",
+      "osm_id": "w75508850",
+      "osm_name": "Texas Tech University Library",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "LIBRARY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.876471,
+        33.581543
+      ]
+    },
+    {
+      "number": "0018",
+      "map_label_words": "OFFICE DEVELOPMENT E.S.",
+      "osm_id": "w77693443",
+      "osm_name": "Development Building",
+      "method": "nearest footprint (9 m)",
+      "name_token_overlap": [
+        "DEVELOPMENT"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.873104,
+        33.58188
+      ]
+    },
+    {
+      "number": "0027",
+      "map_label_words": "HALL DOAK COTTAGE",
+      "osm_id": "w77692091",
+      "osm_name": "Doak Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "DOAK"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872191,
+        33.582855
+      ]
+    },
+    {
+      "number": "0008",
+      "map_label_words": "SCIENCE",
+      "osm_id": "w77612519",
+      "osm_name": "Science Building",
+      "method": "nearest footprint (1 m)",
+      "name_token_overlap": [
+        "SCIENCE"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.877344,
+        33.584304
+      ]
+    },
+    {
+      "number": "0033",
+      "map_label_words": "HALL WEST",
+      "osm_id": "w77606346",
+      "osm_name": "West Hall",
+      "method": "nearest footprint (5 m)",
+      "name_token_overlap": [
+        "WEST"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.872466,
+        33.585473
+      ]
+    },
+    {
+      "number": "0387",
+      "map_label_words": "COLL. LIBRARY COLL./SPECIAL SW PAVILLION",
+      "osm_id": "w77697918",
+      "osm_name": "Southwest Collection/Special Collection Library",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "LIBRARY",
+        "SPECIAL"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.877172,
+        33.581841
+      ]
+    },
+    {
+      "number": "0227",
+      "map_label_words": "HALL GATES",
+      "osm_id": "r9403464",
+      "osm_name": "Wall/Gates Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "GATES"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.87758,
+        33.579027
+      ]
+    },
+    {
+      "number": "0442",
+      "map_label_words": "(MAIN) INNOVATION SEEDS CROPSCIENCE",
+      "osm_id": "w464250209",
+      "osm_name": "University College",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.885727,
+        33.58858
+      ]
+    },
+    {
+      "number": "0439",
+      "map_label_words": "ENGINEERING CHEMICAL ENGINEERING CHEMICAL",
+      "osm_id": "w531605594",
+      "osm_name": "Chemical Engineering",
+      "method": "nearest footprint (3 m)",
+      "name_token_overlap": [
+        "CHEMICAL",
+        "ENGINEERING"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.876646,
+        33.587681
+      ]
+    },
+    {
+      "number": "NC0040",
+      "map_label_words": "SIDE WEST",
+      "osm_id": "r9104954",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.874177,
+        33.590961
+      ]
+    },
+    {
+      "number": "0026",
+      "map_label_words": "CENTER ALUMNI MERKET",
+      "osm_id": "w177619518",
+      "osm_name": "McKenzie-Merket Alumni Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ALUMNI",
+        "MERKET"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872944,
+        33.579421
+      ]
+    },
+    {
+      "number": "NI0001",
+      "map_label_words": "CHAPEL HANCE",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.871339,
+        33.579023
+      ]
+    },
+    {
+      "number": "0479",
+      "map_label_words": "HALL TALKINGTON & MARGARET JT",
+      "osm_id": "w335654157",
+      "osm_name": "J.T. and Margaret Talkington Residence Hall",
+      "method": "nearest footprint (0 m)",
+      "name_token_overlap": [
+        "MARGARET",
+        "TALKINGTON"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.874777,
+        33.578926
+      ]
+    },
+    {
+      "number": "0438",
+      "map_label_words": "BUSINESS OF COLLEGE HONORS RAWLS",
+      "osm_id": "w177618256",
+      "osm_name": "Rawls College of Business",
+      "method": "nearest footprint (17 m)",
+      "name_token_overlap": [
+        "BUSINESS",
+        "COLLEGE",
+        "RAWLS"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.879292,
+        33.587561
+      ]
+    },
+    {
+      "number": "0400",
+      "map_label_words": "SHOP PARKING UNIVERSITY",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.879984,
+        33.590912
+      ]
+    },
+    {
+      "number": "0476",
+      "map_label_words": "NRHC (MAIN) INNOVATION",
+      "osm_id": "w464250211",
+      "osm_name": "",
+      "method": "nearest footprint (7 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.885338,
+        33.588282
+      ]
+    },
+    {
+      "number": "0223",
+      "map_label_words": "MANAGEMENT SPORT & KINESIOLOGY",
+      "osm_id": "w383931842",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.883888,
+        33.585059
+      ]
+    },
+    {
+      "number": "0081",
+      "map_label_words": "ANNEX CASNR",
+      "osm_id": "w77698788",
+      "osm_name": "Landscape Architecture and Range Wildlife and Fisheries Management",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.878301,
+        33.582684
+      ]
+    },
+    {
+      "number": "0478",
+      "map_label_words": "FACILITY COMMONS DINING THE",
+      "osm_id": "w340313065",
+      "osm_name": "The Commons Food Court",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "COMMONS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874182,
+        33.579584
+      ]
+    },
+    {
+      "number": "0398",
+      "map_label_words": "AUTISM FOR CENTER BURKHART",
+      "osm_id": "w340313066",
+      "osm_name": "Burkhart Center for Autism Education & Research",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "AUTISM",
+        "BURKHART",
+        "FOR"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.878452,
+        33.580108
+      ]
+    },
+    {
+      "number": "0237",
+      "map_label_words": "ANNEX 3D ART",
+      "osm_id": "w77712986",
+      "osm_name": "Art 3D Annex",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ANNEX",
+        "ART"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.884991,
+        33.584794
+      ]
+    },
+    {
+      "number": "0344",
+      "map_label_words": "",
+      "osm_id": "w78290252",
+      "osm_name": "Student Recreation Center",
+      "method": "nearest footprint (4 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.884184,
+        33.582364
+      ]
+    },
+    {
+      "number": "0346",
+      "map_label_words": "",
+      "osm_id": "w78290252",
+      "osm_name": "Student Recreation Center",
+      "method": "nearest footprint (48 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.883791,
+        33.582127
+      ]
+    },
+    {
+      "number": "0349",
+      "map_label_words": "",
+      "osm_id": "w78290252",
+      "osm_name": "Student Recreation Center",
+      "method": "nearest footprint (12 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.88352,
+        33.582959
+      ]
+    },
+    {
+      "number": "0036",
+      "map_label_words": "HALL GORDON",
+      "osm_id": "w77688027",
+      "osm_name": "Gordon/Bledsoe Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "GORDON"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872102,
+        33.586372
+      ]
+    },
+    {
+      "number": "0035",
+      "map_label_words": "HALL BLEDSOE",
+      "osm_id": "w77688027",
+      "osm_name": "Gordon/Bledsoe Residence Hall",
+      "method": "nearest footprint (8 m)",
+      "name_token_overlap": [
+        "BLEDSOE"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.871258,
+        33.586364
+      ]
+    },
+    {
+      "number": "0029",
+      "map_label_words": "HALL HORN HALL KNAPP",
+      "osm_id": "w77693451",
+      "osm_name": "Horn/Knapp Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HORN",
+        "KNAPP"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.872545,
+        33.580474
+      ]
+    },
+    {
+      "number": "0030",
+      "map_label_words": "HALL KNAPP HALL HORN",
+      "osm_id": "w77693451",
+      "osm_name": "Horn/Knapp Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HORN",
+        "KNAPP"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873139,
+        33.580543
+      ]
+    },
+    {
+      "number": "0235",
+      "map_label_words": "HALL CLEMENT",
+      "osm_id": "r9403465",
+      "osm_name": "Hulen/Clement Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CLEMENT"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.880181,
+        33.578987
+      ]
+    },
+    {
+      "number": "0234",
+      "map_label_words": "HALL HULEN",
+      "osm_id": "r9403465",
+      "osm_name": "Hulen/Clement Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HULEN"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.87919,
+        33.579018
+      ]
+    },
+    {
+      "number": "0264",
+      "map_label_words": "HALL CHITWOOD",
+      "osm_id": "w177619519",
+      "osm_name": "Chitwood Weymouth Residence Hall",
+      "method": "nearest footprint (2 m)",
+      "name_token_overlap": [
+        "CHITWOOD"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.882729,
+        33.580232
+      ]
+    },
+    {
+      "number": "0265",
+      "map_label_words": "HALL COLEMAN",
+      "osm_id": "w337421261",
+      "osm_name": "Coleman Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "COLEMAN"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.882666,
+        33.57886
+      ]
+    },
+    {
+      "number": "0266",
+      "map_label_words": "HALL WEYMOUTH",
+      "osm_id": "w177619519",
+      "osm_name": "Chitwood Weymouth Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "WEYMOUTH"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.88236,
+        33.579662
+      ]
+    },
+    {
+      "number": "0233",
+      "map_label_words": "HALL MURDOUGH",
+      "osm_id": "w77606345",
+      "osm_name": "Stangel Murdough Residence Hall",
+      "method": "nearest footprint (7 m)",
+      "name_token_overlap": [
+        "MURDOUGH"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.881026,
+        33.58359
+      ]
+    },
+    {
+      "number": "NI1000",
+      "map_label_words": "EDUCATION CARE CENTER GERIATRIC GARRISON &",
+      "osm_id": "w78057635",
+      "osm_name": "Garrison Geriatric Education and Care Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "CARE",
+        "EDUCATION",
+        "GARRISON",
+        "GERIATRIC"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.893729,
+        33.59309
+      ]
+    },
+    {
+      "number": "NI1001",
+      "map_label_words": "LAB CONSERVATION WATER STRESS AND",
+      "osm_id": "w78290521",
+      "osm_name": "USDA Agriculture Research Service",
+      "method": "nearest footprint (6 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.897694,
+        33.59291
+      ]
+    },
+    {
+      "number": "485",
+      "map_label_words": "HOUSE 2 RAWLS PUMP",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.89545,
+        33.594587
+      ]
+    },
+    {
+      "number": "0351",
+      "map_label_words": "MECH. BASEBALL OFFICE",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.877899,
+        33.588746
+      ]
+    },
+    {
+      "number": "410",
+      "map_label_words": "CONCESSIONS ROOM LOCKER",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.87699,
+        33.589042
+      ]
+    },
+    {
+      "number": "0156",
+      "map_label_words": "STORAGE THROWS TRACK",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.88242,
+        33.592117
+      ]
+    },
+    {
+      "number": "0452",
+      "map_label_words": "FACILITY INDOOR GERALD",
+      "osm_id": "w177850971",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.899493,
+        33.583402
+      ]
+    },
+    {
+      "number": "0457",
+      "map_label_words": "",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.897688,
+        33.586037
+      ]
+    },
+    {
+      "number": "0456",
+      "map_label_words": "SUPPORT SOCCER 1-4",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.89712,
+        33.585209
+      ]
+    },
+    {
+      "number": "0024",
+      "map_label_words": "PAVILLION AG. TECHNOLOGY FOOD ED.",
+      "osm_id": "w77697917",
+      "osm_name": "Agricultural Pavillion",
+      "method": "nearest footprint (1 m)",
+      "name_token_overlap": [
+        "PAVILLION"
+      ],
+      "confidence": "medium",
+      "lonlat": [
+        -101.876835,
+        33.582303
+      ]
+    },
+    {
+      "number": "0477",
+      "map_label_words": "",
+      "osm_id": "w464136799",
+      "osm_name": "West Village Residence Hall A",
+      "method": "nearest footprint (14 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.889624,
+        33.578962
+      ]
+    },
+    {
+      "number": "0271",
+      "map_label_words": "BIOLOGY",
+      "osm_id": "w77612525",
+      "osm_name": "Biology Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "BIOLOGY"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.878106,
+        33.58517
+      ]
+    },
+    {
+      "number": "0002",
+      "map_label_words": "ADMINISTRATION",
+      "osm_id": "w75509107",
+      "osm_name": "Administration Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ADMINISTRATION"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.874729,
+        33.583526
+      ]
+    },
+    {
+      "number": "0189",
+      "map_label_words": "ENGINEERING PETROLEUM TERRY FULLER",
+      "osm_id": "w270670719",
+      "osm_name": "Petroleum Engineering",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "ENGINEERING",
+        "PETROLEUM"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873734,
+        33.587698
+      ]
+    },
+    {
+      "number": "0212",
+      "map_label_words": "PLANT PHYSICAL",
+      "osm_id": "w77712935",
+      "osm_name": "Physical Plant",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "PHYSICAL",
+        "PLANT"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.883812,
+        33.586059
+      ]
+    },
+    {
+      "number": "0411",
+      "map_label_words": "WILDLIFE",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.879255,
+        33.582384
+      ]
+    },
+    {
+      "number": "0230",
+      "map_label_words": "SCIENCES PSYCHOLOGICAL",
+      "osm_id": "w77692097",
+      "osm_name": "Psychology Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.8772,
+        33.580698
+      ]
+    },
+    {
+      "number": "0379",
+      "map_label_words": "GREENHOUSE SCIENCE BAYER CROP",
+      "osm_id": "w464250212",
+      "osm_name": "",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.886686,
+        33.587214
+      ]
+    },
+    {
+      "number": "0409",
+      "map_label_words": "OFFICE",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.892219,
+        33.581346
+      ]
+    },
+    {
+      "number": "0482",
+      "map_label_words": "RESEARCH INNOVATION PARK",
+      "osm_id": "w472210740",
+      "osm_name": "TTU Innovation Hub",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "INNOVATION"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.899361,
+        33.591385
+      ]
+    },
+    {
+      "number": "NC0505",
+      "map_label_words": "EAST HOUSE PUMP",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.899685,
+        33.59076
+      ]
+    },
+    {
+      "number": "0377",
+      "map_label_words": "BUILDING SYSTEM OFFICE",
+      "osm_id": "w464136806",
+      "osm_name": "TTU System Administration Building",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "SYSTEM"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.89303,
+        33.581334
+      ]
+    },
+    {
+      "number": "0368",
+      "map_label_words": "",
+      "osm_id": "w78290533",
+      "osm_name": "Pulse Lab",
+      "method": "label inside footprint",
+      "name_token_overlap": [],
+      "confidence": "medium",
+      "lonlat": [
+        -101.87651,
+        33.586351
+      ]
+    },
+    {
+      "number": "0454",
+      "map_label_words": "HALL COLLEGE HONORS",
+      "osm_id": "w531384578",
+      "osm_name": "Honors Residence Hall",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "HONORS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.880012,
+        33.587045
+      ]
+    },
+    {
+      "number": "0453",
+      "map_label_words": "",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.899158,
+        33.586181
+      ]
+    },
+    {
+      "number": "0083",
+      "map_label_words": "(SOUTH) PLANT MANAGEMENT SW WILDLIFE",
+      "osm_id": "w270670718",
+      "osm_name": "Bayer Plant Science Building",
+      "method": "nearest footprint (12 m)",
+      "name_token_overlap": [
+        "PLANT"
+      ],
+      "confidence": "low",
+      "lonlat": [
+        -101.878002,
+        33.581752
+      ]
+    },
+    {
+      "number": "NC0436",
+      "map_label_words": "SHED MAINT. SOFTBALL REC.",
+      "osm_id": null,
+      "osm_name": "",
+      "method": null,
+      "name_token_overlap": [],
+      "confidence": "unmatched",
+      "lonlat": [
+        -101.895071,
+        33.584965
+      ]
+    },
+    {
+      "number": "0408",
+      "map_label_words": "CENTRE PERFORMANCE SPORTS",
+      "osm_id": "w567946419",
+      "osm_name": "Sports Performance Center",
+      "method": "label inside footprint",
+      "name_token_overlap": [
+        "PERFORMANCE",
+        "SPORTS"
+      ],
+      "confidence": "high",
+      "lonlat": [
+        -101.873086,
+        33.589466
+      ]
+    },
+    {
+      "number": "1120",
+      "map_label_words": "MAIN TECH STREET",
+      "osm_id": "w459470594",
+      "osm_name": "Saint Elizabeth Catholic Church",
+      "method": "nearest footprint (3 m)",
+      "name_token_overlap": [],
+      "confidence": "low",
+      "lonlat": [
+        -101.86744,
+        33.584931
+      ]
+    }
+  ]
+}

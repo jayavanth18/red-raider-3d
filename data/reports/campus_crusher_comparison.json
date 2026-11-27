@@ -1,0 +1,97 @@
+{
+  "transform": {
+    "description": "lonlat = to_lonlat(s * R @ [x, -y] + t); x/y are Campus Crusher local coords",
+    "scale": 1.001663,
+    "rotation_deg": -0.0059,
+    "translation_m_from_pipeline_origin": [
+      88.99,
+      144.77
+    ],
+    "cc_origin_lonlat": [
+      -101.8773412,
+      33.5856053
+    ],
+    "control_points": 115,
+    "residual_m": {
+      "median": 0.74,
+      "p90": 1.25,
+      "max": 4.2
+    }
+  },
+  "counts": {
+    "cc_buildings": 217,
+    "cc_named": 131,
+    "cc_unique_names": 116,
+    "osm_buildings_in_extract": 17733,
+    "osm_buildings_in_campus_polygon": 238,
+    "osm_buildings_in_cc_extent": 238,
+    "matched_pairs_iou_ge_0_5": 217,
+    "osm_matched_by_multiple_cc": 1,
+    "only_in_cc": 0,
+    "only_in_osm_campus": 36,
+    "cc_trees": 1167,
+    "cc_roads": 2353,
+    "cc_areas": 259
+  },
+  "iou": {
+    "median": 0.966,
+    "p10": 0.755,
+    "min": 0.51
+  },
+  "vertices_matched": {
+    "cc_median": 9.0,
+    "osm_median": 9.0,
+    "cc_fewer": 57,
+    "equal": 144,
+    "cc_more": 16
+  },
+  "osm_campus_tag_coverage": {
+    "name": 120,
+    "height": 3,
+    "building:levels": 16,
+    "roof:shape": 2,
+    "roof:colour": 2
+  },
+  "cc_height_values": {
+    "14": 111,
+    "9.8": 45,
+    "13": 26,
+    "5.6": 7,
+    "8": 6,
+    "8.7": 5,
+    "15": 4,
+    "12.3": 3,
+    "11": 2,
+    "5.1": 2,
+    "40.8": 2,
+    "23.1": 1,
+    "15.9": 1,
+    "63.4": 1,
+    "48.1": 1
+  },
+  "cc_height_source_vs_osm": {
+    "no osm height data (osm building=yes) -> cc=14": 62,
+    "no osm height data (osm building=yes) -> cc=9.8": 45,
+    "no osm height data (osm building=university) -> cc=14": 32,
+    "no osm height data (osm building=dormitory) -> cc=13": 26,
+    "osm building:levels -> cc=derived": 13,
+    "no osm height data (osm building=college) -> cc=14": 10,
+    "no osm height data (osm building=roof) -> cc=5.6": 7,
+    "no osm height data (osm building=hospital) -> cc=14": 5,
+    "no osm height data (osm building=roof) -> cc=8": 4,
+    "osm height tag -> cc=derived": 3,
+    "no osm height data (osm building=yes) -> cc=15": 2,
+    "no osm height data (osm building=public) -> cc=14": 2,
+    "no osm height data (osm building=greenhouse) -> cc=8": 1,
+    "no osm height data (osm building=grandstand) -> cc=15": 1,
+    "no osm height data (osm building=farm_auxiliary) -> cc=11": 1,
+    "no osm height data (osm building=retail) -> cc=11": 1,
+    "no osm height data (osm building=stadium) -> cc=15": 1,
+    "no osm height data (osm building=yes) -> cc=8": 1
+  },
+  "name_differences": [],
+  "only_in_cc": [],
+  "cc_parts_buildings": [
+    "College of Media and Communication"
+  ]
+}
