@@ -134,8 +134,35 @@ def main():
                 oneway = t.get("oneway") == "yes" or hw.startswith("motorway")
                 lanes = 2 if hw in ("motorway", "trunk", "primary", "secondary") else 1
                 drive.append({"c": flat, "v": speeds[hw], "o": 1 if oneway else 0, "l": lanes, "len": round(g.length)})
-            elif hw in ("footway", "path", "pedestrian") and area_of_interest.contains(g.interpolate(0.5, normalized=True)):
+            elif hw in ("footway", "path", "pedestrian") and not t.get("bridge") and area_of_interest.contains(g.interpolate(0.5, normalized=True)):
                 walk.append({"c": flat, "len": round(g.length), "on": 1 if campus.contains(g.interpolate(0.5, normalized=True)) else 0})
+
+    # ------------------------------------------------------------------ pedestrian / cycle bridges (OSM bridge=yes)
+    big_roads = []
+    for e in els:
+        t = e.get("tags", {})
+        if e["type"] == "way" and (t.get("highway") in ("motorway", "trunk", "primary", "secondary", "motorway_link", "trunk_link", "primary_link", "secondary_link") or t.get("railway") == "rail"):
+            ln = element_line(e)
+            if ln is not None:
+                big_roads.append(local_line(ln))
+    bridges = []
+    for e in els:
+        t = e.get("tags", {})
+        if e["type"] != "way" or not t.get("bridge") or t.get("bridge") == "no" or t.get("highway") not in ("footway", "cycleway", "path", "pedestrian", "steps"):
+            continue
+        ln = element_line(e)
+        if ln is None:
+            continue
+        g = local_line(ln)
+        if not view.contains(g.interpolate(0.5, normalized=True)) or g.length < 6:
+            continue
+        over_road = any(g.intersects(r) for r in big_roads)
+        # densify so the deck can ramp smoothly
+        n = max(2, int(g.length / 3) + 1)
+        pts = [g.interpolate(i / (n - 1), normalized=True) for i in range(n)]
+        bridges.append({"id": osm_key(e), "name": t.get("name"), "c": [round(v, 1) for p in pts for v in (p.x, p.y)],
+                        "h": 6.8 if over_road else 1.4, "w": 4.0 if t.get("highway") == "pedestrian" or t.get("bicycle") in ("yes", "designated") else 3.2,
+                        "len": round(g.length)})
 
     # ------------------------------------------------------------------ landmarks
     landmarks = []
@@ -256,7 +283,7 @@ def main():
         "trees": trees,
         "note": "Decorative only: cars and people are randomised, not live data.",
         "parked": [v for p in parked for v in p],
-        "drive": drive, "walk": walk, "landmarks": landmarks,
+        "drive": drive, "walk": walk, "landmarks": landmarks, "bridges": bridges,
         "stadium": {"cx": round(cx, 1), "cy": round(cy, 1), "angle": round(ang, 4), "length": round(L, 1), "width": round(W, 1),
                     "outer": [round(c, 1) for xy in outer.exterior.coords for c in xy], "rim": round(4 + n * 4.2 + 3, 1)},
     }

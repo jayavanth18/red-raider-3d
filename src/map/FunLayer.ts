@@ -10,6 +10,7 @@ import { MercatorCoordinate, type CustomLayerInterface, type Map as MLMap } from
 export interface FunData {
   origin: [number, number];
   trees: number[]; // x, y, height (repeated)
+  bridges?: { id: string; name: string | null; c: number[]; h: number; w: number; len: number }[];
   parked: number[]; // x, y, angle, colourIndex (repeated)
   drive: { c: number[]; v: number; o: number; l: number; len: number }[];
   walk: { c: number[]; len: number; on: number }[];
@@ -199,7 +200,8 @@ function pedestal(w: number, d: number, h: number) {
 
 // ------------------------------------------------------------------ layer
 export interface FunLayer extends CustomLayerInterface {
-  setEnabled(on: boolean): void;
+  /** Moving things (cars, people, waving flags). Static models (bridges, trees, statues, stadium) always render. */
+  setMoving(on: boolean): void;
   setTrees(on: boolean): void;
 }
 
@@ -211,7 +213,8 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   const camera = new THREE.Camera();
   const scene = new THREE.Scene();
   let renderer: THREE.WebGLRenderer | null = null;
-  let enabled = true;
+  let moving = true;
+  const movingMeshes: THREE.Object3D[] = [];
   let last = performance.now();
   const dummy = new THREE.Object3D();
   const tmp = { x: 0, y: 0, a: 0 };
@@ -237,6 +240,7 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
     parkedBody.setColorAt(i, col.setHex(CAR_COLOURS[ci % CAR_COLOURS.length]));
   }
   scene.add(parkedBody, parkedCab);
+  movingMeshes.push(parkedBody, parkedCab);
 
   // ---- trees (rounded crowns; replaces the flat octagon extrusions while this layer is on)
   // Thin out dense clusters: keep at most one tree per ~7 m so rows of mapped trees read as trees, not a hedge.
@@ -287,6 +291,63 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   treeGroup.add(trunks, crownsA, crownsB, cones);
   scene.add(treeGroup);
 
+  // ---- footway / cycle bridges: deck ramps up from the ground, railings both sides, piers underneath
+  {
+    const deckMat = new THREE.MeshLambertMaterial({ color: 0xd9d2c5 });
+    const sideMat = new THREE.MeshLambertMaterial({ color: 0xb8afa2 });
+    const railMat = new THREE.MeshLambertMaterial({ color: 0x8c2a2a });
+    const pierMat = new THREE.MeshLambertMaterial({ color: 0xa69d90 });
+    const deckPos: number[] = [], sidePos: number[] = [], railPos: number[] = [];
+    const piers: [number, number, number][] = [];
+    const quad = (arr: number[], a: number[], b: number[], c: number[], d: number[]) => arr.push(...a, ...b, ...c, ...a, ...c, ...d);
+    for (const br of data.bridges ?? []) {
+      const n = br.c.length / 2;
+      const cum = [0];
+      for (let i = 1; i < n; i++) cum.push(cum[i - 1] + Math.hypot(br.c[i * 2] - br.c[i * 2 - 2], br.c[i * 2 + 1] - br.c[i * 2 - 1]));
+      const L = cum[n - 1];
+      const ramp = Math.min(L * 0.38, br.h > 3 ? 45 : 8);
+      const z = (s: number) => { const t = Math.min(1, Math.min(s, L - s) / ramp); return 0.25 + (br.h - 0.25) * t * t * (3 - 2 * t); };
+      const half = br.w / 2;
+      const left: number[][] = [], right: number[][] = [];
+      for (let i = 0; i < n; i++) {
+        const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
+        const dx = br.c[i1 * 2] - br.c[i0 * 2], dy = br.c[i1 * 2 + 1] - br.c[i0 * 2 + 1];
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const x = br.c[i * 2], y = br.c[i * 2 + 1], zz = z(cum[i]);
+        left.push([x + nx * half, y + ny * half, zz]); right.push([x - nx * half, y - ny * half, zz]);
+        if (br.h > 3 && zz > 3 && i % 5 === 2) piers.push([x, y, zz - 0.5]);
+      }
+      for (let i = 0; i < n - 1; i++) {
+        const L0 = left[i], L1 = left[i + 1], R0 = right[i], R1 = right[i + 1];
+        quad(deckPos, L0, R0, R1, L1);                                     // walking surface
+        const dn = (p: number[]) => [p[0], p[1], p[2] - 0.6];
+        quad(deckPos, dn(R0), dn(L0), dn(L1), dn(R1));                      // underside
+        quad(sidePos, L0, L1, dn(L1), dn(L0)); quad(sidePos, R1, R0, dn(R0), dn(R1)); // fascia
+        const up = (p: number[]) => [p[0], p[1], p[2] + 1.1];
+        quad(railPos, L0, L1, up(L1), up(L0)); quad(railPos, R1, R0, up(R0), up(R1));  // railings
+      }
+    }
+    const mk = (pos: number[], mat: THREE.Material) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, mat);
+      (m.material as THREE.Material).side = THREE.DoubleSide;
+      return m;
+    };
+    if (deckPos.length) {
+      scene.add(mk(deckPos, deckMat), mk(sidePos, sideMat));
+      const rail = mk(railPos, railMat); (rail.material as THREE.MeshLambertMaterial).transparent = true; (rail.material as THREE.MeshLambertMaterial).opacity = 0.75; scene.add(rail);
+      const pierGeo = new THREE.CylinderGeometry(0.45, 0.55, 1, 8); pierGeo.rotateX(Math.PI / 2); pierGeo.translate(0, 0, 0.5);
+      const pierMesh = new THREE.InstancedMesh(pierGeo, pierMat, piers.length || 1);
+      pierMesh.count = piers.length;
+      piers.forEach(([x, y, h], i) => { dummy.position.set(x, y, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, h); dummy.updateMatrix(); pierMesh.setMatrixAt(i, dummy.matrix); });
+      dummy.scale.set(1, 1, 1);
+      scene.add(pierMesh);
+    }
+  }
+
   // ---- moving cars
   const drivePaths = data.drive.map((d) => ({ ...makePath(d.c), v: d.v, o: d.o, l: d.l }));
   const pickDrive = weightedPicker(data.drive, rnd);
@@ -310,6 +371,7 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   cars.forEach((c, i) => carBody.setColorAt(i, col.setHex(CAR_COLOURS[c.c])));
   carBody.instanceMatrix.setUsage(THREE.DynamicDrawUsage); carCab.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   scene.add(carBody, carCab);
+  movingMeshes.push(carBody, carCab);
 
   // ---- people
   const walkPaths = data.walk.map((w) => makePath(w.c));
@@ -331,6 +393,7 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   people.forEach((_, i) => { shirtMesh.setColorAt(i, col.setHex(SHIRTS[Math.floor(rnd() * SHIRTS.length)])); headMesh.setColorAt(i, col.setHex(skins[Math.floor(rnd() * skins.length)])); });
   for (const m of [shirtMesh, legsMesh, headMesh]) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   scene.add(shirtMesh, legsMesh, headMesh);
+  movingMeshes.push(shirtMesh, legsMesh, headMesh);
 
   // ---- landmarks
   const flags: { mesh: THREE.Mesh; base: Float32Array; len: number }[] = [];
@@ -496,20 +559,25 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
       renderer.autoClear = false;
     },
     render(_gl, args) {
-      if (!renderer || !enabled) return;
+      if (!renderer) return;
       const now = performance.now();
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (map.getZoom() >= 14) step(dt, now / 1000);
+      if (moving && map.getZoom() >= 14) step(dt, now / 1000);
       // MapLibre 6: defaultProjectionData.mainMatrix works in 0..1 Mercator units (modelViewProjectionMatrix is in pixels)
       const main = (args.defaultProjectionData?.mainMatrix ?? args.modelViewProjectionMatrix) as unknown as number[];
       camera.projectionMatrix = new THREE.Matrix4().fromArray(main).multiply(modelMatrix);
       renderer.resetState();
       renderer.render(scene, camera);
-      map.triggerRepaint(); // keep animating
+      if (moving) map.triggerRepaint(); // keep animating only while things move; static models need no extra frames
     },
     onRemove() { renderer?.dispose(); renderer = null; },
-    setEnabled(on: boolean) { enabled = on; last = performance.now(); map.triggerRepaint(); },
+    setMoving(on: boolean) {
+      moving = on;
+      for (const m of movingMeshes) m.visible = on;
+      last = performance.now();
+      map.triggerRepaint();
+    },
     setTrees(on: boolean) { treeGroup.visible = on; map.triggerRepaint(); },
   };
   return layer;

@@ -144,7 +144,7 @@ export default function App() {
   // live campus: wait until the campus itself has rendered so it never slows the first paint
   useEffect(() => {
     if (!rendered) return;
-    mapRef.current?.setLiveCampus(layers.live && is3D, DATA_BASE).catch((e) => console.warn('live campus unavailable', e));
+    mapRef.current?.setLiveCampus(is3D, layers.live, DATA_BASE).catch((e) => console.warn('3D models unavailable', e));
   }, [layers.live, rendered, is3D]);
 
   useEffect(() => { if (mapReady) mapRef.current?.setCategoryFocus(focus); }, [focus, mapReady]);

@@ -158,7 +158,7 @@ export function OutletPanel({ d, sel, onSelect, onBack, onDirections }: P) {
       <p className="where">
         📍 {o.building ? <button className="linkish inline" onClick={() => onSelect({ kind: 'building', id: o.building! })}>{o.host}</button> : o.host}
         {o.area ? ` · ${o.area}` : ''}
-        <br /><small className="muted">{o.floor ? `${o.floor} (official TTU page)` : 'Floor / exact spot inside the building: not published'}</small>
+        <br /><small className="muted">{o.floor ? `${o.floor} (official TTU page)` : floorsKnown ? 'Each counter’s floor is listed below (official TTU page)' : 'Floor / exact spot inside the building: not published'}</small>
       </p>
       {o.note && <p className="callout">{o.note}</p>}
       {o.lonlat && <DirButtons e={{ label: o.name + ' — ' + o.host, lonlat: o.lonlat, ref: sel }} onDirections={onDirections} />}

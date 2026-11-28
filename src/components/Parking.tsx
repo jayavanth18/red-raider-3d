@@ -56,7 +56,7 @@ export function ParkingPanel({ d, sel, onBack, onDirections, onSelect }: { d: Ap
   const l = d.parking.lots.find((x) => x.id === sel.id);
   if (!l) return <div className="panel-body"><Back onClick={onBack} /><p>This lot is outside the area covered by the parking list.</p></div>;
   const near = Object.values(d.buildings)
-    .filter((b) => b.on_campus && b.name && !b.is_part)
+    .filter((b) => b.on_campus && b.name && !b.is_part && b.category !== 'parking' && b.name !== l.name)
     .map((b) => ({ b, m: haversine(l.lonlat, b.center) }))
     .sort((a, b) => a.m - b.m)
     .slice(0, 3);

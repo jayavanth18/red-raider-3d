@@ -458,7 +458,12 @@ export class CampusMap {
   private fun: import('./FunLayer').FunLayer | null = null;
   private funLoading: Promise<void> | null = null;
 
-  async setLiveCampus(on: boolean, base: string) {
+  /**
+   * show3d: draw the Three.js models (bridges, rounded trees, statues, stadium extras) — on whenever the map is in 3D.
+   * moving: animate cars and people on top of that.
+   */
+  async setLiveCampus(show3d: boolean, moving: boolean, base: string) {
+    const on = show3d;
     if (on && !this.fun) {
       this.funLoading ??= (async () => {
         const [{ createFunLayer }, data] = await Promise.all([import('./FunLayer'), fetch(`${base}fun.json`).then((r) => r.json())]);
@@ -470,7 +475,7 @@ export class CampusMap {
     }
     this.liveOn = on;
     if (this.fun) {
-      this.fun.setEnabled(on);
+      this.fun.setMoving(on && moving);
       this.map.setLayoutProperty(this.fun.id, 'visibility', on ? 'visible' : 'none');
     }
     this.setLayerGroupVisible('trees', this.treesOn);
