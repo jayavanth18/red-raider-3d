@@ -270,7 +270,7 @@ export function StopPanel({ d, sel, onSelect, onBack, onDirections }: P) {
             <li key={i}>
               <span className="dep-time">{fmtSecs(x.secs)}</span>
               <span className="rt-chip" style={{ background: x.route.color, color: x.route.text }}>{x.route.short}</span>
-              <span className="dep-head">{x.last ? 'Arrives (end of trip)' : x.headsign || x.route.long}</span>
+              <span className="dep-head">{x.last ? 'Arrives (end of trip)' : x.headsign === 'loop' ? `${x.route.long} loop` : x.headsign || x.route.long}</span>
             </li>
           ))}
         </ul>

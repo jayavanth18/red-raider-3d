@@ -34,6 +34,12 @@ export class Transit {
 
   constructor(readonly d: TransitData, walkSpeed = 1.3) {
     for (const r of d.routes) this.routeById.set(r.id, r);
+    // Headsigns: some Citibus trips have none, and the campus loops all say "Loop Route". Show the last stop instead
+    // of a blank (the UI used to fall back to the route name, giving "toward 205"), and "loop" for loops.
+    for (const p of d.patterns) {
+      if (/^loop route$/i.test(p.h.trim())) p.h = 'loop';
+      else if (!p.h.trim() && p.s.length) p.h = d.stops[p.s[p.s.length - 1]].n;
+    }
     this.stopPatterns = d.stops.map(() => []);
     d.patterns.forEach((p, pi) => p.s.forEach((s, i) => this.stopPatterns[s].push({ p: pi, i })));
     this.tripsByPattern = d.patterns.map(() => []);

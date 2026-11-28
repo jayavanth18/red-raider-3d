@@ -49,7 +49,7 @@ export function AboutTab({ d }: { d: AppData }) {
         <ul className="bullets">
           <li>Buildings, paths, trees and parking lots: © <Ext href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Ext> (ODbL).</li>
           <li>Background map: <Ext href="https://openfreemap.org">OpenFreeMap</Ext>, © OpenMapTiles.</li>
-          {m && <li>Bus schedules: the Citibus GTFS feed (version {m.feed_version}, covering {prettyDate(d.transit!.feedStart)} to {prettyDate(d.transit!.feedEnd)}, downloaded {m.downloaded_at.slice(0, 10)}). Schedule data © City of Lubbock / Citibus.</li>}
+          {m && <li>Bus schedules: the Citibus GTFS feed (covering {prettyDate(d.transit!.feedStart)} to {prettyDate(d.transit!.feedEnd)}, downloaded {m.downloaded_at.slice(0, 10)}). Schedule data © City of Lubbock / Citibus.</li>}
           <li>Dining, Raider Ride and the off-campus housing list: Texas Tech's public web pages, checked {d.dining.collected}.</li>
           <li>Restaurant names are trademarks of their owners, so I used letter badges instead of logos.</li>
         </ul>

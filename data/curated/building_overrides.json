@@ -9,6 +9,17 @@
       "description": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
       "source": "Name/capacity: OpenStreetMap w664397012 (leisure=stadium, wikidata Q3183551); 'JONES STADIUM' label on the TTU Main Campus map (2018)",
       "verified": "2026-11-28"
+    },
+    "w1088962638": {
+      "official_name": "Mechanical Engineering North",
+      "source": "Spelling fix for OSM 'Mechnical Engineering North'; TTU Main Campus map (2018) labels building 0374 'MECHANICAL ENGINEERING NORTH'",
+      "verified": "2026-11-28"
+    },
+    "w77697918": {
+      "official_name": "Southwest Collection/Special Collections Library",
+      "website": "https://www.depts.ttu.edu/swco/",
+      "source": "https://www.depts.ttu.edu/swco/ (page title gives the name; OSM's website swco.ttu.edu currently fails with an invalid TLS certificate)",
+      "verified": "2026-11-28"
     }
   }
 }

@@ -33,9 +33,13 @@
             show('This site needs WebGL 2, which your browser does not provide (or has turned off). Updating iOS/iPadOS or the browser usually fixes this.');
           });
         }
-        setTimeout(function () {
-          if (!window.__rr3dBooted) show('The app did not start. This usually means the browser is too old (iOS/iPadOS 15 or newer is needed). Please update and try again.');
-        }, 15000);
+        // Judge only once the page (including the app's module script) has finished loading, so a slow
+        // connection is never mistaken for an unsupported browser.
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            if (!window.__rr3dBooted) show('The app did not start. This usually means the browser is too old (iOS/iPadOS 15 or newer is needed). Please update and try again.');
+          }, 2000);
+        });
       })();
     </script>
   </head>

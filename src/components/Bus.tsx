@@ -73,7 +73,7 @@ export function RoutePanel({ d, sel, onSelect, onBack }: { d: AppData; sel: Sele
       count++; first = Math.min(first, t.dep[0]); last = Math.max(last, t.dep[0]);
     }
     const svcNames = [...(tr.routeServices.get(r.id) ?? [])].map((i) => tr.d.services[i]);
-    return { longest, first, last, count, svcNames, directions: [...new Set(pats.map(({ p }) => p.h).filter(Boolean))] };
+    return { longest, first, last, count, svcNames, directions: [...new Set(pats.map(({ p }) => (p.h === 'loop' ? 'Loop route' : p.h)).filter(Boolean))] };
   }, [tr, r.id, st]);
   const fare = tr.d.fares.find((f) => f.route === r.id);
   return (

@@ -44,7 +44,7 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
             const n = d.dining.by_building[id]?.length;
             return (
               <li key={e.name}><button onClick={() => onSelect({ kind: 'building', id })}>
-                <b>{e.why}</b><small>{e.name}{n ? ` · ${n} dining outlets` : ''}</small>
+                <b>{e.why}</b><small>{e.name}{n ? ` · ${n} dining outlet${n === 1 ? '' : 's'}` : ''}</small>
               </button></li>
             );
           })}

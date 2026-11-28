@@ -2167,7 +2167,7 @@
   },
   {
     "id": "w77697918",
-    "name": "Southwest Collection/Special Collection Library",
+    "name": "Southwest Collection/Special Collections Library",
     "osm_name": "Southwest Collection/Special Collection Library",
     "category": "library",
     "on_campus": true,
@@ -2193,14 +2193,14 @@
     "official_number": "0387",
     "official_number_confidence": "high",
     "address": "2805 15th Street",
-    "website": "https://swco.ttu.edu/",
+    "website": "https://www.depts.ttu.edu/swco/",
     "wikipedia": null,
     "wikidata": null,
     "operator": null,
     "building_type": "yes",
     "aliases": [],
     "description": null,
-    "override_source": null,
+    "override_source": "https://www.depts.ttu.edu/swco/ (page title gives the name; OSM's website swco.ttu.edu currently fails with an invalid TLS certificate)",
     "is_part": false
   },
   {
@@ -10489,7 +10489,7 @@
   },
   {
     "id": "w1088962638",
-    "name": "Mechnical Engineering North",
+    "name": "Mechanical Engineering North",
     "osm_name": "Mechnical Engineering North",
     "category": "academic",
     "on_campus": true,
@@ -10522,7 +10522,7 @@
     "building_type": "university",
     "aliases": [],
     "description": null,
-    "override_source": null,
+    "override_source": "Spelling fix for OSM 'Mechnical Engineering North'; TTU Main Campus map (2018) labels building 0374 'MECHANICAL ENGINEERING NORTH'",
     "is_part": false
   },
   {

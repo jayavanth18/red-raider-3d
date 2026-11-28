@@ -5,7 +5,7 @@ find out where the food is, look up the apartments around campus, and figure out
 
 Live site: https://red-raider-3d.pages.dev
 
-![Campus with the menus hidden](docs/free-roam.jpg)
+![Memorial Circle with the menus hidden](docs/free-roam.jpg)
 
 This is a personal project. It isn't affiliated with Texas Tech or Citibus.
 
@@ -30,8 +30,9 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
   for anything, and click a building to see what it is, what's inside, and the closest bus stops.
 - **Food.** The 27 dining spots from TTU's official list, each pinned to the building it's in, with weekly hours,
   whether it's open right now, holiday closures, and what TTU says each place serves.
-- **Housing.** Heritage, Raiders Pass, The Bloc and the rest of the apartments on TTU's off-campus list, with their
-  buildings in 3D where the data exists, plus the nearest stops and how far they are from campus.
+- **Housing.** 33 apartment complexes around campus: the 28 on TTU's off-campus housing list, plus five that aren't on
+  it, including Heritage and The Bloc. Their buildings are in 3D where the data exists, with the nearest
+  stops and how far they are from campus.
 - **Parking.** Garages and numbered lots from OpenStreetMap. Permit rules aren't in any open dataset, so the app sends
   you to TTU Transportation & Parking for those.
 - **Buses.** All 16 Citibus routes with stops, departure boards for any date, and a trip planner that handles transfers
@@ -40,10 +41,10 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
   (they're drawn in 3D too, so you can see where you'll cross).
 - **Raider Ride** info, with a link to the TechRide app (no booking here).
 - **Just-for-fun bits:** a hide-the-menus button with a slow spin mode, cars driving the real streets, cars parked in
-  the real lots, students walking the paths, Memorial Circle with its brick plaza, fountain walls and three flags, the Texas Tech seal standing at the Broadway
-  entrance with the fountain behind it, the Will Rogers & Soapsuds statue, the Masked Rider statue (its exact spot
-  isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented to be), and a proper stadium
-  with a marked field and a video board. The traffic is random, not live, and the statues and seal are simplified
+  the real lots, students walking the paths, Memorial Circle with its brick plaza, fountain walls and three flags, the
+  Texas Tech seal standing at the Broadway entrance with the fountain behind it, the Will Rogers & Soapsuds statue,
+  the Masked Rider statue (its exact spot isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's
+  documented to be), and a proper stadium with a marked field and a video board. The traffic is random, not live, and the statues and seal are simplified
   models rather than exact replicas.
 
 | | |

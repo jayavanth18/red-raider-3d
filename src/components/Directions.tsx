@@ -122,14 +122,14 @@ function Itinerary({ d, o, fromLabel, toLabel }: { d: AppData; o: NonNullable<Tr
       const isFirst = i === 0, isLast = i === legs.length - 1;
       const dist = isFirst ? o.accessWalk?.distance : isLast ? o.egressWalk?.distance : undefined;
       const target = isLast ? toLabel : tr.stop(l.toStop).n;
-      items.push(<li key={i} className="leg walk">🚶 Walk {fmtDuration(l.secs)}{dist ? ` · ${fmtDistance(dist)}` : ''}{isFirst ? `from ${fromLabel} ` : ''}to <b>{target}</b></li>);
+      items.push(<li key={i} className="leg walk">🚶 Walk {fmtDuration(l.secs)}{dist ? ` · ${fmtDistance(dist)}` : ''}{isFirst ? ` from ${fromLabel}` : ''} to <b>{target}</b></li>);
     } else {
       const stops = l.toPos - l.fromPos;
       items.push(
         <li key={i} className="leg ride" style={{ borderColor: l.route.color }}>
           <span className="rt-chip" style={{ background: l.route.color, color: l.route.text }}>{l.route.short}</span>{' '}
           <b>{fmtSecs(l.dep)}</b> board at <b>{tr.stop(l.fromStop).n}</b>
-          <br /><small className="muted">toward {l.headsign || l.route.long} · {stops} stop{stops === 1 ? '' : 's'}</small>
+          <br /><small className="muted">{l.headsign === 'loop' ? `${l.route.long} loop` : `toward ${l.headsign || l.route.long}`}{' · '}{stops} stop{stops === 1 ? '' : 's'}</small>
           <br /><b>{fmtSecs(l.arr)}</b> get off at <b>{tr.stop(l.toStop).n}</b>
         </li>,
       );

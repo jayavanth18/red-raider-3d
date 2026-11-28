@@ -319,9 +319,16 @@ export class CampusMap {
       id: 'plan-ride', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'ride'],
       layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 5.5 },
     });
+    // walking legs: blue dots on a soft white band, sized up when zoomed out so the route stays easy to spot
+    m.addLayer({
+      id: 'plan-walk-casing', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'walk'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 7, 17, 10] },
+    });
     m.addLayer({
       id: 'plan-walk', type: 'line', source: 'plan', filter: ['==', ['get', 'k'], 'walk'],
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1f5fbf', 'line-width': 4.5, 'line-dasharray': [0.1, 1.8] },
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#1f5fbf', 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 5, 17, 6], 'line-dasharray': [0.1, 1.6] },
     });
     m.addLayer({
       id: 'plan-points', type: 'circle', source: 'plan', filter: ['==', ['geometry-type'], 'Point'],
