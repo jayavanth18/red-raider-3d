@@ -14,8 +14,9 @@ This is a personal project. It isn't affiliated with Texas Tech or Citibus.
 When I started at Tech, finding my way around was harder than it should have been. The 2D campus map told me roughly
 where a building was, but it didn't help me recognise it once I was standing outside. Even navigating with Apple Maps
 or Google Maps was confusing at times, and neither tells you what's inside a building or which dining spot is in which
-hall. Then there's figuring out how to get to campus from the apartments. New students run into this all the time, and
-international students probably have it the hardest.
+hall. Google Maps does have the Citibus times, but I still kept switching between it, TTU's dining page and the campus
+map just to plan one trip from the apartments. New students run into this all the time, and international students
+probably have it the hardest.
 
 I wanted something that looks like the campus, so you recognise places before you get there, with the practical stuff
 attached to the buildings themselves. Click the Student Union and see the eight places to eat inside it. Pick Heritage

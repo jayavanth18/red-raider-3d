@@ -176,6 +176,17 @@ def main():
                       "source": "Memorial Circle centre from OSM w337402493; flag design simplified", "approx": False})
     (wx, wy), wid = osm_point("Riding into the Sunset")
     if wid:
+        # The OSM node sits ~2 m off the round plaza it stands in. The plaza is the two mapped flowerbeds either side
+        # of a straight footway, so centre the statue between the flowerbeds, on the footway.
+        beds = [by.get(k) for k in ("w792660573", "w792660576")]
+        plaza_path = by.get("w792660574")
+        if all(beds) and plaza_path:
+            c1, c2 = (local_polygon(element_polygon(b)).centroid for b in beds)
+            mid = Point((c1.x + c2.x) / 2, (c1.y + c2.y) / 2)
+            wl = local_line(element_line(plaza_path))
+            snap = wl.interpolate(wl.project(mid))
+            if snap.distance(Point(wx, wy)) < 6:
+                wx, wy = snap.x, snap.y
         landmarks.append({"kind": "horse", "variant": "will-rogers", "name": "Will Rogers & Soapsuds (“Riding into the Sunset”)",
                           "x": round(wx, 1), "y": round(wy, 1), "heading": 200, "source": f"OSM {wid}", "approx": False})
     (px, py), pid = osm_point("Preston Smith Statue")
@@ -192,7 +203,19 @@ def main():
             fp = local_polygon(element_polygon(fountain))
             seal["fountain"] = [round(v, 1) for xy in fp.exterior.coords for v in xy]
             fc = fp.centroid
-            seal["facing"] = round(math.atan2(sy - fc.y, sx - fc.x), 3)  # radians, 0 = east
+            # Centre the seal on the fountain: put it on the fountain's short axis (through its centre), at the same
+            # distance in front as the OSM node, and face straight out along that axis.
+            rect = list(fp.minimum_rotated_rectangle.exterior.coords)[:4]
+            edges = [(rect[i], rect[(i + 1) % 4]) for i in range(4)]
+            (ax, ay), (bx, by_) = max(edges, key=lambda e: math.dist(*e))  # a long side
+            lx, ly = (bx - ax) / math.dist((ax, ay), (bx, by_)), (by_ - ay) / math.dist((ax, ay), (bx, by_))
+            nx, ny = -ly, lx  # short-axis direction
+            d = (sx - fc.x) * nx + (sy - fc.y) * ny
+            if d < 0:
+                nx, ny, d = -nx, -ny, -d
+            sx, sy = fc.x + nx * d, fc.y + ny * d
+            seal["x"], seal["y"] = round(sx, 1), round(sy, 1)
+            seal["facing"] = round(math.atan2(ny, nx), 3)  # radians, 0 = east
         landmarks.append(seal)
     fz = next(e for e in els if e.get("tags", {}).get("name") == "Frazier Alumni Pavilion")
     fp = local_polygon(element_polygon(fz))

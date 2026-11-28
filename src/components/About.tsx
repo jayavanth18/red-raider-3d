@@ -16,8 +16,9 @@ export function AboutTab({ d }: { d: AppData }) {
       <p>
         I made this because finding my way around Texas Tech was harder than it should have been. The PDF campus map tells you
         where a building is, but not what it looks like or what's inside it. Even navigating with Apple Maps or Google Maps
-        was confusing at times, and they don't tell you which dining spot is in which hall. The bus information lives somewhere else entirely. So I put the campus, the food, the apartments nearby, parking
-        and the Citibus schedules in one place.
+        was confusing at times, and they don't tell you which dining spot is in which hall. Google Maps does have the Citibus
+        times, but you end up flipping between that, the dining page and the campus map. So I put the campus, the food, the
+        apartments nearby, parking and the Citibus schedules in one place.
       </p>
       <p>It's a student project. Texas Tech and Citibus have nothing to do with it, so double-check anything important with them.</p>
 
