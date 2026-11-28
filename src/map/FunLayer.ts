@@ -14,7 +14,11 @@ export interface FunData {
   parked: number[]; // x, y, angle, colourIndex (repeated)
   drive: { c: number[]; v: number; o: number; l: number; len: number }[];
   walk: { c: number[]; len: number; on: number }[];
-  landmarks: { kind: 'flags' | 'horse' | 'person' | 'seal'; variant?: string; name: string; x: number; y: number; heading?: number; facing?: number; fountain?: number[] }[];
+  landmarks: {
+    kind: 'flags' | 'horse' | 'person' | 'seal'; variant?: string; name: string; x: number; y: number; heading?: number; facing?: number; fountain?: number[];
+    height_m?: number; plaza_r?: number; ring_r?: number; walls?: { rim: number[][][]; water: number[] }[];
+    poles?: { flag: 'us' | 'texas' | 'ttu'; dx: number; dy: number; h: number }[];
+  }[];
   stadium: { cx: number; cy: number; angle: number; length: number; width: number; outer: number[]; rim: number };
 }
 
@@ -89,10 +93,35 @@ function texasFlag() {
 }
 
 function ttFlag() {
+  // the flag flown at Memorial Circle: black at the hoist, red at the fly, with a simplified seal across the join
   return canvasTex(300, 200, (g) => {
-    g.fillStyle = '#cc0000'; g.fillRect(0, 0, 300, 200);
-    g.fillStyle = '#000000'; g.font = 'bold 120px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('T', 138, 108); g.fillStyle = '#ffffff'; g.fillText('T', 162, 92);
+    g.fillStyle = '#111111'; g.fillRect(0, 0, 150, 200);
+    g.fillStyle = '#cc0000'; g.fillRect(150, 0, 150, 200);
+    g.fillStyle = '#f4f1ea'; g.beginPath(); g.arc(150, 100, 52, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#cc0000'; g.beginPath(); g.arc(150, 100, 42, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f4f1ea'; g.fillRect(136, 76, 28, 48); g.fillStyle = '#111111'; g.fillRect(142, 84, 16, 34);
+  });
+}
+
+/** Memorial Circle paving: red brick, light spokes and rings, a grey compass circle in the middle (from photos). */
+function plazaTex() {
+  return canvasTex(1024, 1024, (g) => {
+    const c = 512, R = 512;
+    g.fillStyle = '#a65f4b'; g.fillRect(0, 0, 1024, 1024);
+    // mottled brick
+    let s = 7;
+    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = v < 0.33 ? '#9a5442' : v < 0.66 ? '#b26a54' : '#8f4c3c'; g.fillRect(r() * 1024, r() * 1024, 10, 5); }
+    const ring = (rad: number, w: number, col: string) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(c, c, rad, 0, Math.PI * 2); g.stroke(); };
+    // light spokes
+    g.strokeStyle = '#d2bfa6'; g.lineWidth = 22;
+    for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4 + Math.PI / 8; g.beginPath(); g.moveTo(c + Math.cos(a) * R * 0.2, c + Math.sin(a) * R * 0.2); g.lineTo(c + Math.cos(a) * R, c + Math.sin(a) * R); g.stroke(); }
+    ring(R * 0.5, 34, '#d2bfa6');
+    ring(R * 0.97, 26, '#d2bfa6');
+    g.fillStyle = '#b97c66'; g.beginPath(); g.arc(c, c, R * 0.27, 0, Math.PI * 2); g.fill();
+    ring(R * 0.27, 14, '#d2bfa6');
+    g.fillStyle = '#5d6166'; g.beginPath(); g.arc(c, c, R * 0.16, 0, Math.PI * 2); g.fill();
+    ring(R * 0.16, 8, '#c9c3b8');
   });
 }
 
@@ -240,7 +269,15 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   const rnd = mulberry(1923);
   const origin = MercatorCoordinate.fromLngLat(data.origin, 0);
   const s = origin.meterInMercatorCoordinateUnits();
-  const modelMatrix = new THREE.Matrix4().makeTranslation(origin.x, origin.y, origin.z).scale(new THREE.Vector3(s, -s, s));
+  // fun.json positions are local metres from scripts/common.py, which uses ellipsoid metres-per-degree at the origin.
+  // Invert exactly that (metres -> degrees -> Mercator) rather than MapLibre's spherical metre, otherwise models
+  // drift from the map by ~0.1% east-west and ~0.4% north-south (0.5 m at Memorial Circle, 2 m+ across campus).
+  const lat0 = (data.origin[1] * Math.PI) / 180;
+  const mPerDegLon = 111412.84 * Math.cos(lat0);
+  const mPerDegLat = 111132.954 - 559.822 * Math.cos(2 * lat0);
+  const sx = 1 / (mPerDegLon * 360);
+  const sy = 1 / (mPerDegLat * 360 * Math.cos(lat0)); // d(mercator y)/d(lat deg) = sec(lat)/360
+  const modelMatrix = new THREE.Matrix4().makeTranslation(origin.x, origin.y, origin.z).scale(new THREE.Vector3(sx, -sy, s));
   const camera = new THREE.Camera();
   const scene = new THREE.Scene();
   let renderer: THREE.WebGLRenderer | null = null;
@@ -455,15 +492,39 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   };
   for (const lm of data.landmarks) {
     if (lm.kind === 'flags') {
-      scene.add(flagpole(lm.x, lm.y, 24, usFlag(), 9));
-      scene.add(flagpole(lm.x - 9, lm.y - 4, 17, texasFlag(), 6.5));
-      scene.add(flagpole(lm.x + 9, lm.y - 4, 17, ttFlag(), 6.5));
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(6, 6.5, 0.6, 24), granite()); base.geometry.rotateX(Math.PI / 2); base.position.set(lm.x, lm.y, 0.3); scene.add(base);
+      // brick plaza inside the fountain walls, lighter pavers out to the ring walk
+      const pr = lm.plaza_r ?? 13, rr = lm.ring_r ?? 17;
+      const walk = new THREE.Mesh(new THREE.RingGeometry(pr - 0.2, rr, 72), new THREE.MeshLambertMaterial({ color: 0xcdb8a2 }));
+      walk.position.set(lm.x, lm.y, 0.03); scene.add(walk);
+      const plaza = new THREE.Mesh(new THREE.CircleGeometry(pr, 72), new THREE.MeshLambertMaterial({ map: plazaTex() }));
+      plaza.position.set(lm.x, lm.y, 0.05); scene.add(plaza);
+      // Pfluger Fountain: curved stone walls holding water, on the OSM basin outlines (stepped cascades simplified)
+      const stoneMat = new THREE.MeshLambertMaterial({ color: 0x9c7458 });
+      const capMat = new THREE.MeshLambertMaterial({ color: 0xd9c7ab });
+      const waterMat = new THREE.MeshLambertMaterial({ color: 0x6fa9d0 });
+      const ringPts = (a: number[]) => { const p: THREE.Vector2[] = []; for (let i = 0; i < a.length - 2; i += 2) p.push(new THREE.Vector2(a[i], a[i + 1])); return p; };
+      for (const w of lm.walls ?? []) {
+        for (const r of w.rim) {
+          const shape = new THREE.Shape(ringPts(r[0]));
+          for (const hole of r.slice(1)) shape.holes.push(new THREE.Path(ringPts(hole)));
+          const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.95, bevelEnabled: false }), stoneMat); scene.add(body);
+          const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: false }), capMat); cap.position.z = 0.95; scene.add(cap);
+        }
+        if (w.water.length) {
+          const ws = new THREE.Shape(ringPts(w.water));
+          const floor = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: 0.45, bevelEnabled: false }), stoneMat); scene.add(floor);
+          const water = new THREE.Mesh(new THREE.ShapeGeometry(ws), waterMat); water.position.z = 0.6; scene.add(water);
+        }
+      }
+      const flagTex = { us: usFlag, texas: texasFlag, ttu: ttFlag };
+      for (const p of lm.poles ?? []) scene.add(flagpole(lm.x + p.dx, lm.y + p.dy, p.h, flagTex[p.flag](), p.flag === 'us' ? 4.8 : 4.0));
     } else if (lm.kind === 'horse') {
       const g = new THREE.Group();
-      g.add(pedestal(3.4, 1.8, lm.variant === 'will-rogers' ? 2.4 : 1.2));
       const h = horseAndRider(bronze(), lm.variant ?? '');
-      h.scale.setScalar(1.7);
+      // the model is 3.1 units tall; scale to the documented height where known
+      h.scale.setScalar(lm.height_m ? lm.height_m / 3.1 : 1.7);
+      const s = h.scale.x;
+      g.add(pedestal(3.3 * s + 0.4, 1.2 * s + 0.4, lm.variant === 'will-rogers' ? 2.4 : 1.2));
       // centre the horse's footprint on the pedestal (the model is built from the hooves, so its head and tail stick out unevenly)
       const hb = new THREE.Box3().setFromObject(h);
       h.position.set(-(hb.min.x + hb.max.x) / 2, -(hb.min.y + hb.max.y) / 2, lm.variant === 'will-rogers' ? 2.4 : 1.2);

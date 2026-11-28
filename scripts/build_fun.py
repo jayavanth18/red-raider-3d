@@ -183,8 +183,31 @@ def main():
     fx, fy = mc.centroid.x, mc.centroid.y
     if "w337402497" in by:  # the ring walk around the flagpoles; its centre is the paved plaza's centre
         fx, fy = circle_fit(list(local_polygon(element_polygon(by["w337402497"])).exterior.coords)[:-1])
-    landmarks.append({"kind": "flags", "name": "Memorial Circle flagpoles", "x": round(fx, 1), "y": round(fy, 1),
-                      "source": "centre of the ring walk w337402497 in Memorial Circle (OSM); flag design simplified", "approx": False})
+    mem = {"kind": "flags", "name": "Memorial Circle flagpoles", "x": round(fx, 1), "y": round(fy, 1),
+           "source": "plaza centre = ring walk w337402497, fountain walls = Pfluger Fountain r14514745 (OSM); flagpole spots "
+                     "estimated from photos (not in OSM)", "approx": True}
+    # The plaza: brick paving inside the fountain walls, a lighter walk ring out to the OSM ring path.
+    pf = by.get("r14514745")
+    if pf is not None:
+        basins = local_polygon(element_polygon(pf))
+        basins = list(basins.geoms) if basins.geom_type == "MultiPolygon" else [basins]
+        mem["plaza_r"] = round(min(math.dist((fx, fy), xy) for b in basins for xy in b.exterior.coords) - 0.1, 2)
+        mem["ring_r"] = 17.3 if "w337402497" in by else round(mem["plaza_r"] + 3.5, 1)
+        walls = []
+        for b in basins:
+            water = b.buffer(-0.35, join_style=2)
+            rim = b.difference(water)
+            rims = list(rim.geoms) if rim.geom_type == "MultiPolygon" else [rim]
+            walls.append({
+                "rim": [[[round(v, 2) for xy in r.exterior.coords for v in xy]] + [[round(v, 2) for xy in i.coords for v in xy] for i in r.interiors] for r in rims],
+                "water": [round(v, 2) for xy in water.exterior.coords for v in xy] if not water.is_empty and water.geom_type == "Polygon" else [],
+            })
+        mem["walls"] = walls
+    # Three poles on the north side of the plaza (from photos taken from the east): Texas, US (tallest), Texas Tech.
+    # Offsets are metres east/north of the plaza centre; heights are estimated.
+    mem["poles"] = [{"flag": "texas", "dx": -2.0, "dy": 5.8, "h": 15.5}, {"flag": "us", "dx": -0.5, "dy": 7.0, "h": 20.0},
+                    {"flag": "ttu", "dx": 2.0, "dy": 8.6, "h": 17.5}]
+    landmarks.append(mem)
     (wx, wy), wid = osm_point("Riding into the Sunset")
     if wid:
         # The OSM node sits ~2 m off the round plaza it stands in. The plaza is the paved hole between two mapped
@@ -199,7 +222,9 @@ def main():
             if math.dist((cx, cy), (wx, wy)) < 6:
                 wx, wy = cx, cy
         landmarks.append({"kind": "horse", "variant": "will-rogers", "name": "Will Rogers & Soapsuds (“Riding into the Sunset”)",
-                          "x": round(wx, 1), "y": round(wy, 1), "heading": 200, "source": f"OSM {wid}", "approx": False})
+                          "x": round(wx, 1), "y": round(wy, 1), "heading": 293, "height_m": 3.0,
+                          "source": f"OSM {wid}; faces west turned 23 degrees (TTU traditions page); statue 9 ft 11 in tall",
+                          "approx": False})
     (px, py), pid = osm_point("Preston Smith Statue")
     if pid:
         landmarks.append({"kind": "person", "name": "Preston Smith Statue", "x": round(px, 1), "y": round(py, 1), "heading": 180,

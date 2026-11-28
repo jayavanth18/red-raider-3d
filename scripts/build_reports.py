@@ -155,12 +155,16 @@ Named campus buildings that still use **placeholder** heights (adding `building:
 ## Parking, landmarks and decoration
 - Parking lots/garages: OpenStreetMap outlines, names and lot numbers only. Permit zones are not in open data and are not shown.
 - Statues: the Preston Smith statue is placed at its OpenStreetMap position. Will Rogers & Soapsuds ("Riding into the
-  Sunset") is moved ~2 m from its OSM point to the centre of its round plaza (circle fitted to the two OSM flowerbeds).
+  Sunset") is moved ~2 m from its OSM point to the centre of its round plaza (circle fitted to the two OSM flowerbeds),
+  drawn at its documented 9 ft 11 in height and facing west turned 23 degrees (TTU traditions page).
   The Masked Rider statue is not mapped in OSM; it is placed beside the Frazier Alumni Pavilion (documented
   location, exact spot approximate). All statues are simple low-poly models, not likenesses.
-- Memorial Circle flags: placed at the centre of the OSM ring walk (w337402497) around the flagpoles; the pole arrangement
-  is simplified. OSM maps only that ring as a path, so the area inside it is drawn as paving (inferred, not mapped), and
-  the Pfluger Fountain basins (OSM r14514745) are drawn as water.
+- Memorial Circle: the plaza centre is the centre of the OSM ring walk (w337402497); the curved fountain walls are the
+  OSM Pfluger Fountain basins (r14514745). The brick pattern, wall height and stepped water are simplified from photos.
+  The three flagpoles are not in OSM; their spots (north side of the plaza), heights and order (Texas, US, Texas Tech)
+  are estimated from photos.
+- 3D models are positioned with the same ellipsoid metres-per-degree as the data scripts, so they line up with the map
+  to within the source precision (before this fix they drifted by up to ~2 m across campus).
 - Texas Tech seal: placed on the centre line of the OSM "Entrance Fountain", at the same distance in front of it as the
   OSM "Texas Tech University Seal" point (moved ~2 m sideways), standing upright on a sloped base and facing away from
   the fountain (towards University Avenue); the carving is simplified from photos.

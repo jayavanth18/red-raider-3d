@@ -40,7 +40,7 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
   (they're drawn in 3D too, so you can see where you'll cross).
 - **Raider Ride** info, with a link to the TechRide app (no booking here).
 - **Just-for-fun bits:** a hide-the-menus button with a slow spin mode, cars driving the real streets, cars parked in
-  the real lots, students walking the paths, flags at Memorial Circle, the Texas Tech seal standing at the Broadway
+  the real lots, students walking the paths, Memorial Circle with its brick plaza, fountain walls and three flags, the Texas Tech seal standing at the Broadway
   entrance with the fountain behind it, the Will Rogers & Soapsuds statue, the Masked Rider statue (its exact spot
   isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented to be), and a proper stadium
   with a marked field and a video board. The traffic is random, not live, and the statues and seal are simplified
@@ -135,7 +135,7 @@ Any static host works if you'd rather not use Cloudflare; just upload `dist/`.
 | What | Source |
 |---|---|
 | Buildings, paths, footbridges, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
-| Positions of the seal, Entrance Fountain, Memorial Circle and statues | OpenStreetMap (Masked Rider: Wikipedia, approximate) |
+| Positions of the seal, Entrance Fountain, Memorial Circle and statues | OpenStreetMap (Masked Rider: Wikipedia, approximate; Memorial Circle flagpole spots: estimated from photos) |
 | Background map | OpenFreeMap / OpenMapTiles |
 | Bus routes and schedules | Citibus GTFS feed via Trillium (no licence stated; used with credit) |
 | Dining, Raider Ride, off-campus housing list | Texas Tech's public web pages |
