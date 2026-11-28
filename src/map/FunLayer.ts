@@ -13,7 +13,7 @@ export interface FunData {
   parked: number[]; // x, y, angle, colourIndex (repeated)
   drive: { c: number[]; v: number; o: number; l: number; len: number }[];
   walk: { c: number[]; len: number; on: number }[];
-  landmarks: { kind: 'flags' | 'horse' | 'person'; variant?: string; name: string; x: number; y: number; heading?: number }[];
+  landmarks: { kind: 'flags' | 'horse' | 'person' | 'seal'; variant?: string; name: string; x: number; y: number; heading?: number }[];
   stadium: { cx: number; cy: number; angle: number; length: number; width: number; outer: number[]; rim: number };
 }
 
@@ -102,6 +102,37 @@ function boardTex() {
     g.fillStyle = '#ffffff'; g.font = 'bold 56px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('TEXAS TECH', 256, 62);
     g.fillStyle = '#cc0000'; g.font = 'bold 34px system-ui, sans-serif'; g.fillText('WRECK ’EM', 256, 118);
+  });
+}
+
+/** Simplified Texas Tech seal emblem (ring lettering + Double T). Not the official seal artwork. */
+function sealTex() {
+  return canvasTex(512, 512, (g) => {
+    const c = 256;
+    g.fillStyle = '#cc0000'; g.beginPath(); g.arc(c, c, 254, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#111111'; g.beginPath(); g.arc(c, c, 236, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f3eee4'; g.beginPath(); g.arc(c, c, 176, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#cc0000'; g.lineWidth = 6; g.beginPath(); g.arc(c, c, 170, 0, Math.PI * 2); g.stroke();
+    // lettering around the ring
+    const ringText = (text: string, radius: number, start: number, dir: 1 | -1) => {
+      g.save(); g.translate(c, c);
+      g.font = 'bold 40px Georgia, serif'; g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const step = (dir * 0.155);
+      let a = start - (step * (text.length - 1)) / 2;
+      for (const ch of text) {
+        g.save(); g.rotate(a); g.translate(0, -radius * dir); if (dir < 0) g.rotate(Math.PI); g.fillText(ch, 0, 0); g.restore();
+        a += step;
+      }
+      g.restore();
+    };
+    ringText('TEXAS TECH UNIVERSITY', 205, 0, 1);
+    ringText('1923', 205, Math.PI, -1);
+    // Double T in the centre
+    const T = (x: number, y: number, fill: string) => {
+      g.fillStyle = fill; g.fillRect(x - 70, y - 70, 140, 34); g.fillRect(x - 20, y - 70, 40, 140);
+    };
+    T(c - 18, c + 10, '#111111');
+    T(c + 18, c - 10, '#cc0000');
   });
 }
 
@@ -208,25 +239,52 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
   scene.add(parkedBody, parkedCab);
 
   // ---- trees (rounded crowns; replaces the flat octagon extrusions while this layer is on)
-  const treeN = Math.floor((data.trees?.length ?? 0) / 3);
-  const trunkGeo = new THREE.CylinderGeometry(0.22, 0.32, 1, 6); trunkGeo.rotateX(Math.PI / 2); trunkGeo.translate(0, 0, 0.5);
-  const crownGeo = new THREE.IcosahedronGeometry(1, 1);
-  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: 0x6e5338 }), treeN);
-  const crownsA = new THREE.InstancedMesh(crownGeo, new THREE.MeshLambertMaterial(), treeN);
-  const crownsB = new THREE.InstancedMesh(crownGeo, new THREE.MeshLambertMaterial(), treeN);
-  const greens = [0x6f9e4c, 0x5f8f42, 0x7aa957, 0x58833d, 0x86b062];
-  for (let i = 0; i < treeN; i++) {
-    const x = data.trees[i * 3], y = data.trees[i * 3 + 1], h = data.trees[i * 3 + 2] * (0.8 + rnd() * 0.45);
-    const r = h * (0.32 + rnd() * 0.1);
-    dummy.position.set(x, y, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, h * 0.45); dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, y, h * 0.62); dummy.rotation.set(0, 0, rnd() * 6.28); dummy.scale.set(r, r, r * 0.85); dummy.updateMatrix(); crownsA.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x + (rnd() - 0.5) * r * 0.6, y + (rnd() - 0.5) * r * 0.6, h * 0.82); dummy.scale.set(r * 0.72, r * 0.72, r * 0.62); dummy.updateMatrix(); crownsB.setMatrixAt(i, dummy.matrix);
-    const g = greens[Math.floor(rnd() * greens.length)];
-    crownsA.setColorAt(i, col.setHex(g)); crownsB.setColorAt(i, col.setHex(g).offsetHSL(0, 0, 0.05));
+  // Thin out dense clusters: keep at most one tree per ~7 m so rows of mapped trees read as trees, not a hedge.
+  const allTrees = Math.floor((data.trees?.length ?? 0) / 3);
+  const kept: number[] = [];
+  {
+    const cell = 7;
+    const taken = new Set<string>();
+    for (let i = 0; i < allTrees; i++) {
+      const cx = Math.floor(data.trees[i * 3] / cell), cy = Math.floor(data.trees[i * 3 + 1] / cell);
+      // skip the tree if this cell or a directly adjacent one already has a tree
+      const clash = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => taken.has(`${cx + dx}:${cy + dy}`));
+      if (!clash) { taken.add(`${cx}:${cy}`); kept.push(i); }
+    }
   }
+  const treeN = kept.length;
+  const trunkGeo = new THREE.CylinderGeometry(0.18, 0.28, 1, 6); trunkGeo.rotateX(Math.PI / 2); trunkGeo.translate(0, 0, 0.5);
+  const crownGeo = new THREE.IcosahedronGeometry(1, 1);
+  const coneGeo = new THREE.ConeGeometry(1, 1, 7); coneGeo.rotateX(Math.PI / 2); coneGeo.translate(0, 0, 0.5);
+  const isConifer = kept.map(() => rnd() < 0.18);
+  const nConifer = isConifer.filter(Boolean).length;
+  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: 0x6e5338 }), treeN);
+  const crownsA = new THREE.InstancedMesh(crownGeo, new THREE.MeshLambertMaterial(), treeN - nConifer);
+  const crownsB = new THREE.InstancedMesh(crownGeo, new THREE.MeshLambertMaterial(), treeN - nConifer);
+  const cones = new THREE.InstancedMesh(coneGeo, new THREE.MeshLambertMaterial(), Math.max(1, nConifer));
+  cones.count = nConifer;
+  const greens = [0x6f9e4c, 0x63934a, 0x7aa957, 0x5c8a42, 0x86b062, 0x8fae5a];
+  const pines = [0x3f6b3a, 0x48764a, 0x365f34];
+  let ai = 0, ci = 0;
+  kept.forEach((i, n) => {
+    const x = data.trees[i * 3], y = data.trees[i * 3 + 1], h = data.trees[i * 3 + 2] * (0.75 + rnd() * 0.45);
+    dummy.rotation.set(0, 0, 0);
+    dummy.position.set(x, y, 0); dummy.scale.set(1, 1, h * (isConifer[n] ? 0.25 : 0.45)); dummy.updateMatrix(); trunks.setMatrixAt(n, dummy.matrix);
+    if (isConifer[n]) {
+      const r = h * (0.22 + rnd() * 0.06);
+      dummy.position.set(x, y, h * 0.18); dummy.scale.set(r, r, h * 0.85); dummy.updateMatrix(); cones.setMatrixAt(ci, dummy.matrix);
+      cones.setColorAt(ci++, col.setHex(pines[Math.floor(rnd() * pines.length)]));
+      return;
+    }
+    const r = h * (0.26 + rnd() * 0.09);
+    dummy.position.set(x, y, h * 0.62); dummy.rotation.set(0, 0, rnd() * 6.28); dummy.scale.set(r, r, r * 0.85); dummy.updateMatrix(); crownsA.setMatrixAt(ai, dummy.matrix);
+    dummy.position.set(x + (rnd() - 0.5) * r * 0.5, y + (rnd() - 0.5) * r * 0.5, h * 0.8); dummy.scale.set(r * 0.68, r * 0.68, r * 0.6); dummy.updateMatrix(); crownsB.setMatrixAt(ai, dummy.matrix);
+    const g = greens[Math.floor(rnd() * greens.length)];
+    crownsA.setColorAt(ai, col.setHex(g)); crownsB.setColorAt(ai++, col.setHex(g).offsetHSL(0, -0.04, 0.06));
+  });
   dummy.scale.set(1, 1, 1);
   const treeGroup = new THREE.Group();
-  treeGroup.add(trunks, crownsA, crownsB);
+  treeGroup.add(trunks, crownsA, crownsB, cones);
   scene.add(treeGroup);
 
   // ---- moving cars
@@ -308,6 +366,17 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
       g.add(h);
       g.position.set(lm.x, lm.y, 0);
       g.rotation.z = THREE.MathUtils.degToRad(90 - (lm.heading ?? 0));
+      scene.add(g);
+    } else if (lm.kind === 'seal') {
+      // round granite plinth with the emblem on top (drawn ~1.5x size so it reads from typical map zoom)
+      const g = new THREE.Group();
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.9, 0.7, 40), granite());
+      plinth.geometry.rotateX(Math.PI / 2); plinth.position.z = 0.35; g.add(plinth);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshLambertMaterial({ map: sealTex() }));
+      face.position.z = 0.72;
+      face.rotation.z = THREE.MathUtils.degToRad(lm.heading ?? 0);
+      g.add(face);
+      g.position.set(lm.x, lm.y, 0);
       scene.add(g);
     } else if (lm.kind === 'person') {
       const g = new THREE.Group();

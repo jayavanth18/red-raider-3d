@@ -37,7 +37,8 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
 - **Walking directions** on actual sidewalks and footpaths.
 - **Raider Ride** info, with a link to the TechRide app (no booking here).
 - **Just-for-fun bits:** a hide-the-menus button with a slow spin mode, cars driving the real streets, cars parked in
-  the real lots, students walking the paths, flags at Memorial Circle, the Will Rogers & Soapsuds statue, the Masked
+  the real lots, students walking the paths, flags at Memorial Circle, the Texas Tech seal at the Broadway entrance
+  (a simplified version, not the official artwork), the Will Rogers & Soapsuds statue, the Masked
   Rider statue (its exact spot isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented
   to be), and a proper stadium with a marked field and a video board. The traffic is random, not live.
 

@@ -155,6 +155,10 @@ def main():
     if pid:
         landmarks.append({"kind": "person", "name": "Preston Smith Statue", "x": round(px, 1), "y": round(py, 1), "heading": 180,
                           "source": f"OSM {pid}", "approx": False})
+    (sx, sy), sid = osm_point("Texas Tech University Seal")
+    if sid:
+        landmarks.append({"kind": "seal", "name": "Texas Tech University Seal", "x": round(sx, 1), "y": round(sy, 1),
+                          "source": f"OSM {sid}; drawn as a simplified emblem, not the official seal artwork", "approx": False})
     fz = next(e for e in els if e.get("tags", {}).get("name") == "Frazier Alumni Pavilion")
     fp = local_polygon(element_polygon(fz))
     minx, miny, maxx, maxy = fp.bounds

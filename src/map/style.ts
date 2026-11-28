@@ -36,7 +36,7 @@ export function baseStyle(): StyleSpecification {
       'horizon-fog-blend': 0.6,
       'fog-ground-blend': 0.85,
     },
-    light: { anchor: 'map', position: [1.4, 215, 35], color: '#ffffff', intensity: 0.35 },
+    light: { anchor: 'map', position: [1.4, 215, 35], color: '#ffffff', intensity: 0.45 },
     layers: [
       { id: 'background', type: 'background', paint: { 'background-color': '#f1ede4' } },
       {

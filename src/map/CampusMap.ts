@@ -12,6 +12,32 @@ export const MAX_BOUNDS: LngLatBoundsLike = [[-101.99, 33.50], [-101.78, 33.66]]
 
 const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
+/** Height (m) of the lighter roof band drawn on top of campus buildings. */
+const ROOF_BAND = 1.1;
+
+function lighten(hex: string, amt: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (v: number) => Math.round(v + (255 - v) * amt).toString(16).padStart(2, '0');
+  return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
+}
+
+/** Small seamless speckle texture for grass (generated, no image download). */
+function grassPattern() {
+  const s = 96;
+  const c = document.createElement('canvas');
+  c.width = c.height = s;
+  const g = c.getContext('2d')!;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 900; i++) {
+    const x = rnd() * s, y = rnd() * s, light = rnd() < 0.5;
+    g.fillStyle = light ? `rgba(255,255,235,${0.10 + rnd() * 0.12})` : `rgba(40,80,20,${0.08 + rnd() * 0.12})`;
+    // short blades, drawn wrapped so the tile repeats without seams
+    for (const [ox, oy] of [[0, 0], [-s, 0], [0, -s], [-s, -s]]) g.fillRect(x + ox, y + oy, 1, 2 + rnd() * 2);
+  }
+  return g.getImageData(0, 0, s, s);
+}
+
 export interface DiningGroup { building: string; lonlat: LngLat; title: string; count: number; outlets: { id: string; name: string; initials: string; category: string }[] }
 
 export interface PlanDrawing {
@@ -96,6 +122,12 @@ export class CampusMap {
         'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 15, 0.95],
       },
     });
+    m.addImage('grass-tex', grassPattern(), { pixelRatio: 2 });
+    m.addLayer({
+      id: 'ground-grass', type: 'fill', source: 'ground', minzoom: 15,
+      filter: ['match', ['get', 'k'], ['grass', 'park', 'garden', 'pitch'], true, false],
+      paint: { 'fill-pattern': 'grass-tex', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 16.5, 0.6] },
+    });
     m.addLayer({
       id: 'parking-outline', type: 'line', source: 'ground', minzoom: 16, filter: ['==', ['get', 'k'], 'parking'],
       paint: { 'line-color': '#c4c0b8', 'line-width': 0.8 },
@@ -166,10 +198,21 @@ export class CampusMap {
       id: 'buildings-3d', type: 'fill-extrusion', source: 'buildings',
       paint: {
         'fill-extrusion-color': this.colorExpr(),
-        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['get', 'h']],
+        // campus buildings stop ROOF_BAND below their height; the lighter roof band layer sits on top
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['case', ['==', ['get', 'c'], 'context'], ['get', 'h'], ['max', 1, ['-', ['get', 'h'], ROOF_BAND]]]],
         'fill-extrusion-base': ['coalesce', ['get', 'b'], 0],
         'fill-extrusion-opacity': 1,
         'fill-extrusion-vertical-gradient': true,
+      },
+    });
+    m.addLayer({
+      id: 'buildings-roof', type: 'fill-extrusion', source: 'buildings', minzoom: 14.2,
+      filter: ['all', ['!=', ['get', 'c'], 'context'], ['>', ['get', 'h'], ROOF_BAND + 1]],
+      paint: {
+        'fill-extrusion-color': this.colorExpr(undefined, true),
+        'fill-extrusion-height': ['get', 'h'],
+        'fill-extrusion-base': ['max', 1, ['-', ['get', 'h'], ROOF_BAND]],
+        'fill-extrusion-vertical-gradient': false,
       },
     });
     m.addLayer({
@@ -298,16 +341,18 @@ export class CampusMap {
     this.onReady();
   }
 
-  private colorExpr(dimmed?: Set<Category>): ExpressionSpecification {
+  /** Building colour by category; `roof` gives the lighter tone used for the roof band. */
+  private colorExpr(dimmed?: Set<Category>, roof = false): ExpressionSpecification {
     const pairs: (string | ExpressionSpecification)[] = [];
     for (const [k, v] of Object.entries(CATEGORY_STYLE)) {
-      pairs.push(k, dimmed && dimmed.size && !dimmed.has(k as Category) && k !== 'context' ? '#ebe8e3' : v.color);
+      const base = dimmed && dimmed.size && !dimmed.has(k as Category) && k !== 'context' ? '#ebe8e3' : v.color;
+      pairs.push(k, roof ? lighten(base, 0.35) : base);
     }
     return [
       'case',
-      ['boolean', ['feature-state', 'sel'], false], SCARLET,
-      ['boolean', ['feature-state', 'hover'], false], '#fff1cf',
-      ['boolean', ['feature-state', 'related'], false], '#f6a6a6',
+      ['boolean', ['feature-state', 'sel'], false], roof ? '#ff5a5a' : SCARLET,
+      ['boolean', ['feature-state', 'hover'], false], roof ? '#fff8e6' : '#fff1cf',
+      ['boolean', ['feature-state', 'related'], false], roof ? '#fbcaca' : '#f6a6a6',
       ['has', 'rc'], ['to-color', ['get', 'rc'], '#dcd8d1'],
       ['match', ['get', 'c'], ...pairs, '#dcd8d1'],
     ] as unknown as ExpressionSpecification;
@@ -317,6 +362,7 @@ export class CampusMap {
   setCategoryFocus(cats: Set<Category>) {
     const e = this.colorExpr(cats);
     this.map.setPaintProperty('buildings-3d', 'fill-extrusion-color', e);
+    this.map.setPaintProperty('buildings-roof', 'fill-extrusion-color', this.colorExpr(cats, true));
     this.map.setPaintProperty('buildings-2d', 'fill-color', e);
   }
 
@@ -333,14 +379,14 @@ export class CampusMap {
       if (lid === 'art') return { kind: 'art', id: String(p.id) };
       if (lid === 'stadium-tiers') return { kind: 'building', id: String(p.id) };
       if (lid === 'parking-hit') return { kind: 'parking', id: String(p.id) };
-      if (lid === 'buildings-3d' || lid === 'buildings-2d') {
+      if (lid === 'buildings-3d' || lid === 'buildings-2d' || lid === 'buildings-roof') {
         if (p.c === 'context') return null;
         return { kind: 'building', id: String(p.id) };
       }
       return null;
     };
     // first match wins; context buildings are skipped so you can click "through" them
-    const order = ['stops', 'art', 'facilities', 'food', 'stadium-tiers', 'buildings-3d', 'buildings-2d', 'housing-fill', 'parking-hit'];
+    const order = ['stops', 'art', 'facilities', 'food', 'stadium-tiers', 'buildings-roof', 'buildings-3d', 'buildings-2d', 'housing-fill', 'parking-hit'];
     const usable = (f: MapGeoJSONFeature) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context');
     const query = (pt: maplibregl.PointLike) => {
       const layers = order.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
@@ -526,6 +572,7 @@ export class CampusMap {
     this.is3D = on;
     const m = this.map;
     m.setLayoutProperty('buildings-3d', 'visibility', on ? 'visible' : 'none');
+    m.setLayoutProperty('buildings-roof', 'visibility', on ? 'visible' : 'none');
     m.setLayoutProperty('trees', 'visibility', on ? 'visible' : 'none');
     m.setLayoutProperty('buildings-2d', 'visibility', on ? 'none' : 'visible');
     m.easeTo({ pitch: on ? 55 : 0, bearing: on ? m.getBearing() || -28 : 0, duration: 900 });

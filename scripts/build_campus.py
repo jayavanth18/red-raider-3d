@@ -324,6 +324,7 @@ def main():
 
     # ---------------- trees: OSM natural=tree nodes -> octagonal crown polygons (rendered as 3D extrusions)
     trees = []
+    tree_cells: set[tuple[int, int]] = set()
     bpolys = [shape(f["geometry"]) for f in feats]
     btree = STRtree(bpolys)
     for e in els:
@@ -336,6 +337,11 @@ def main():
         if any(bpolys[i].contains(Point(lon, lat)) for i in btree.query(Point(lon, lat))):
             continue
         x, y = to_local(lon, lat)
+        # thin dense rows: keep a tree only if no kept tree is in its 7 m cell or a directly adjacent cell
+        cell = (math.floor(x / 7), math.floor(y / 7))
+        if any((cell[0] + dx, cell[1] + dy) in tree_cells for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))):
+            continue
+        tree_cells.add(cell)
         r = parse_num(t.get("diameter_crown"))
         r = (r / 2) if r else 3.2
         th = parse_num(t.get("height")) or 8.0
