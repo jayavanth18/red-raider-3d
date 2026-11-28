@@ -158,7 +158,11 @@ Named campus buildings that still use **placeholder** heights (adding `building:
   positions. The Masked Rider statue is not mapped in OSM; it is placed beside the Frazier Alumni Pavilion (documented
   location, exact spot approximate). All statues are simple low-poly models, not likenesses.
 - Memorial Circle flags: placed at the centre of the Memorial Circle green from OSM; the pole arrangement is simplified.
-- Texas Tech seal: placed at the OSM "Texas Tech University Seal" point; drawn as a simplified emblem, not the official seal.
+- Texas Tech seal: placed at the OSM "Texas Tech University Seal" point, standing upright on a sloped base and facing
+  away from the OSM "Entrance Fountain" (towards University Avenue); the carving is simplified from photos.
+- Entrance Fountain: OSM outline; the basin, water and jets are illustrative.
+- Footbridges: every OSM footway/cycleway bridge is drawn in 3D. Decks over highways, major roads or rail are drawn
+  6.8 m high and ramp down to the ground at each end; heights are illustrative, positions are from OSM.
 - Trees: OSM tree points thinned to roughly one per 7 m where they are densely mapped, to keep rows readable.
 - Stadium: footprint and field from OSM; the stepped seating tiers, light towers and video board are illustrative.
 - Moving cars, walking students and parked cars are random decoration on real streets, paths and lots, not live data.

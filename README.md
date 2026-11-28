@@ -12,9 +12,10 @@ This is a personal project. It isn't affiliated with Texas Tech or Citibus.
 ## Why I made it
 
 When I started at Tech, finding my way around was harder than it should have been. The 2D campus map told me roughly
-where a building was, but it didn't help me recognise it once I was standing outside. The same goes for figuring out
-what's inside a building, where to eat, or how to get to campus from the apartments. New students run into this all the
-time, and international students probably have it the hardest.
+where a building was, but it didn't help me recognise it once I was standing outside. Even navigating with Apple Maps
+or Google Maps was confusing at times, and neither tells you what's inside a building or which dining spot is in which
+hall. Then there's figuring out how to get to campus from the apartments. New students run into this all the time, and
+international students probably have it the hardest.
 
 I wanted something that looks like the campus, so you recognise places before you get there, with the practical stuff
 attached to the buildings themselves. Click the Student Union and see the eight places to eat inside it. Pick Heritage
@@ -34,13 +35,15 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
   you to TTU Transportation & Parking for those.
 - **Buses.** All 16 Citibus routes with stops, departure boards for any date, and a trip planner that handles transfers
   and walking. Holidays are applied, and when a semester's schedule ends, the app says so instead of showing old times.
-- **Walking directions** on actual sidewalks and footpaths.
+- **Walking directions** on actual sidewalks and footpaths, including the footbridges over Marsha Sharp Freeway
+  (they're drawn in 3D too, so you can see where you'll cross).
 - **Raider Ride** info, with a link to the TechRide app (no booking here).
 - **Just-for-fun bits:** a hide-the-menus button with a slow spin mode, cars driving the real streets, cars parked in
-  the real lots, students walking the paths, flags at Memorial Circle, the Texas Tech seal at the Broadway entrance
-  (a simplified version, not the official artwork), the Will Rogers & Soapsuds statue, the Masked
-  Rider statue (its exact spot isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented
-  to be), and a proper stadium with a marked field and a video board. The traffic is random, not live.
+  the real lots, students walking the paths, flags at Memorial Circle, the Texas Tech seal standing at the Broadway
+  entrance with the fountain behind it, the Will Rogers & Soapsuds statue, the Masked Rider statue (its exact spot
+  isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented to be), and a proper stadium
+  with a marked field and a video board. The traffic is random, not live, and the statues and seal are simplified
+  models rather than exact replicas.
 
 | | |
 |---|---|
@@ -52,8 +55,9 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
 It's a static website. There's no server, no database, no logins and no API keys.
 
 - [MapLibre GL JS](https://maplibre.org/) draws the map and the 3D buildings.
-- [Three.js](https://threejs.org/) draws the fun layer (cars, people, flags, statues, stadium details). It loads only
-  after the campus has appeared, so it never slows down the actual map, and you can switch it off.
+- [Three.js](https://threejs.org/) draws what MapLibre can't: the sloped footbridges, rounded trees, statues, the seal
+  and fountain, stadium details, and the moving cars and people. It loads only after the campus has appeared, so it
+  never slows down the actual map, and the cars and people can be switched off.
 - React and TypeScript for the interface, built with Vite.
 - The background map comes from [OpenFreeMap](https://openfreemap.org/), which is free and doesn't need a key.
 - A set of Python scripts does all the heavy data work ahead of time, and the browser just loads the results.
@@ -62,11 +66,11 @@ It's a static website. There's no server, no database, no logins and no API keys
 
 ### Decisions I made along the way
 
-**MapLibre for the map, Three.js only for decoration.** I started out thinking about doing everything in Three.js.
+**MapLibre for the map, Three.js for the extras.** I started out thinking about doing everything in Three.js.
 But a map library already handles real coordinates, labels, search-to-zoom, clicking buildings, 2D mode and phone
 gestures, and rebuilding all of that would have taken longer than the rest of the project. MapLibre draws each
-building as its own clickable 3D shape. Three.js only came in later for the moving cars, people and statues, which
-MapLibre can't animate.
+building as its own clickable 3D shape. Three.js only came in later for things MapLibre can't do: bridges that ramp
+up over the freeway, statues, and anything that moves.
 
 **OpenStreetMap as the base.** I compared four sources: fresh OpenStreetMap data, a processed campus file from Campus
 Crusher, TTU's official campus map PDF, and a 3D-print model of campus. The Campus Crusher data turned out to be
@@ -129,7 +133,8 @@ Any static host works if you'd rather not use Cloudflare; just upload `dist/`.
 
 | What | Source |
 |---|---|
-| Buildings, paths, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
+| Buildings, paths, footbridges, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
+| Positions of the seal, Entrance Fountain, Memorial Circle and statues | OpenStreetMap (Masked Rider: Wikipedia, approximate) |
 | Background map | OpenFreeMap / OpenMapTiles |
 | Bus routes and schedules | Citibus GTFS feed via Trillium (no licence stated; used with credit) |
 | Dining, Raider Ride, off-campus housing list | Texas Tech's public web pages |

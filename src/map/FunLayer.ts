@@ -14,7 +14,7 @@ export interface FunData {
   parked: number[]; // x, y, angle, colourIndex (repeated)
   drive: { c: number[]; v: number; o: number; l: number; len: number }[];
   walk: { c: number[]; len: number; on: number }[];
-  landmarks: { kind: 'flags' | 'horse' | 'person' | 'seal'; variant?: string; name: string; x: number; y: number; heading?: number }[];
+  landmarks: { kind: 'flags' | 'horse' | 'person' | 'seal'; variant?: string; name: string; x: number; y: number; heading?: number; facing?: number; fountain?: number[] }[];
   stadium: { cx: number; cy: number; angle: number; length: number; width: number; outer: number[]; rim: number };
 }
 
@@ -106,34 +106,65 @@ function boardTex() {
   });
 }
 
-/** Simplified Texas Tech seal emblem (ring lettering + Double T). Not the official seal artwork. */
+/**
+ * Carved-granite look of the Texas Tech seal monument at the Broadway/University entrance: ring lettering
+ * ("TEXAS TECH UNIVERSITY" over the top, "LUBBOCK" along the bottom), an eagle, and the shield with its symbols.
+ * Simplified from photos; not a reproduction of the official seal artwork.
+ */
 function sealTex() {
   return canvasTex(512, 512, (g) => {
     const c = 256;
-    g.fillStyle = '#cc0000'; g.beginPath(); g.arc(c, c, 254, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#111111'; g.beginPath(); g.arc(c, c, 236, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#f3eee4'; g.beginPath(); g.arc(c, c, 176, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#cc0000'; g.lineWidth = 6; g.beginPath(); g.arc(c, c, 170, 0, Math.PI * 2); g.stroke();
-    // lettering around the ring
-    const ringText = (text: string, radius: number, start: number, dir: 1 | -1) => {
-      g.save(); g.translate(c, c);
-      g.font = 'bold 40px Georgia, serif'; g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const step = (dir * 0.155);
-      let a = start - (step * (text.length - 1)) / 2;
-      for (const ch of text) {
-        g.save(); g.rotate(a); g.translate(0, -radius * dir); if (dir < 0) g.rotate(Math.PI); g.fillText(ch, 0, 0); g.restore();
-        a += step;
-      }
+    const stone = '#cdbca6', carve = '#8e7b66', light = '#e6d9c6';
+    // speckled granite disc
+    g.fillStyle = stone; g.beginPath(); g.arc(c, c, 255, 0, Math.PI * 2); g.fill();
+    let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 2500; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(90,70,55,0.18)' : 'rgba(255,250,240,0.25)'; g.fillRect(rnd() * 512, rnd() * 512, 1.5, 1.5); }
+    // rings
+    g.lineWidth = 6; g.strokeStyle = carve; g.beginPath(); g.arc(c, c, 246, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 4; g.beginPath(); g.arc(c, c, 176, 0, Math.PI * 2); g.stroke();
+    // carved letters: dark groove with a light lower edge for relief
+    const letter = (ch: string, x: number, y: number, rot: number) => {
+      g.save(); g.translate(x, y); g.rotate(rot);
+      g.font = 'bold 46px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = light; g.fillText(ch, 1.5, 2); g.fillStyle = carve; g.fillText(ch, 0, 0);
       g.restore();
     };
-    ringText('TEXAS TECH UNIVERSITY', 205, 0, 1);
-    ringText('1923', 205, Math.PI, -1);
-    // Double T in the centre
-    const T = (x: number, y: number, fill: string) => {
-      g.fillStyle = fill; g.fillRect(x - 70, y - 70, 140, 34); g.fillRect(x - 20, y - 70, 40, 140);
-    };
-    T(c - 18, c + 10, '#111111');
-    T(c + 18, c - 10, '#cc0000');
+    const R = 212;
+    const top = 'TEXAS TECH UNIVERSITY';
+    const span = Math.PI * 1.28;
+    for (let i = 0; i < top.length; i++) {
+      const a = -Math.PI / 2 - span / 2 + (i * span) / (top.length - 1);
+      letter(top[i], c + R * Math.cos(a), c + R * Math.sin(a), a + Math.PI / 2);
+    }
+    const bottom = 'LUBBOCK';
+    const bspan = Math.PI * 0.5;
+    for (let i = 0; i < bottom.length; i++) {
+      const a = Math.PI / 2 + bspan / 2 - (i * bspan) / (bottom.length - 1);
+      letter(bottom[i], c + R * Math.cos(a), c + R * Math.sin(a), a - Math.PI / 2);
+    }
+    // eagle with spread wings
+    g.fillStyle = carve;
+    g.beginPath();
+    g.moveTo(c, c - 112); g.quadraticCurveTo(c - 60, c - 150, c - 122, c - 120); g.lineTo(c - 96, c - 104); g.lineTo(c - 112, c - 96);
+    g.lineTo(c - 20, c - 84); g.lineTo(c, c - 70); g.lineTo(c + 20, c - 84); g.lineTo(c + 112, c - 96); g.lineTo(c + 96, c - 104);
+    g.lineTo(c + 122, c - 120); g.quadraticCurveTo(c + 60, c - 150, c, c - 112); g.fill();
+    g.beginPath(); g.arc(c, c - 122, 11, 0, Math.PI * 2); g.fill();
+    // shield
+    g.lineWidth = 5; g.strokeStyle = carve;
+    g.beginPath();
+    g.moveTo(c - 70, c - 62); g.lineTo(c + 70, c - 62); g.lineTo(c + 70, c + 30); g.quadraticCurveTo(c + 70, c + 92, c, c + 118);
+    g.quadraticCurveTo(c - 70, c + 92, c - 70, c + 30); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(c, c - 62); g.lineTo(c, c + 116); g.moveTo(c - 70, c - 8); g.lineTo(c + 70, c - 8); g.stroke();
+    // symbols: diamond, star, dots, key, lamp (simplified)
+    g.fillStyle = carve;
+    g.beginPath(); g.moveTo(c - 35, c - 52); g.lineTo(c - 20, c - 35); g.lineTo(c - 35, c - 18); g.lineTo(c - 50, c - 35); g.closePath(); g.fill();
+    g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5; const r = i % 2 ? 7 : 17; g.lineTo(c + 35 + r * Math.cos(a), c - 35 + r * Math.sin(a)); }
+    g.closePath(); g.fill();
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(c - 50 + (i % 2) * 26, c + 6 + Math.floor(i / 2) * 22, 6, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(c + 22 + (i % 2) * 26, c + 6 + Math.floor(i / 2) * 22, 6, 0, Math.PI * 2); g.fill(); }
+    g.fillRect(c - 38, c + 66, 6, 30); g.beginPath(); g.arc(c - 35, c + 62, 9, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(c + 35, c + 80, 20, 8, 0, 0, Math.PI * 2); g.fill(); g.fillRect(c + 31, c + 62, 8, 12);
   });
 }
 
@@ -414,6 +445,14 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
     g.rotation.z = Math.PI / 2 + 0.25; // Lubbock's prevailing southerly wind blows the flags roughly north
     return g;
   }
+  const jets: { jet: THREE.Mesh; spray: THREE.Mesh; phase: number }[] = [];
+  const setJets = (t: number) => {
+    for (const j of jets) {
+      const h = 1.7 + 0.45 * Math.sin(t * 2.3 + j.phase) + 0.15 * Math.sin(t * 5.1 + j.phase * 2);
+      j.jet.scale.set(1, 1, h);
+      j.spray.position.set(j.jet.position.x, j.jet.position.y, 0.57 + h);
+    }
+  };
   for (const lm of data.landmarks) {
     if (lm.kind === 'flags') {
       scene.add(flagpole(lm.x, lm.y, 24, usFlag(), 9));
@@ -431,16 +470,67 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
       g.rotation.z = THREE.MathUtils.degToRad(90 - (lm.heading ?? 0));
       scene.add(g);
     } else if (lm.kind === 'seal') {
-      // round granite plinth with the emblem on top (drawn ~1.5x size so it reads from typical map zoom)
+      // Upright granite disc on a sloped base (like the monument at the Broadway/University entrance).
+      // Local frame: +x is the direction the seal faces, z up.
       const g = new THREE.Group();
-      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.9, 0.7, 40), granite());
-      plinth.geometry.rotateX(Math.PI / 2); plinth.position.z = 0.35; g.add(plinth);
-      const face = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshLambertMaterial({ map: sealTex() }));
-      face.position.z = 0.72;
-      face.rotation.z = THREE.MathUtils.degToRad(lm.heading ?? 0);
-      g.add(face);
+      const stone = new THREE.MeshLambertMaterial({ color: 0xcbb9a2 });
+      const R = 2.6, T = 0.55, baseH = 1.3;
+      // sloped base: trapezoid (wide at the ground, narrower on top) extruded across the seal's width
+      const shape = new THREE.Shape([new THREE.Vector2(-1.5, 0), new THREE.Vector2(1.5, 0), new THREE.Vector2(0.55, baseH), new THREE.Vector2(-0.55, baseH)]);
+      const baseGeo = new THREE.ExtrudeGeometry(shape, { depth: 3.6, bevelEnabled: false });
+      baseGeo.translate(0, 0, -1.8); baseGeo.rotateX(Math.PI / 2); // profile in x-z, extruded along y
+      const base = new THREE.Mesh(baseGeo, stone); g.add(base);
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.7, 0.45), new THREE.MeshLambertMaterial({ color: 0x4a3b2a }));
+      plaque.position.set(1.02, 0, 0.55); plaque.rotation.y = -0.85; g.add(plaque);
+      // disc
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(R, R, T, 48), stone);
+      disc.geometry.rotateZ(Math.PI / 2); // axis along x
+      disc.position.set(0, 0, baseH + R - 0.15); g.add(disc);
+      const faceGeo = new THREE.CircleGeometry(R * 0.985, 48);
+      faceGeo.rotateX(Math.PI / 2); faceGeo.rotateZ(Math.PI / 2); // facing +x, text upright (+z)
+      const face = new THREE.Mesh(faceGeo, new THREE.MeshLambertMaterial({ map: sealTex() }));
+      face.position.set(T / 2 + 0.01, 0, baseH + R - 0.15); g.add(face);
+      const backGeo = faceGeo.clone(); backGeo.rotateZ(Math.PI); // back face, same carving (mirrored placement)
+      const back = new THREE.Mesh(backGeo, new THREE.MeshLambertMaterial({ map: sealTex() }));
+      back.position.set(-T / 2 - 0.01, 0, baseH + R - 0.15); g.add(back);
       g.position.set(lm.x, lm.y, 0);
+      g.rotation.z = lm.facing ?? 0;
       scene.add(g);
+
+      // Entrance Fountain (OSM outline): brick rim, water, and a row of jets down the middle
+      if (lm.fountain && lm.fountain.length >= 8) {
+        const pts: THREE.Vector2[] = [];
+        for (let i = 0; i < lm.fountain.length - 2; i += 2) pts.push(new THREE.Vector2(lm.fountain[i], lm.fountain[i + 1]));
+        const outer = new THREE.Shape(pts);
+        const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 0.55, bevelEnabled: false }), new THREE.MeshLambertMaterial({ color: 0xa3523a }));
+        scene.add(rim);
+        // water surface slightly inset: shrink towards the centroid
+        const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length, cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+        const water = new THREE.Mesh(
+          new THREE.ShapeGeometry(new THREE.Shape(pts.map((p) => new THREE.Vector2(cx + (p.x - cx) * 0.86, cy + (p.y - cy) * 0.93)))),
+          new THREE.MeshLambertMaterial({ color: 0x6fb3d8, emissive: 0x1b4a66, emissiveIntensity: 0.25 }),
+        );
+        water.position.z = 0.57; scene.add(water);
+        // jets along the long axis of the basin
+        let best = 0, ax = 0, ay = 1;
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i], b = pts[(i + 1) % pts.length];
+          const len = Math.hypot(b.x - a.x, b.y - a.y);
+          if (len > best) { best = len; ax = (b.x - a.x) / len; ay = (b.y - a.y) / len; }
+        }
+        const jetMat = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xbfe6ff, emissiveIntensity: 0.35, transparent: true, opacity: 0.85 });
+        const nJets = 7;
+        for (let k = 0; k < nJets; k++) {
+          const t = (k / (nJets - 1) - 0.5) * best * 0.75;
+          const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.22, 1, 8), jetMat);
+          jet.geometry.rotateX(Math.PI / 2); jet.geometry.translate(0, 0, 0.5);
+          jet.position.set(cx + ax * t, cy + ay * t, 0.57);
+          const spray = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), jetMat);
+          scene.add(jet, spray);
+          jets.push({ jet, spray, phase: k * 0.9 });
+        }
+        setJets(0);
+      }
     } else if (lm.kind === 'person') {
       const g = new THREE.Group();
       g.add(pedestal(1.6, 1.6, 1.6));
@@ -536,6 +626,7 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
       shirtMesh.setMatrixAt(i, dummy.matrix); legsMesh.setMatrixAt(i, dummy.matrix); headMesh.setMatrixAt(i, dummy.matrix);
     }
     shirtMesh.instanceMatrix.needsUpdate = true; legsMesh.instanceMatrix.needsUpdate = true; headMesh.instanceMatrix.needsUpdate = true;
+    setJets(t);
     // flags
     for (const f of flags) {
       const pos = f.mesh.geometry.attributes.position as THREE.BufferAttribute;

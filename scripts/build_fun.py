@@ -184,8 +184,16 @@ def main():
                           "source": f"OSM {pid}", "approx": False})
     (sx, sy), sid = osm_point("Texas Tech University Seal")
     if sid:
-        landmarks.append({"kind": "seal", "name": "Texas Tech University Seal", "x": round(sx, 1), "y": round(sy, 1),
-                          "source": f"OSM {sid}; drawn as a simplified emblem, not the official seal artwork", "approx": False})
+        seal = {"kind": "seal", "name": "Texas Tech University Seal", "x": round(sx, 1), "y": round(sy, 1),
+                "source": f"OSM {sid}; upright granite seal on a sloped base, carving simplified", "approx": False}
+        # the seal stands in front of the OSM "Entrance Fountain" and faces away from it (east, towards University Ave)
+        fountain = next((e for e in els if e.get("tags", {}).get("amenity") == "fountain" and e.get("tags", {}).get("name") == "Entrance Fountain"), None)
+        if fountain is not None:
+            fp = local_polygon(element_polygon(fountain))
+            seal["fountain"] = [round(v, 1) for xy in fp.exterior.coords for v in xy]
+            fc = fp.centroid
+            seal["facing"] = round(math.atan2(sy - fc.y, sx - fc.x), 3)  # radians, 0 = east
+        landmarks.append(seal)
     fz = next(e for e in els if e.get("tags", {}).get("name") == "Frazier Alumni Pavilion")
     fp = local_polygon(element_polygon(fz))
     minx, miny, maxx, maxy = fp.bounds

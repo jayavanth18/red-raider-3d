@@ -15,8 +15,9 @@ export function AboutTab({ d }: { d: AppData }) {
       <h2>About this map</h2>
       <p>
         I made this because finding my way around Texas Tech was harder than it should have been. The PDF campus map tells you
-        where a building is, but not what it looks like or what's inside it, and the bus information lives somewhere else
-        entirely. So I put the campus, the food, the apartments nearby and the Citibus schedules in one place.
+        where a building is, but not what it looks like or what's inside it. Even navigating with Apple Maps or Google Maps
+        was confusing at times, and they don't tell you which dining spot is in which hall. The bus information lives somewhere else entirely. So I put the campus, the food, the apartments nearby, parking
+        and the Citibus schedules in one place.
       </p>
       <p>It's a student project. Texas Tech and Citibus have nothing to do with it, so double-check anything important with them.</p>
 
@@ -36,8 +37,10 @@ export function AboutTab({ d }: { d: AppData }) {
           the {d.housing.properties.length} places on the list couldn't be located, so they show up in the list but not on the map.
         </p>
         <p>
-          Bus times are the published schedule, not live tracking. The cars, students, flags and statues are there for fun. The
-          traffic is random, and the statues are simple models, not replicas.
+          Bus times are the published schedule, not live tracking. The footbridges over the freeway are real (from
+          OpenStreetMap) and walking directions use them. The cars, students, flags, statues, the seal at the Broadway entrance
+          and the fountain behind it are there for fun: the traffic is random and the models are simplified, not replicas.
+          The Masked Rider statue's exact spot isn't mapped, so it's placed by the Frazier Alumni Pavilion.
         </p>
       </Section>
 
