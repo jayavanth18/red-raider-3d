@@ -75,6 +75,7 @@ export class CampusMap {
       attributionControl: false,
       canvasContextAttributes: { antialias: true },
     } as maplibregl.MapOptions);
+    if (import.meta.env.DEV) (window as unknown as { __map: maplibregl.Map }).__map = this.map; // for checking views while developing
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
     this.map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
     this.map.addControl(new maplibregl.AttributionControl({
@@ -127,6 +128,11 @@ export class CampusMap {
       id: 'ground-grass', type: 'fill', source: 'ground', minzoom: 15,
       filter: ['match', ['get', 'k'], ['grass', 'park', 'garden', 'pitch'], true, false],
       paint: { 'fill-pattern': 'grass-tex', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 16.5, 0.6] },
+    });
+    // paving and water that sit inside a park (Memorial Circle's centre, fountain basins) go back on top of the grass texture
+    m.addLayer({
+      id: 'ground-over', type: 'fill', source: 'ground', minzoom: 15, filter: ['match', ['get', 'k'], ['plaza', 'water'], true, false],
+      paint: { 'fill-color': ['match', ['get', 'k'], 'water', '#94c6e6', '#ece2cf'] },
     });
     m.addLayer({
       id: 'parking-outline', type: 'line', source: 'ground', minzoom: 16, filter: ['==', ['get', 'k'], 'parking'],

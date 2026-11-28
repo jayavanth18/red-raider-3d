@@ -464,7 +464,9 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
       g.add(pedestal(3.4, 1.8, lm.variant === 'will-rogers' ? 2.4 : 1.2));
       const h = horseAndRider(bronze(), lm.variant ?? '');
       h.scale.setScalar(1.7);
-      h.position.z = lm.variant === 'will-rogers' ? 2.4 : 1.2;
+      // centre the horse's footprint on the pedestal (the model is built from the hooves, so its head and tail stick out unevenly)
+      const hb = new THREE.Box3().setFromObject(h);
+      h.position.set(-(hb.min.x + hb.max.x) / 2, -(hb.min.y + hb.max.y) / 2, lm.variant === 'will-rogers' ? 2.4 : 1.2);
       g.add(h);
       g.position.set(lm.x, lm.y, 0);
       g.rotation.z = THREE.MathUtils.degToRad(90 - (lm.heading ?? 0));

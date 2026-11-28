@@ -47,12 +47,16 @@ Academic Event Center, Administration Building, Agricultural Education, Agricult
 
 ## Parking, landmarks and decoration
 - Parking lots/garages: OpenStreetMap outlines, names and lot numbers only. Permit zones are not in open data and are not shown.
-- Statues: Will Rogers & Soapsuds ("Riding into the Sunset") and the Preston Smith statue are placed at their OpenStreetMap
-  positions. The Masked Rider statue is not mapped in OSM; it is placed beside the Frazier Alumni Pavilion (documented
+- Statues: the Preston Smith statue is placed at its OpenStreetMap position. Will Rogers & Soapsuds ("Riding into the
+  Sunset") is moved ~2 m from its OSM point to the centre of its round plaza (circle fitted to the two OSM flowerbeds).
+  The Masked Rider statue is not mapped in OSM; it is placed beside the Frazier Alumni Pavilion (documented
   location, exact spot approximate). All statues are simple low-poly models, not likenesses.
-- Memorial Circle flags: placed at the centre of the Memorial Circle green from OSM; the pole arrangement is simplified.
-- Texas Tech seal: placed at the OSM "Texas Tech University Seal" point, standing upright on a sloped base and facing
-  away from the OSM "Entrance Fountain" (towards University Avenue); the carving is simplified from photos.
+- Memorial Circle flags: placed at the centre of the OSM ring walk (w337402497) around the flagpoles; the pole arrangement
+  is simplified. OSM maps only that ring as a path, so the area inside it is drawn as paving (inferred, not mapped), and
+  the Pfluger Fountain basins (OSM r14514745) are drawn as water.
+- Texas Tech seal: placed on the centre line of the OSM "Entrance Fountain", at the same distance in front of it as the
+  OSM "Texas Tech University Seal" point (moved ~2 m sideways), standing upright on a sloped base and facing away from
+  the fountain (towards University Avenue); the carving is simplified from photos.
 - Entrance Fountain: OSM outline; the basin, water and jets are illustrative.
 - Footbridges: every OSM footway/cycleway bridge is drawn in 3D. Decks over highways, major roads or rail are drawn
   6.8 m high and ramp down to the ground at each end; heights are illustrative, positions are from OSM.

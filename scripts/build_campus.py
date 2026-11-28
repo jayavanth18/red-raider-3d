@@ -28,6 +28,7 @@ from common import (  # noqa: E402
 
 # Core map area: campus + the student housing belt around it. Context buildings outside are dropped.
 CORE = (-101.912, 33.565, -101.845, 33.612)  # minlon, minlat, maxlon, maxlat
+MEMORIAL_PLAZA_RING = "w337402497"  # closed footway around the Memorial Circle flagpoles
 
 # Residence halls confirmed on the 2021 University Student Housing map (Resources/Map-2021.pdf).
 RESIDENCE_WORDS = ["Gordon", "Bledsoe", "Sneed", "Horn", "Knapp", "Wall/Gates", "Hulen", "Clement", "Chitwood",
@@ -253,6 +254,12 @@ def main():
             if t.get(k) == v:
                 kind = kd
                 break
+        if not kind and t.get("amenity") == "fountain" and e["type"] != "node":
+            kind = "water"  # e.g. the Pfluger Fountain basins at Memorial Circle
+        if not kind and osm_key(e) == MEMORIAL_PLAZA_RING:
+            # Memorial Circle's centre: OSM maps only the ring walk around the flagpoles (a closed footway, no
+            # area tag). The inside is paved in reality, so it is drawn as plaza instead of park grass.
+            kind = "plaza"
         if not kind:
             continue
         if t.get("highway") == "pedestrian" and t.get("area") != "yes" and e["type"] == "way":

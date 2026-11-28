@@ -36,6 +36,14 @@ def local_line(ln: LineString) -> LineString:
     return LineString([to_local(x, y) for x, y in ln.coords])
 
 
+def circle_fit(pts):
+    """Least-squares (Kasa) circle centre through points."""
+    import numpy as np
+    a = np.array(pts, dtype=float)
+    sol = np.linalg.lstsq(np.c_[2 * a, np.ones(len(a))], (a ** 2).sum(1), rcond=None)[0]
+    return float(sol[0]), float(sol[1])
+
+
 def ll(x, y):
     lon, lat = to_lonlat(x, y)
     return [round(lon, 7), round(lat, 7)]
@@ -172,21 +180,24 @@ def main():
                 return to_local(e["lon"], e["lat"]), osm_key(e)
         return None, None
     mc = local_polygon(element_polygon(by["w337402493"]))
-    landmarks.append({"kind": "flags", "name": "Memorial Circle flagpoles", "x": round(mc.centroid.x, 1), "y": round(mc.centroid.y, 1),
-                      "source": "Memorial Circle centre from OSM w337402493; flag design simplified", "approx": False})
+    fx, fy = mc.centroid.x, mc.centroid.y
+    if "w337402497" in by:  # the ring walk around the flagpoles; its centre is the paved plaza's centre
+        fx, fy = circle_fit(list(local_polygon(element_polygon(by["w337402497"])).exterior.coords)[:-1])
+    landmarks.append({"kind": "flags", "name": "Memorial Circle flagpoles", "x": round(fx, 1), "y": round(fy, 1),
+                      "source": "centre of the ring walk w337402497 in Memorial Circle (OSM); flag design simplified", "approx": False})
     (wx, wy), wid = osm_point("Riding into the Sunset")
     if wid:
-        # The OSM node sits ~2 m off the round plaza it stands in. The plaza is the two mapped flowerbeds either side
-        # of a straight footway, so centre the statue between the flowerbeds, on the footway.
+        # The OSM node sits ~2 m off the round plaza it stands in. The plaza is the paved hole between two mapped
+        # half-ring flowerbeds, so centre the statue on the circle fitted to the beds' inner edges.
         beds = [by.get(k) for k in ("w792660573", "w792660576")]
-        plaza_path = by.get("w792660574")
-        if all(beds) and plaza_path:
-            c1, c2 = (local_polygon(element_polygon(b)).centroid for b in beds)
-            mid = Point((c1.x + c2.x) / 2, (c1.y + c2.y) / 2)
-            wl = local_line(element_line(plaza_path))
-            snap = wl.interpolate(wl.project(mid))
-            if snap.distance(Point(wx, wy)) < 6:
-                wx, wy = snap.x, snap.y
+        if all(beds):
+            pts = [xy for b in beds for xy in list(local_polygon(element_polygon(b)).exterior.coords)[:-1]]
+            mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            dist = [math.dist(p, (mx, my)) for p in pts]
+            inner = [p for p, d in zip(pts, dist) if d < min(dist) + 3]
+            cx, cy = circle_fit(inner)
+            if math.dist((cx, cy), (wx, wy)) < 6:
+                wx, wy = cx, cy
         landmarks.append({"kind": "horse", "variant": "will-rogers", "name": "Will Rogers & Soapsuds (“Riding into the Sunset”)",
                           "x": round(wx, 1), "y": round(wy, 1), "heading": 200, "source": f"OSM {wid}", "approx": False})
     (px, py), pid = osm_point("Preston Smith Statue")
