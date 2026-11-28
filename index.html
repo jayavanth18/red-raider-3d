@@ -3,10 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Explore the Texas Tech University campus in 3D: buildings, on-campus dining, nearby student housing, Citibus schedules and walking directions. Unofficial student project." />
+    <meta name="description" content="Explore the Texas Tech University campus in 3D: buildings, on-campus dining, nearby student housing, parking, Citibus schedules and walking directions. Unofficial student project." />
     <meta name="theme-color" content="#cc0000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Red Raider 3D — Texas Tech campus navigator</title>
+    <title>Red Raider 3D · Texas Tech campus navigator</title>
+    <script>
+      // Plain-ES5 safety net: if the app can't start (old browser, no WebGL, script error),
+      // show a readable message instead of a blank page.
+      (function () {
+        var errors = [];
+        window.addEventListener('error', function (e) { errors.push((e.message || 'error') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+        function show(reason) {
+          if (document.getElementById('boot-fail')) return;
+          var d = document.createElement('div');
+          d.id = 'boot-fail';
+          d.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:#f1ede4;font:15px/1.5 system-ui,sans-serif;color:#23201c';
+          d.innerHTML = '<div style="max-width:460px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.15)">' +
+            '<b style="font-size:18px">The 3D map could not start on this device.</b><p>' + reason + '</p>' +
+            '<p style="font-size:12px;color:#6c655c">Browser: ' + navigator.userAgent + (errors.length ? '<br>Error: ' + errors.slice(0, 2).join(' | ') : '') + '</p></div>';
+          document.body.appendChild(d);
+        }
+        window.__rr3dShowBootError = show;
+        var c = document.createElement('canvas');
+        var gl = null;
+        try { gl = c.getContext('webgl2'); } catch (e) {}
+        if (!gl) {
+          window.addEventListener('DOMContentLoaded', function () {
+            show('This site needs WebGL 2, which your browser does not provide (or has turned off). Updating iOS/iPadOS or the browser usually fixes this.');
+          });
+        }
+        setTimeout(function () {
+          if (!window.__rr3dBooted) show('The app did not start. This usually means the browser is too old (iOS/iPadOS 15 or newer is needed). Please update and try again.');
+        }, 15000);
+      })();
+    </script>
   </head>
   <body>
     <noscript>This interactive map needs JavaScript.</noscript>

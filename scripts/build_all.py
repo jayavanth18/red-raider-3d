@@ -16,6 +16,7 @@ STEPS = [
     "compare_campus_crusher.py",
     "match_official_numbers.py",
     "build_campus.py",
+    "build_fun.py",
     "build_transit.py",
     "build_walk_graph.py",
     "build_places.py",

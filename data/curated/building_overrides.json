@@ -1,4 +1,14 @@
 {
-  "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), description, website. Leave this file empty ({}) to use OSM only. Example: \"w77612531\": {\"floors\": 4, \"source\": \"https://...\", \"verified\": \"2026-11-27\"}",
-  "buildings": {}
+  "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), render_height_m (draw height only, for buildings modelled separately), description, website.",
+  "buildings": {
+    "r9104954": {
+      "official_name": "Galaxy Stadium",
+      "aliases": ["Jones AT&T Stadium", "Jones Stadium", "football stadium"],
+      "category": "athletics",
+      "render_height_m": 1.5,
+      "description": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
+      "source": "Name/capacity: OpenStreetMap w664397012 (leisure=stadium, wikidata Q3183551); 'JONES STADIUM' label on the TTU Main Campus map (2018)",
+      "verified": "2026-11-28"
+    }
+  }
 }

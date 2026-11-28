@@ -1,313 +1,160 @@
-<div align="center">
+# Red Raider 3D
 
-# 🏛️ Red Raider 3D
+A 3D map of the Texas Tech campus in Lubbock that you can actually explore. Click any building to see what it is,
+find out where the food is, look up the apartments around campus, and figure out which Citibus to take.
 
-**An interactive 3D campus navigator for Texas Tech University, Lubbock, Texas**
+Live site: https://red-raider-3d.pages.dev
 
-Explore every campus building in 3D · find the food inside each building · locate student housing ·
-plan Citibus trips by date · get walking directions. Free, static and open-data.
+![Campus with the menus hidden](docs/free-roam.jpg)
 
-### [▶ Open the live site — red-raider-3d.pages.dev](https://red-raider-3d.pages.dev/)
+This is a personal project. It isn't affiliated with Texas Tech or Citibus.
 
-![3D view of the Texas Tech campus](docs/campus-overview.jpg)
+## Why I made it
 
-*Unofficial student project — not affiliated with or endorsed by Texas Tech University or Citibus.*
+When I started at Tech, finding my way around was harder than it should have been. The 2D campus map told me roughly
+where a building was, but it didn't help me recognise it once I was standing outside. The same goes for figuring out
+what's inside a building, where to eat, or how to get to campus from the apartments. New students run into this all the
+time, and international students probably have it the hardest.
 
-</div>
+I wanted something that looks like the campus, so you recognise places before you get there, with the practical stuff
+attached to the buildings themselves. Click the Student Union and see the eight places to eat inside it. Pick Heritage
+Apartments and a class building and see which bus to catch, on that specific day.
 
----
-
-## Contents
-- [Why I built this](#why-i-built-this)
-- [The idea in one picture](#the-idea-in-one-picture)
-- [What it does](#what-it-does)
-- [Tech stack](#tech-stack)
-- [Design decisions](#design-decisions)
-- [Where the data comes from](#where-the-data-comes-from)
-- [Accuracy: what is real and what is estimated](#accuracy-what-is-real-and-what-is-estimated)
-- [Architecture](#architecture)
-- [Run it locally](#run-it-locally)
-- [Refresh the data each semester](#refresh-the-data-each-semester)
-- [Deploy for $0](#deploy-for-0)
-- [Project structure](#project-structure)
-- [Data & licensing](#data--licensing)
-- [Roadmap](#roadmap)
-
----
-
-## Why I built this
-
-Texas Tech's main campus is huge — well over 200 buildings — and as a student I found it genuinely hard to find my way
-around. Flat 2D maps tell you *where* a building is, but not *what it looks like*, which is what you actually need when
-you are standing on a street corner trying to work out which building your class is in. New students, and **international students in particular**, run into the same problems:
-
-- recognising buildings and knowing which one is which,
-- finding out **what is inside** a building — especially where you can get food between classes,
-- understanding how the **student apartments** around campus connect to classes, and
-- figuring out the **Citibus** routes — which bus to take, from which stop, and on which days it even runs.
-
-That information exists, but it is scattered across a campus map PDF, Hospitality Services pages, a housing list, a
-transit feed and a ride app. Red Raider 3D puts it in **one place, on a 3D model of the real campus**, so you can explore
-the university the way you would explore it in person — and it costs nothing to run, so it can stay online for future
-students.
-
-## The idea in one picture
-
-> *"A miniature, explorable version of the actual campus — not a 2D map with a 3D effect on top."*
-
-Three principles shaped every decision:
-
-1. **Geographic accuracy over looks.** Every building is its real footprint at its real location. When something is an
-   estimate (most building heights are), the app says so instead of pretending.
-2. **Never invent data.** Restaurants, hours, floors, prices, bus times and housing locations come from official or
-   open sources, each with its source and collection date. If a fact is unknown, the app shows "not published".
-3. **$0 forever.** No paid APIs, no backend, no database, no API keys. A static site plus free open data.
+I also wanted it to cost nothing to run, so it can stay up after I graduate.
 
 ## What it does
 
+- **3D campus.** Every building on campus is drawn from its real footprint. You can rotate, tilt and zoom, search
+  for anything, and click a building to see what it is, what's inside, and the closest bus stops.
+- **Food.** The 27 dining spots from TTU's official list, each pinned to the building it's in, with weekly hours,
+  whether it's open right now, holiday closures, and what TTU says each place serves.
+- **Housing.** Heritage, Raiders Pass, The Bloc and the rest of the apartments on TTU's off-campus list, with their
+  buildings in 3D where the data exists, plus the nearest stops and how far they are from campus.
+- **Parking.** Garages and numbered lots from OpenStreetMap. Permit rules aren't in any open dataset, so the app sends
+  you to TTU Transportation & Parking for those.
+- **Buses.** All 16 Citibus routes with stops, departure boards for any date, and a trip planner that handles transfers
+  and walking. Holidays are applied, and when a semester's schedule ends, the app says so instead of showing old times.
+- **Walking directions** on actual sidewalks and footpaths.
+- **Raider Ride** info, with a link to the TechRide app (no booking here).
+- **Just-for-fun bits:** a hide-the-menus button with a slow spin mode, cars driving the real streets, cars parked in
+  the real lots, students walking the paths, flags at Memorial Circle, the Will Rogers & Soapsuds statue, the Masked
+  Rider statue (its exact spot isn't mapped, so it's placed next to the Frazier Alumni Pavilion where it's documented
+  to be), and a proper stadium with a marked field and a video board. The traffic is random, not live.
+
 | | |
 |---|---|
-| ![Building selected with dining outlets](docs/building-dining.jpg) | ![Bus + walk directions](docs/bus-directions.jpg) |
-| **Buildings & dining** — tap the Student Union and it lights up, listing its 8 food outlets with live open/closed status. | **Scheduled bus journeys** — Heritage Apartments → Student Union, with the walk to the stop, the bus, and the walk to class. |
+| ![Student Union selected with its dining list](docs/building-dining.jpg) | ![Bus and walking directions](docs/bus-directions.jpg) |
+| ![The football stadium](docs/stadium.jpg) | <img src="docs/mobile-housing.jpg" alt="Heritage Apartments on a phone" width="260"> |
 
-- 🏛️ **3D campus** — all 238 campus buildings (plus nearby housing and neighbourhood context) individually extruded,
-  coloured by type, selectable and searchable; real paths, sidewalks, green spaces, sports fields, parking lots and
-  1,500+ trees from OpenStreetMap. Rotate, tilt, zoom, 2D/3D toggle, building names at close zoom, shareable links.
-- 🍽️ **Dining inside buildings** — the 27 outlets in TTU's official dining directory, each attached to the building it is
-  in (verified against TTU's own map pins). Weekly hours, "open now", holiday/finals notices, items TTU features,
-  food-hall concepts (with floors for The Commons), menu links. Pins on the map group the outlets per building.
-- 🏠 **Student housing** — 33 properties (TTU's off-campus list plus Heritage, Raiders Pass, The Bloc and others); 25 are
-  placed from OpenStreetMap with their buildings in 3D, nearest bus stops and closest campus building.
-- 🚌 **Citibus** — 16 routes and 578 stops with route shapes, departure boards for any date, holiday exceptions, and
-  clear messages when a semester's schedule has ended or the next one has not been published yet.
-- 🧭 **Directions** — walking routes on the real pedestrian network, and a **date-aware bus + walk planner** (up to two
-  transfers) that shows boarding stop, departure, exit stop and arrival.
-- 🌙 **Raider Ride** — how the night shuttle works, with links to the official page and the TechRide app.
-- 🧑‍🎓 **New-student shortcuts** — one tap to the SUB, library, rec center, wellness center, police, housing services,
-  food and buses. Works on phones (bottom-sheet layout) and desktops.
+## How it's built
 
-<p align="center"><img src="docs/mobile-housing.jpg" alt="Mobile layout showing Heritage Apartments" width="300"></p>
+It's a static website. There's no server, no database, no logins and no API keys.
 
-## Tech stack
+- [MapLibre GL JS](https://maplibre.org/) draws the map and the 3D buildings.
+- [Three.js](https://threejs.org/) draws the fun layer (cars, people, flags, statues, stadium details). It loads only
+  after the campus has appeared, so it never slows down the actual map, and you can switch it off.
+- React and TypeScript for the interface, built with Vite.
+- The background map comes from [OpenFreeMap](https://openfreemap.org/), which is free and doesn't need a key.
+- A set of Python scripts does all the heavy data work ahead of time, and the browser just loads the results.
+- Walking routes use Dijkstra's algorithm and bus trips use RAPTOR, both running in your browser.
+- It's hosted on Cloudflare Pages' free plan.
 
-| Layer | Choice | Why it is there |
-|---|---|---|
-| Map & 3D rendering | **[MapLibre GL JS](https://maplibre.org/) 6** | Open-source WebGL map engine: exact geographic placement, per-building 3D extrusions, picking & highlighting, labels, 2D/3D switching, smooth on phones. |
-| UI | **React 19 + TypeScript** | Panels, search, planner state; typed data models for every dataset. |
-| Build | **Vite** | Fast dev server and a small static production bundle. |
-| Basemap | **[OpenFreeMap](https://openfreemap.org/)** vector tiles | Free, no API key, no account — streets and labels around campus. |
-| Data pipeline | **Python** (Shapely, PyMuPDF, NumPy) | Run once per refresh on a laptop: cleans OSM, matches datasets, converts GTFS, builds the walking graph. |
-| Routing | **In-browser**: Dijkstra (walking) + RAPTOR (transit) | No routing service, no server — the whole network is ~1.5 MB of JSON. |
-| Hosting | **Cloudflare Pages** (free plan) | Static files on a global CDN, unlimited bandwidth, free `*.pages.dev` address. |
+### Decisions I made along the way
 
-Runtime dependencies: just `maplibre-gl`, `react` and `react-dom`.
+**MapLibre for the map, Three.js only for decoration.** I started out thinking about doing everything in Three.js.
+But a map library already handles real coordinates, labels, search-to-zoom, clicking buildings, 2D mode and phone
+gestures, and rebuilding all of that would have taken longer than the rest of the project. MapLibre draws each
+building as its own clickable 3D shape. Three.js only came in later for the moving cars, people and statues, which
+MapLibre can't animate.
 
-## Design decisions
+**OpenStreetMap as the base.** I compared four sources: fresh OpenStreetMap data, a processed campus file from Campus
+Crusher, TTU's official campus map PDF, and a 3D-print model of campus. The Campus Crusher data turned out to be
+OpenStreetMap underneath (all 217 of its buildings match OSM footprints) with default heights, so it added nothing new.
+The 3D-print model was a single merged mesh with no coordinates. The official PDF was useful for one thing: building
+numbers, which I matched to footprints by position (100 buildings). The reports are in `data/reports/`.
 
-<details open>
-<summary><b>MapLibre instead of Three.js</b></summary>
+**Heights are honest, even when that means boring.** OSM has a real height or floor count for only 16 of the 238
+campus buildings. Everything else gets an estimate from its type and size, and the info panel says so. I tried
+Microsoft's machine-learning building heights as a shortcut, but they put the 12-storey residence towers at 8 to 19
+metres, so I left them out. If you add `building:levels` to a building in OpenStreetMap, it'll show up properly here.
 
-I evaluated both. Three.js gives total visual freedom, but I would have had to rebuild everything a map already does:
-projections, a basemap, labels, camera controls, picking, 2D mode, mobile gestures. MapLibre's `fill-extrusion` layers
-render **each footprint as its own selectable 3D building**, directly in real coordinates. Three.js would only pay off
-for detailed landmark models or pitched roofs — and that data does not exist (OSM has almost no roof or height data for
-campus), so it would add complexity without adding truth. One rendering engine, no hybrid.
-</details>
+**Food is tied to real buildings.** TTU's dining page has a map pin for every location. The build checks that each
+pin lands on (or right next to) the building TTU names, and all 27 do. Floors are only shown when TTU lists them.
+I didn't invent menu picks or prices; "featured" items are just what TTU's own descriptions mention.
 
-<details open>
-<summary><b>OpenStreetMap as the foundation — and what happened to the other datasets</b></summary>
+**Schedules follow the calendar.** The Citibus feed includes service dates and holiday exceptions, and the app checks
+them for whatever date you pick. The day after Thanksgiving, for example, only 7 of the 16 routes run.
 
-I gathered four campus sources and compared them systematically before deciding (reports in `data/reports/`):
+**Old iPads.** The map library uses some newer JavaScript, so the build translates it down to work on iOS 15 and
+later. If a device still can't run it, you get a message explaining why instead of a blank page.
 
-- **Fresh OpenStreetMap** (Overpass API) — real footprints, names, paths, trees, parking. → **the foundation.**
-- **Campus Crusher JSON** — looked like a richer processed dataset. I reverse-engineered its coordinate system (local
-  metres, y-axis flipped; a similarity fit over 115 buildings recovers it to **0.74 m median error**) and matched it
-  footprint-by-footprint: **all 217 of its buildings are OSM footprints** (median overlap 0.97) and its heights are type
-  defaults (14 m for "university", 13 m for "dormitory"). It adds nothing independent, so it is used only as a cross-check.
-- **Official TTU campus map (PDF)** — a vector CAD plot with 4-digit building numbers. I georeferenced it with an affine
-  fit and assigned numbers to footprints by position + name agreement → **100 buildings carry official TTU numbers**
-  (69 high-confidence, 31 "probable").
-- **A 3D-print model (.3mf)** — one merged mesh at print scale with no coordinates or building identities, so it cannot
-  provide selectable buildings. Not used.
+## Running it yourself
 
-Every building keeps its **OSM id** as a stable identifier; official names and numbers are layered on top, never
-replacing geometry. Nothing is duplicated.
-</details>
-
-<details>
-<summary><b>Honest building heights</b></summary>
-
-Only 16 of 238 campus buildings have a mapped height or floor count. Heights follow a strict priority:
-**verified height → OSM height → floor count × floor height → category placeholder**, and every building panel says
-which one it got. I also tested Microsoft's ML building heights as a shortcut and **rejected** them: they put the
-12-storey residence towers (40.8 m) at 8–19 m. A labelled placeholder is more truthful than a confident wrong number.
-Rules live in `data/curated/height_rules.json`, and verified values can be added in
-`data/curated/building_overrides.json` without touching code.
-</details>
-
-<details>
-<summary><b>Dining tied to real buildings</b></summary>
-
-TTU's dining directory publishes a Google Maps pin for every outlet. The pipeline resolves those pins and checks that
-each one falls inside (or within 15 m of) the OSM footprint *and* that the building names agree — all 27 pass. Floors are
-shown **only** where TTU publishes them (The Commons lists its concepts by floor); everything else says "floor not
-published" rather than guessing an indoor position. "Featured items" are only items named in TTU's own descriptions —
-no invented recommendations or prices. Brand logos are trademarks, so outlets get clean monogram badges instead.
-</details>
-
-<details>
-<summary><b>Date-aware transit that never shows stale schedules</b></summary>
-
-The Citibus GTFS feed is converted as-is: calendars, holiday exceptions and service end dates are evaluated in the
-browser for whichever date you pick. On the day after Thanksgiving, only 7 of 16 routes run (the Texas Tech routes have a
-holiday exception) — and the app shows exactly that. When a semester's service ends, the app says the next schedule
-"has not been published yet" instead of reusing old times. The planner is a RAPTOR implementation with walking
-access/egress computed on the real sidewalk network, plus walking transfers between nearby stops.
-</details>
-
-<details>
-<summary><b>Static-first, $0 architecture</b></summary>
-
-All heavy work (cleaning OSM, matching datasets, building the walking graph, converting GTFS) happens ahead of time in
-Python. The browser downloads ~1.5 MB of compressed data and does the rest locally. No servers, accounts, cookies or
-API keys — nothing that can start costing money or break when a free tier changes. The only external runtime service is
-the OpenFreeMap basemap, and the campus layers are self-hosted, so the campus still renders even if the basemap is down.
-</details>
-
-<details>
-<summary><b>Small things that matter</b></summary>
-
-- All schedule and opening-hours logic runs in **Lubbock time** (America/Chicago), whatever the visitor's timezone.
-- Distances in **miles with metres in brackets**, for US and international students alike.
-- Flat terrain on purpose: public elevation data shows only ~10–15 m of relief across campus.
-- Search ranks buildings, outlets, food-hall concepts, apartments, stops and facilities together.
-- Deep links (`#b=<osm id>`, `#o=<outlet>`, `#h=<property>`, `#s=<stop>`) make any place shareable.
-</details>
-
-## Where the data comes from
-
-| Data | Source | Licence / terms |
-|---|---|---|
-| Buildings, paths, green spaces, trees, parking, housing areas | [OpenStreetMap](https://www.openstreetmap.org/) via Overpass API | © OSM contributors, **ODbL** |
-| Basemap tiles & fonts | [OpenFreeMap](https://openfreemap.org/) | Free public instance, © OpenMapTiles |
-| Bus routes, stops, schedules | [Citibus GTFS](https://data.trilliumtransit.com/gtfs/lubbock-tx-us/lubbock-tx-us.zip) (Trillium) | No licence stated; published with attribution |
-| Dining outlets, hours, notices | [TTU dining directory](https://www.ttu.edu/campus-locations/dining-locations/), [Hospitality Services](https://www.depts.ttu.edu/hospitality/) | Facts summarised with links |
-| Off-campus housing list | [TTU Off-Campus Housing](https://www.depts.ttu.edu/housing/Off_Campus_Housing/Housing_Property_Options/) | Facts summarised with links |
-| Raider Ride | [TTU Transportation & Parking](https://www.depts.ttu.edu/parking/Transportation/shuttle-services.php) | Facts summarised with links |
-| Building numbers | TTU Main Campus map (Operations Division, rev. 2018) | Numbers/names only; PDF not redistributed |
-
-Full provenance, retrieval dates and limitations: **[data/DATA_SOURCES.md](data/DATA_SOURCES.md)**.
-
-## Accuracy: what is real and what is estimated
-
-| Real / verified | Estimated or missing |
-|---|---|
-| Building footprints and locations | Most building heights (labelled placeholders) |
-| Dining outlet ↔ building links | Exact indoor positions and most floors (not published) |
-| Hours, notices, bus calendars and times (scheduled) | Roof shapes (drawn flat), terrain (flat) |
-| Housing locations (25 of 33) | 8 properties without a verifiable map location |
-
-Generated report: **[data/reports/data_quality.md](data/reports/data_quality.md)** · comparisons:
-[Campus Crusher vs OSM](data/reports/campus_crusher_comparison.md) ·
-[official building numbers](data/reports/official_number_matching.md) ·
-[dining matching](data/reports/dining_matching.md) ·
-[ML height evaluation](data/reports/ms_heights_evaluation.md).
-
-## Architecture
-
-```
-            ┌──────────── build time (Python, on a laptop) ────────────┐
-Overpass ──►│ fetch_sources.py ─► data/raw/ ─► build_all.py ─► public/data/*.json/geojson │
-GTFS zip ──►│        data/curated/*.json (hand-verified facts) ──┘                      │
-TTU pages ─►└───────────────────────────────────────────────────────────┘
-                                         │ static files (Cloudflare Pages CDN)
-                                         ▼
-            ┌──────────────────── browser ────────────────────┐
-            │ React UI ─ search, panels, directions            │
-            │ CampusMap.ts ─ MapLibre 3D layers + dining pins  │
-            │ walk.ts (Dijkstra) · transit.ts (RAPTOR)         │
-            │ OpenFreeMap basemap tiles (only external call)   │
-            └──────────────────────────────────────────────────┘
-```
-
-## Run it locally
-
-Requires **Node.js ≥ 20**. The processed data is committed, so Python is only needed to rebuild data.
+You need Node.js 20 or newer. The processed data is already in the repo, so you don't need Python just to run it.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # production bundle in dist/
-npm run preview    # serve dist/ on http://localhost:4173
+npm run build      # production build in dist/
+npm run preview    # serve the build on http://localhost:4173
 ```
 
-## Refresh the data each semester
+### Updating the data
+
+Dining hours and bus schedules change every semester. To refresh everything:
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt      # (macOS/Linux: .venv/bin/python)
-.venv/Scripts/python scripts/fetch_sources.py               # OSM, GTFS, TTU dining & housing pages
-.venv/Scripts/python scripts/build_all.py                   # rebuild everything in public/data
+.venv/Scripts/python -m pip install -r requirements.txt     # macOS/Linux: .venv/bin/python
+.venv/Scripts/python scripts/fetch_sources.py              # downloads OSM, GTFS and TTU pages
+.venv/Scripts/python scripts/build_all.py                  # rebuilds public/data
 npm run build
 ```
 
-Then review `data/reports/dining_matching.md` and `data/reports/data_quality.md`, and update the hand-curated files:
-`data/curated/dining.json` (outlets), `notices.json` (dated closures), `housing.json` (properties),
-`building_overrides.json` (verified building facts). A new GTFS feed needs no edits — its dates are read automatically.
-The single best accuracy improvement anyone can make is adding `building:levels` to campus buildings in OpenStreetMap.
+After that, read `data/reports/dining_matching.md` to catch new or closed dining spots, and update the hand-written
+files in `data/curated/` (dining list, holiday notices, housing list, building corrections). A new bus feed needs no
+manual changes.
 
-> The two steps that read the original campus-map PDF and the Campus Crusher file are skipped when those local files are
-> absent; their committed outputs are reused.
-
-## Deploy for $0
-
-Hosted on **Cloudflare Pages** (free: unlimited bandwidth and requests, 500 builds/month).
+### Deploying
 
 ```bash
-npx wrangler@4 login     # once
-npm run deploy           # build + wrangler pages deploy dist --project-name red-raider-3d --branch main
+npx wrangler@4 login
+npm run deploy
 ```
 
-Any static host works (GitHub Pages, Netlify) — upload `dist/`. Note: Wrangler 4 may offer to convert the Vite project
-into a Cloudflare Workers app; this project deliberately stays a plain static site.
+Any static host works if you'd rather not use Cloudflare; just upload `dist/`.
 
-## Project structure
+## Where the data comes from
+
+| What | Source |
+|---|---|
+| Buildings, paths, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
+| Background map | OpenFreeMap / OpenMapTiles |
+| Bus routes and schedules | Citibus GTFS feed via Trillium (no licence stated; used with credit) |
+| Dining, Raider Ride, off-campus housing list | Texas Tech's public web pages |
+| Building numbers | TTU Main Campus map, 2018 revision |
+
+The full list with dates and caveats is in [data/DATA_SOURCES.md](data/DATA_SOURCES.md), and
+[data/reports/data_quality.md](data/reports/data_quality.md) lists exactly what's measured and what's estimated.
+
+The OpenStreetMap-derived files in this repo are available under the ODbL, like the data they come from. The original
+PDFs and other files I was given aren't included.
+
+## Project layout
 
 ```
-src/
-  map/          CampusMap.ts (MapLibre layers, picking, camera, dining pins) · style.ts (basemap + palette)
-  components/   Search, Panels (building/outlet/housing/stop), Tabs, Bus, Directions, About
-  lib/          transit.ts (GTFS calendars + RAPTOR) · walk.ts (Dijkstra) · plan.ts · hours.ts · search.ts · time.ts
-scripts/        Python data pipeline (fetch_sources, compare_campus_crusher, match_official_numbers,
-                build_campus, build_transit, build_walk_graph, build_places, build_reports, build_all)
-data/
-  curated/      hand-maintained, source-cited facts (dining, housing, notices, overrides, height rules)
-  raw/          downloaded OSM, GTFS and derived lookups
-  processed/    intermediate outputs (building index, official numbers)
-  reports/      comparison and data-quality reports
-public/data/    the data the browser loads
-docs/           screenshots
+src/map/         map setup, the 3D fun layer, map style
+src/components/  the side panel: search, building/food/housing/parking/bus panels, directions, about
+src/lib/         bus planner, walking router, opening hours, search, date handling
+scripts/         Python data pipeline
+data/curated/    hand-checked facts (dining, notices, housing, corrections)
+data/reports/    comparisons and the data quality report
+public/data/     what the browser loads
 ```
 
-## Data & licensing
+## Things I'd like to add
 
-- **Map data** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The OSM-derived files in
-  `public/data/` and `data/` are made available under the **Open Database License (ODbL)**.
-- **Citibus** schedules are © City of Lubbock / Citibus; the feed states no licence and is used with attribution.
-- **TTU information** is summarised with links to the official pages; raw copies of TTU web pages, the official PDFs and
-  other supplied originals are kept out of this repository.
-- Restaurant names and brands are trademarks of their owners.
-
-## Roadmap
-
-- Floor counts for the main academic buildings (from approved TTU sources or OSM contributions) → realistic heights.
-- Verified student food recommendations through a moderated submission process.
-- Building entrances for more precise walking routes.
-- Self-hosted PMTiles basemap as a fallback for OpenFreeMap.
-- Live bus positions, if Citibus ever offers a free, open real-time feed.
-
----
-
-<div align="center">
-Built for Red Raiders, by a Red Raider. 🔴⚫ Wreck 'em!
-</div>
+- Floor counts for the main academic buildings, so heights stop being guesses.
+- Student food recommendations, once there's a sensible way to collect and check them.
+- Building entrances, so walking directions end at a door instead of the middle of a building.
+- Live bus locations, if Citibus ever publishes an open real-time feed.

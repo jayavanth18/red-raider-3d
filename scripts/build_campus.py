@@ -179,8 +179,10 @@ def main():
             fl = placeholder_floors(rules, pkey, area)
             h = fl * fh + (0.5 if cat == "context" else rules["roof_allowance_m"])
             hs, hnote = "placeholder", f"Placeholder: no height data; typical for {cat.replace('_', ' ')} of this footprint size"
+        if ov.get("render_height_m") is not None:  # drawn separately (e.g. stadium bowl in stadium.geojson)
+            h, hs, hnote = float(ov["render_height_m"]), "modelled", ov.get("description") or "Drawn as a separate model"
         base = parse_num(t.get("min_height")) or 0.0
-        h = round(max(h, base + 2.0), 1)
+        h = round(max(h, base + (1.0 if hs == "modelled" else 2.0)), 1)
         hsrc_count[(cat == "context", hs)] += 1
 
         nums = official.get(key, [])
@@ -268,6 +270,8 @@ def main():
             p["sport"] = t["sport"]
         if kind == "parking":
             p["id"] = osm_key(e)
+            if t.get("ref"):
+                p["ref"] = t["ref"]
             if t.get("access"):
                 p["access"] = t["access"]
         ground.append({"type": "Feature", "properties": p, "geometry": rnd(poly)})

@@ -76,7 +76,7 @@ export function BuildingPanel({ d, sel, onSelect, onBack, onDirections }: P) {
   const outlets = (d.dining.by_building[b.id] ?? []).map((id) => d.dining.outlets.find((o) => o.id === id)!).filter(Boolean);
   const housing = b.housing_id ? d.housing.properties.find((h) => h.id === b.housing_id) : null;
   const cat = CATEGORY_STYLE[b.category];
-  const hsLabel = { verified: 'verified height', osm_height: 'OSM height tag', floors: 'estimated from floor count', placeholder: 'placeholder estimate' }[b.height_source];
+  const hsLabel = { verified: 'verified height', osm_height: 'OSM height tag', floors: 'estimated from floor count', placeholder: 'placeholder estimate', modelled: 'drawn as a separate model' }[b.height_source];
   return (
     <div className="panel-body">
       <Back onClick={onBack} />
@@ -109,7 +109,9 @@ export function BuildingPanel({ d, sel, onSelect, onBack, onDirections }: P) {
 
       <Section title="About this building">
         <dl className="facts">
-          <dt>Height</dt><dd>≈ {Math.round(b.height_m)} m <small className="muted">({hsLabel})</small></dd>
+          {b.height_source === 'modelled'
+            ? <><dt>Shape</dt><dd>Seating bowl drawn as stepped tiers (illustrative heights)</dd></>
+            : <><dt>Height</dt><dd>≈ {Math.round(b.height_m)} m <small className="muted">({hsLabel})</small></dd></>}
           {b.levels ? <><dt>Floors</dt><dd>{b.levels} <small className="muted">({b.levels_source === 'curated' ? 'curated' : 'OpenStreetMap'})</small></dd></> : null}
           <dt>Footprint</dt><dd>{b.area_m2.toLocaleString()} m²</dd>
           {b.roof_shape && <><dt>Roof</dt><dd>{b.roof_shape}</dd></>}

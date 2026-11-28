@@ -15,7 +15,7 @@ export interface BuildingInfo {
   bbox: [number, number, number, number];
   area_m2: number;
   height_m: number;
-  height_source: 'verified' | 'osm_height' | 'floors' | 'placeholder';
+  height_source: 'verified' | 'osm_height' | 'floors' | 'placeholder' | 'modelled';
   height_note: string;
   levels?: number;
   levels_source?: string;
@@ -183,7 +183,7 @@ export interface WalkGraph {
 }
 
 export interface Selection {
-  kind: 'building' | 'outlet' | 'housing' | 'stop' | 'facility' | 'food' | 'route' | 'point';
+  kind: 'building' | 'outlet' | 'housing' | 'stop' | 'facility' | 'food' | 'route' | 'point' | 'art' | 'parking';
   id: string;
   lonlat?: LngLat;
   label?: string;

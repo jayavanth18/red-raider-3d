@@ -152,6 +152,15 @@ Named campus buildings that still use **placeholder** heights (adding `building:
 - The Texas Tech semester service ends on the date above; after it, the app shows "no schedule published" rather than guessing.
 - Fares shown only as encoded in the feed.
 
+## Parking, landmarks and decoration
+- Parking lots/garages: OpenStreetMap outlines, names and lot numbers only. Permit zones are not in open data and are not shown.
+- Statues: Will Rogers & Soapsuds ("Riding into the Sunset") and the Preston Smith statue are placed at their OpenStreetMap
+  positions. The Masked Rider statue is not mapped in OSM; it is placed beside the Frazier Alumni Pavilion (documented
+  location, exact spot approximate). All statues are simple low-poly models, not likenesses.
+- Memorial Circle flags: placed at the centre of the Memorial Circle green from OSM; the pole arrangement is simplified.
+- Stadium: footprint and field from OSM; the stepped seating tiers, light towers and video board are illustrative.
+- Moving cars, walking students and parked cars are random decoration on real streets, paths and lots, not live data.
+
 ## Walking network
 - {len(walk['nodes']) // 2:,} junctions, {len(walk['edges']) // 7:,} segments (OSM footways, sidewalks, crossings, steps, service roads, streets; motorways excluded).
 - Speed {walk['speed_mps']} m/s. Entrances are not mapped, so routes start/end at the nearest path node.

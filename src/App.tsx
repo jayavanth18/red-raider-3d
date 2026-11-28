@@ -8,13 +8,15 @@ import { DiningTab, ExploreTab, HousingTab, type LayerState } from './components
 import { BusTab, RoutePanel } from './components/Bus';
 import { DirectionsTab, type DirState } from './components/Directions';
 import { AboutTab } from './components/About';
+import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
 
-type Tab = 'explore' | 'dining' | 'housing' | 'bus' | 'directions' | 'about';
+type Tab = 'explore' | 'dining' | 'housing' | 'parking' | 'bus' | 'directions' | 'about';
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'explore', label: 'Explore', icon: '🧭' },
   { id: 'dining', label: 'Dining', icon: '🍽' },
   { id: 'housing', label: 'Housing', icon: '🏠' },
+  { id: 'parking', label: 'Parking', icon: '🅿️' },
   { id: 'bus', label: 'Bus', icon: '🚌' },
   { id: 'directions', label: 'Directions', icon: '➜' },
   { id: 'about', label: 'About', icon: 'ⓘ' },
@@ -26,15 +28,18 @@ function placeToSelection(p: Place): Selection {
     case 'dining': case 'concept': return { kind: 'outlet', id: p.id };
     case 'housing': return { kind: 'housing', id: p.id };
     case 'stop': return { kind: 'stop', id: p.id };
-    case 'facility': return { kind: 'facility', id: p.id };
+    case 'facility':
+      if (p.id.startsWith('parking:')) return { kind: 'parking', id: p.id.slice(8) };
+      if (p.id.startsWith('art:')) return { kind: 'art', id: p.id.slice(4) };
+      return { kind: 'facility', id: p.id };
     default: return { kind: 'food', id: p.id };
   }
 }
 
-/** Read/write the current selection in the URL hash so places can be shared (#b=w123, #o=..., #h=..., #s=...). */
-const HASH_KEYS: Record<string, Selection['kind']> = { b: 'building', o: 'outlet', h: 'housing', s: 'stop', r: 'route' };
+/** Read/write the current selection in the URL hash so places can be shared (#b=w123, #o=..., #h=..., #s=..., #p=...). */
+const HASH_KEYS: Record<string, Selection['kind']> = { b: 'building', o: 'outlet', h: 'housing', s: 'stop', r: 'route', p: 'parking', a: 'art' };
 function selFromHash(): Selection | null {
-  const m = location.hash.match(/^#([bohsr])=(.+)$/);
+  const m = location.hash.match(/^#([bohsrpa])=(.+)$/);
   return m ? { kind: HASH_KEYS[m[1]], id: decodeURIComponent(m[2]) } : null;
 }
 function hashFor(sel: Selection | null) {
@@ -53,8 +58,12 @@ export default function App() {
   const [stack, setStack] = useState<Selection[]>([]);
   const [sheetOpen, setSheetOpen] = useState(true);
   const [is3D, setIs3D] = useState(true);
+  const [uiHidden, setUiHidden] = useState(false);
+  const [orbiting, setOrbiting] = useState(false);
   const [focus, setFocus] = useState<Set<Category>>(new Set());
-  const [layers, setLayers] = useState<LayerState>({ dining: true, stops: false, routes: false, facilities: false, food: false, trees: true, labels: true });
+  const [layers, setLayers] = useState<LayerState>({
+    dining: true, stops: false, routes: false, facilities: false, food: false, trees: true, labels: true, art: false, parking: true, live: true,
+  });
   const [dir, setDir] = useState<DirState>({ from: null, to: null, mode: 'walk' });
   const sel = stack[stack.length - 1] ?? null;
 
@@ -65,6 +74,7 @@ export default function App() {
     mapRef.current = cm;
     cm.onReady = () => setMapReady(true);
     cm.onRendered = () => setRendered(true);
+    cm.onOrbitStop = () => setOrbiting(false);
     cm.addData(DATA_BASE).catch((e) => setErr(String(e)));
     (window as unknown as { campusMap: CampusMap }).campusMap = cm; // handy for debugging in the console
     return () => cm.map.remove();
@@ -82,17 +92,15 @@ export default function App() {
     const cm = mapRef.current;
     if (!data || !mapReady || !cm) return;
     cm.setLabels(Object.values(data.buildings).filter((b) => b.name && !b.is_part && b.category !== 'context').map((b) => ({ n: b.name, ll: b.center, a: b.area_m2 })));
+    cm.setHousingPoints(data.housing.properties.filter((h) => h.lonlat).map((h) => ({ id: h.id, n: h.name, ll: h.lonlat! })));
+    cm.setArt(data.art.map((a) => ({ id: a.id, n: a.name, ll: a.lonlat })));
     if (data.transit) cm.setPointSource('stops', data.transit.d.stops.map((s) => ({ id: s.id, n: s.n, ll: [s.lon, s.lat] })));
     cm.setPointSource('facilities', data.facilities.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat })));
     cm.setPointSource('food', data.food.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat })));
     if (data.transit) cm.setRouteColors(Object.fromEntries(data.transit.d.routes.map((r) => [r.id, r.color])));
     cm.onSelect = (s) => {
       if (!s) return;
-      if (s.kind === 'point') {
-        // tapping empty ground: close details on desktop; keep a pin only in directions mode
-        setStack([]);
-        return;
-      }
+      if (s.kind === 'point') { setStack([]); return; } // tapping empty ground closes details
       select(s);
     };
     const h = selFromHash();
@@ -112,6 +120,7 @@ export default function App() {
     const cm = mapRef.current;
     if (!cm || !mapReady) return;
     cm.setDiningGroups(groups, (g) => {
+      setUiHidden(false);
       if (g.count === 1) select({ kind: 'outlet', id: g.outlets[0].id });
       else select({ kind: 'building', id: g.building });
     }, layers.dining);
@@ -128,7 +137,15 @@ export default function App() {
     cm.setLayerGroupVisible('food', layers.food || sel?.kind === 'food');
     cm.setLayerGroupVisible('trees', layers.trees && is3D);
     cm.setLayerGroupVisible('labels', layers.labels);
+    cm.setLayerGroupVisible('art', layers.art || sel?.kind === 'art');
+    cm.setLayerGroupVisible('parking', layers.parking || tab === 'parking' || sel?.kind === 'parking');
   }, [layers, mapReady, tab, sel, is3D]);
+
+  // live campus: wait until the campus itself has rendered so it never slows the first paint
+  useEffect(() => {
+    if (!rendered) return;
+    mapRef.current?.setLiveCampus(layers.live && is3D, DATA_BASE).catch((e) => console.warn('live campus unavailable', e));
+  }, [layers.live, rendered, is3D]);
 
   useEffect(() => { if (mapReady) mapRef.current?.setCategoryFocus(focus); }, [focus, mapReady]);
 
@@ -138,6 +155,7 @@ export default function App() {
     if (!cm || !mapReady || !data) return;
     history.replaceState(null, '', hashFor(sel));
     cm.selectHousingArea(null);
+    cm.selectParking(null);
     cm.setPin(null);
     if (data.transit) cm.highlightStops([], null);
     if (data.transit && sel?.kind !== 'route') cm.setRouteColors(Object.fromEntries(data.transit.d.routes.map((r) => [r.id, r.color])), null);
@@ -172,12 +190,25 @@ export default function App() {
         for (const s of ids) { b[0] = Math.min(b[0], s.lon); b[1] = Math.min(b[1], s.lat); b[2] = Math.max(b[2], s.lon); b[3] = Math.max(b[3], s.lat); }
         cm.flyToBounds(b, 15.5);
       }
+    } else if (sel.kind === 'parking') {
+      const l = data.parking.lots.find((x) => x.id === sel.id);
+      cm.selectBuilding(null);
+      cm.selectParking(sel.id);
+      if (l) cm.flyToBounds(l.bbox, 17.6);
+    } else if (sel.kind === 'art') {
+      const a = data.art.find((x) => x.id === sel.id);
+      cm.selectBuilding(null);
+      if (a) { cm.setPin(a.lonlat); cm.flyTo(a.lonlat, 18); }
     } else if (sel.kind === 'facility' || sel.kind === 'food') {
       const p = sel.kind === 'facility' ? data.facilities.find((f) => f.id === sel.id)?.lonlat : data.food.find((f) => f.id === sel.id)?.lonlat;
       cm.selectBuilding(null);
       if (p) { cm.setPin(p); cm.flyTo(p, 17.5); }
     }
   }, [sel, mapReady, data]);
+
+  // a selection made while the menus are hidden brings them back
+  useEffect(() => { if (sel) setUiHidden(false); }, [sel]);
+  useEffect(() => { mapRef.current?.setUiHidden(uiHidden); if (!uiHidden) { mapRef.current?.stopOrbit(); setOrbiting(false); } }, [uiHidden]);
 
   const draw = useCallback((p: PlanDrawing | null) => { mapRef.current?.drawPlan(p); }, []);
   useEffect(() => { if (tab !== 'directions') draw(null); }, [tab, draw]);
@@ -190,6 +221,11 @@ export default function App() {
   }, []);
 
   const toggle3D = () => { const v = !is3D; setIs3D(v); mapRef.current?.set3D(v); };
+  const toggleOrbit = () => {
+    const cm = mapRef.current;
+    if (!cm) return;
+    if (orbiting) { cm.stopOrbit(); setOrbiting(false); } else { cm.startOrbit(); setOrbiting(true); }
+  };
 
   let body: React.ReactNode = null;
   if (!data) body = <div className="panel-body"><p className="muted">{err ? `Could not load campus data: ${err}` : 'Loading campus…'}</p></div>;
@@ -200,18 +236,21 @@ export default function App() {
       : sel.kind === 'housing' ? <HousingPanel {...props} />
       : sel.kind === 'stop' ? <StopPanel key={sel.id} {...props} />
       : sel.kind === 'route' && data.transit ? <RoutePanel key={sel.id} d={data} sel={sel} onSelect={select} onBack={back} />
+      : sel.kind === 'parking' ? <ParkingPanel {...props} />
+      : sel.kind === 'art' ? <ArtPanel {...props} />
       : <SimplePlacePanel {...props} />;
   } else {
     body = tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => setTab(t as Tab)} />
       : tab === 'dining' ? <DiningTab d={data} onSelect={select} />
       : tab === 'housing' ? <HousingTab d={data} onSelect={select} />
+      : tab === 'parking' ? <ParkingTab d={data} onSelect={select} />
       : tab === 'bus' ? <BusTab d={data} onSelect={select} />
       : tab === 'directions' ? <DirectionsTab d={data} st={dir} setSt={setDir} draw={draw} />
       : <AboutTab d={data} />;
   }
 
   return (
-    <div className="app">
+    <div className={`app ${uiHidden ? 'ui-hidden' : ''}`}>
       <div ref={mapEl} className="map" role="application" aria-label="3D map of the Texas Tech campus" />
       <header className="topbar">
         <div className="brand" onClick={() => { setStack([]); setTab('explore'); mapRef.current?.resetView(); }} role="button" tabIndex={0} aria-label="Reset view">
@@ -231,9 +270,17 @@ export default function App() {
         <div className="panel-scroll">{body}</div>
       </aside>
       <div className="map-buttons">
+        <button onClick={() => setUiHidden(true)} title="Hide the menus and just explore the map" aria-label="Hide menus">⤢</button>
         <button onClick={toggle3D} aria-pressed={is3D} title="Switch between 3D and 2D">{is3D ? '2D' : '3D'}</button>
-        <button onClick={() => mapRef.current?.resetView()} title="Reset view to campus">⌂</button>
+        <button onClick={() => mapRef.current?.resetView()} title="Back to the whole campus" aria-label="Reset view">⌂</button>
       </div>
+      {uiHidden && (
+        <div className="free-roam">
+          <button className="pill" onClick={() => setUiHidden(false)}>☰ Show menus</button>
+          <button className={`pill ${orbiting ? 'on' : ''}`} onClick={toggleOrbit} aria-pressed={orbiting}>{orbiting ? '■ Stop spin' : '↻ Slow spin'}</button>
+          <button className="pill" onClick={() => setLayers({ ...layers, live: !layers.live })} aria-pressed={layers.live}>{layers.live ? 'Hide cars & people' : 'Show cars & people'}</button>
+        </div>
+      )}
       {!rendered && !err && <div className="loading" role="status">Building the 3D campus…</div>}
       {err && <div className="toast">{err}</div>}
     </div>

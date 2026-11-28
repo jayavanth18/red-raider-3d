@@ -17443,7 +17443,7 @@
   },
   {
     "id": "r9104954",
-    "name": "",
+    "name": "Galaxy Stadium",
     "osm_name": null,
     "category": "athletics",
     "on_campus": true,
@@ -17459,9 +17459,9 @@
       33.592081
     ],
     "area_m2": 32322,
-    "height_m": 16.0,
-    "height_source": "placeholder",
-    "height_note": "Placeholder: no height data; typical for athletics of this footprint size",
+    "height_m": 1.5,
+    "height_source": "modelled",
+    "height_note": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
     "levels": null,
     "levels_source": null,
     "roof_shape": null,
@@ -17474,9 +17474,13 @@
     "wikidata": null,
     "operator": null,
     "building_type": "stadium",
-    "aliases": [],
-    "description": null,
-    "override_source": null,
+    "aliases": [
+      "Jones AT&T Stadium",
+      "Jones Stadium",
+      "football stadium"
+    ],
+    "description": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
+    "override_source": "Name/capacity: OpenStreetMap w664397012 (leisure=stadium, wikidata Q3183551); 'JONES STADIUM' label on the TTU Main Campus map (2018)",
     "is_part": false
   },
   {

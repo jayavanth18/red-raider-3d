@@ -78,6 +78,9 @@ export class CampusMap {
     src('transit_shapes', 'transit_shapes.geojson');
     src('buildings', 'buildings.geojson', { promoteId: 'id' });
     src('trees', 'trees.geojson');
+    src('stadium', 'stadium.geojson');
+    m.addSource('housing_pts', { type: 'geojson', data: empty() });
+    m.addSource('art', { type: 'geojson', data: empty() });
     m.addSource('labels', { type: 'geojson', data: empty() });
     m.addSource('stops', { type: 'geojson', data: empty(), promoteId: 'id' });
     m.addSource('facilities', { type: 'geojson', data: empty() });
@@ -96,6 +99,10 @@ export class CampusMap {
     m.addLayer({
       id: 'parking-outline', type: 'line', source: 'ground', minzoom: 16, filter: ['==', ['get', 'k'], 'parking'],
       paint: { 'line-color': '#c4c0b8', 'line-width': 0.8 },
+    });
+    m.addLayer({
+      id: 'parking-hit', type: 'fill', source: 'ground', minzoom: 14, filter: ['==', ['get', 'k'], 'parking'],
+      paint: { 'fill-color': '#000000', 'fill-opacity': 0.001 }, // invisible: only used for clicking lots
     });
     m.addLayer({ id: 'campus-tint', type: 'fill', source: 'campus', paint: { 'fill-color': '#cc0000', 'fill-opacity': 0.025 } });
     m.addLayer({
@@ -125,6 +132,20 @@ export class CampusMap {
       filter: ['match', ['get', 'k'], ['path', 'sidewalk'], true, false],
       paint: { 'line-color': '#d9cdb8', 'line-width': 0.6, 'line-gap-width': ['interpolate', ['exponential', 1.6], ['zoom'], 16.5, 2, 19, 6] },
     });
+    // stadium field (ground level)
+    const isK = (k: string) => ['==', ['get', 'k'], k] as ExpressionSpecification;
+    m.addLayer({ id: 'field-turf', type: 'fill', source: 'stadium', filter: isK('turf'), paint: { 'fill-color': '#3f8f3a' } });
+    m.addLayer({ id: 'field-endzone', type: 'fill', source: 'stadium', filter: isK('endzone'), paint: { 'fill-color': '#b80000' } });
+    m.addLayer({ id: 'field-logo-back', type: 'fill', source: 'stadium', filter: isK('logo-back'), paint: { 'fill-color': '#111111' } });
+    m.addLayer({ id: 'field-logo', type: 'fill', source: 'stadium', filter: isK('logo'), paint: { 'fill-color': '#cc0000' } });
+    m.addLayer({
+      id: 'field-lines', type: 'line', source: 'stadium', filter: ['any', isK('yardline'), isK('outline')],
+      paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 16, 0.6, 19, ['match', ['get', 'w'], 2, 3, 1.6]], 'line-opacity': 0.9 },
+    });
+    m.addLayer({
+      id: 'parking-sel', type: 'line', source: 'ground', filter: ['==', ['get', 'id'], ''],
+      paint: { 'line-color': '#6b4fa3', 'line-width': 3 },
+    });
     m.addLayer({
       id: 'transit-routes', type: 'line', source: 'transit_shapes', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 2, 17, 5], 'line-opacity': 0.85 },
@@ -150,6 +171,52 @@ export class CampusMap {
         'fill-extrusion-opacity': 1,
         'fill-extrusion-vertical-gradient': true,
       },
+    });
+    m.addLayer({
+      id: 'stadium-tiers', type: 'fill-extrusion', source: 'stadium', filter: isK('tier'), minzoom: 13,
+      paint: {
+        'fill-extrusion-color': ['case', ['>=', ['get', 'i'], 7], '#c4bdb2', ['match', ['%', ['get', 'i'], 3], 0, '#b30d0d', 1, '#2a2a2a', '#d23a3a']],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, ['get', 'h']],
+        'fill-extrusion-base': 0,
+        'fill-extrusion-vertical-gradient': true,
+      },
+    });
+    m.addLayer({
+      id: 'field-text', type: 'symbol', source: 'stadium', minzoom: 16.4, filter: ['any', isK('endzone'), isK('number')],
+      layout: {
+        'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-rotate': ['get', 'rot'],
+        'text-rotation-alignment': 'map', 'text-pitch-alignment': 'map', 'text-allow-overlap': true, 'text-ignore-placement': true,
+        'text-size': ['interpolate', ['exponential', 2], ['zoom'], 16.4, ['match', ['get', 'k'], 'endzone', 7, 4], 19, ['match', ['get', 'k'], 'endzone', 44, 26]],
+        'text-letter-spacing': 0.1,
+      },
+      paint: { 'text-color': '#ffffff' },
+    });
+    m.addLayer({
+      id: 'housing-labels', type: 'symbol', source: 'housing_pts', minzoom: 14,
+      layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 14, 10.5, 18, 13.5],
+        'text-max-width': 8, 'text-variable-anchor': ['center', 'top', 'bottom'], 'text-radial-offset': 0.3, 'text-padding': 3,
+      },
+      paint: { 'text-color': '#24508f', 'text-halo-color': 'rgba(255,255,255,0.95)', 'text-halo-width': 1.8 },
+    });
+    m.addLayer({
+      id: 'parking-labels', type: 'symbol', source: 'ground', minzoom: 15.6,
+      filter: ['all', ['==', ['get', 'k'], 'parking'], ['any', ['has', 'ref'], ['has', 'n']]],
+      layout: {
+        'text-field': ['concat', 'P ', ['coalesce', ['get', 'ref'], ['get', 'n']]], 'text-font': ['Noto Sans Bold'], 'text-size': 11,
+        'text-max-width': 9, 'text-padding': 4,
+      },
+      paint: { 'text-color': '#3f5f9e', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 },
+    });
+    m.addLayer({
+      id: 'art', type: 'circle', source: 'art', minzoom: 15, layout: { visibility: 'none' },
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 3, 18, 6.5], 'circle-color': '#0f8b8d', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 },
+    });
+    m.addLayer({
+      id: 'art-labels', type: 'symbol', source: 'art', minzoom: 16.5, layout: {
+        visibility: 'none', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-max-width': 8,
+      },
+      paint: { 'text-color': '#0b5f61', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
     });
     m.addLayer({
       id: 'building-labels', type: 'symbol', source: 'labels', minzoom: 15.3,
@@ -263,25 +330,27 @@ export class CampusMap {
       if (lid === 'facilities') return { kind: 'facility', id: String(p.id) };
       if (lid === 'food') return { kind: 'food', id: String(p.id) };
       if (lid === 'housing-fill') return { kind: 'housing', id: String(p.id) };
+      if (lid === 'art') return { kind: 'art', id: String(p.id) };
+      if (lid === 'stadium-tiers') return { kind: 'building', id: String(p.id) };
+      if (lid === 'parking-hit') return { kind: 'parking', id: String(p.id) };
       if (lid === 'buildings-3d' || lid === 'buildings-2d') {
         if (p.c === 'context') return null;
-        if (p.hid) return { kind: 'building', id: String(p.id) };
         return { kind: 'building', id: String(p.id) };
       }
       return null;
     };
-    const clickable = ['stops', 'facilities', 'food', 'buildings-3d', 'buildings-2d', 'housing-fill'];
+    // first match wins; context buildings are skipped so you can click "through" them
+    const order = ['stops', 'art', 'facilities', 'food', 'stadium-tiers', 'buildings-3d', 'buildings-2d', 'housing-fill', 'parking-hit'];
+    const usable = (f: MapGeoJSONFeature) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context');
+    const query = (pt: maplibregl.PointLike) => {
+      const layers = order.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
+      return m.queryRenderedFeatures(pt, { layers }).sort((a, b) => order.indexOf(a.layer.id) - order.indexOf(b.layer.id)).find(usable);
+    };
     m.on('click', (e) => {
-      const layers = clickable.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
-      const feats = m.queryRenderedFeatures(e.point, { layers });
-      const order = ['stops', 'facilities', 'food', 'buildings-3d', 'buildings-2d', 'housing-fill'];
-      feats.sort((a, b) => order.indexOf(a.layer.id) - order.indexOf(b.layer.id));
-      const nonContext = feats.find((f) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context'));
-      this.onSelect(pick(nonContext) ?? { kind: 'point', id: `${e.lngLat.lng},${e.lngLat.lat}`, lonlat: [e.lngLat.lng, e.lngLat.lat] });
+      this.onSelect(pick(query(e.point)) ?? { kind: 'point', id: `${e.lngLat.lng},${e.lngLat.lat}`, lonlat: [e.lngLat.lng, e.lngLat.lat] });
     });
     m.on('mousemove', (e) => {
-      const layers = clickable.filter((l) => m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none');
-      const f = m.queryRenderedFeatures(e.point, { layers }).find((f) => !(f.layer.id.startsWith('buildings') && (f.properties as { c?: string }).c === 'context'));
+      const f = query(e.point);
       m.getCanvas().style.cursor = f ? 'pointer' : '';
       const id = f && f.layer.id.startsWith('buildings') ? String((f.properties as { id: string }).id) : null;
       if (id !== this.hoverBuilding) {
@@ -306,9 +375,59 @@ export class CampusMap {
     });
   }
 
-  setLayerGroupVisible(group: 'stops' | 'facilities' | 'food' | 'routes' | 'trees' | 'labels', on: boolean) {
-    const ids = { stops: ['stops', 'stop-labels'], facilities: ['facilities', 'facility-labels'], food: ['food', 'food-labels'], routes: ['transit-routes'], trees: ['trees'], labels: ['building-labels'] }[group];
-    for (const id of ids) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+  setLayerGroupVisible(group: 'stops' | 'facilities' | 'food' | 'routes' | 'trees' | 'labels' | 'art' | 'parking', on: boolean) {
+    const ids = {
+      stops: ['stops', 'stop-labels'], facilities: ['facilities', 'facility-labels'], food: ['food', 'food-labels'], routes: ['transit-routes'],
+      trees: ['trees'], labels: ['building-labels', 'housing-labels'], art: ['art', 'art-labels'], parking: ['parking-labels'],
+    }[group];
+    if (group === 'trees') {
+      // while the live layer is on it draws nicer rounded trees, so the flat extrusions stay hidden
+      this.treesOn = on;
+      this.fun?.setTrees(on && this.liveOn);
+      on = on && !(this.fun && this.liveOn);
+    }
+    for (const id of ids) if (this.map.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+  }
+
+  private treesOn = true;
+  private liveOn = false;
+
+  setHousingPoints(pts: { id: string; n: string; ll: LngLat }[]) {
+    (this.map.getSource('housing_pts') as GeoJSONSource).setData({
+      type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
+    });
+  }
+
+  setArt(pts: { id: string; n: string; ll: LngLat }[]) {
+    (this.map.getSource('art') as GeoJSONSource).setData({
+      type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
+    });
+  }
+
+  selectParking(id: string | null) {
+    this.map.setFilter('parking-sel', ['==', ['get', 'id'], id ?? '']);
+  }
+
+  // ---------------------------------------------------------------- live campus (Three.js, lazy)
+  private fun: import('./FunLayer').FunLayer | null = null;
+  private funLoading: Promise<void> | null = null;
+
+  async setLiveCampus(on: boolean, base: string) {
+    if (on && !this.fun) {
+      this.funLoading ??= (async () => {
+        const [{ createFunLayer }, data] = await Promise.all([import('./FunLayer'), fetch(`${base}fun.json`).then((r) => r.json())]);
+        const lite = window.innerWidth < 760 || (navigator.hardwareConcurrency ?? 8) <= 4;
+        this.fun = createFunLayer(this.map, data, { lite });
+        this.map.addLayer(this.fun, 'field-text');
+      })();
+      await this.funLoading;
+    }
+    this.liveOn = on;
+    if (this.fun) {
+      this.fun.setEnabled(on);
+      this.map.setLayoutProperty(this.fun.id, 'visibility', on ? 'visible' : 'none');
+    }
+    this.setLayerGroupVisible('trees', this.treesOn);
   }
 
   setRouteColors(colors: Record<string, string>, only?: string | null) {
@@ -343,7 +462,40 @@ export class CampusMap {
 
   get selected() { return this.selectedBuilding; }
 
+  private uiHidden = false;
+  private orbitRaf = 0;
+  onOrbitStop: () => void = () => {};
+
+  setUiHidden(hidden: boolean) {
+    this.uiHidden = hidden;
+    this.map.easeTo({ padding: this.padding(), duration: 600 });
+  }
+
+  /** Slow cinematic rotation around the current centre; stops as soon as the user touches the map. */
+  startOrbit() {
+    this.stopOrbit();
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      this.map.setBearing(this.map.getBearing() + dt * 4);
+      this.orbitRaf = requestAnimationFrame(tick);
+    };
+    if (this.map.getPitch() < 40 && this.is3D) this.map.easeTo({ pitch: 60, duration: 800 });
+    this.orbitRaf = requestAnimationFrame(tick);
+    const stop = () => { this.stopOrbit(); this.onOrbitStop(); };
+    this.map.once('mousedown', stop);
+    this.map.once('touchstart', stop);
+    this.map.once('wheel', stop);
+  }
+
+  stopOrbit() {
+    if (this.orbitRaf) cancelAnimationFrame(this.orbitRaf);
+    this.orbitRaf = 0;
+  }
+
   padding() {
+    if (this.uiHidden) return { top: 0, bottom: 0, left: 0, right: 0 };
     const mobile = window.innerWidth < 760;
     return mobile ? { top: 70, bottom: Math.round(window.innerHeight * 0.52), left: 20, right: 20 } : { top: 60, bottom: 40, left: 420, right: 60 };
   }

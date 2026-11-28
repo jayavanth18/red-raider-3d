@@ -1,0 +1,286 @@
+"""Decorative 'live campus' data + stadium detail + parking + landmarks.
+
+Outputs
+  public/data/fun.json            parked-car slots, drive/walk routes (local metres), landmark models, stadium field frame
+  public/data/stadium.geojson     stepped seating tiers (3D) + field markings (end zones, yard lines, Double T)
+  public/data/parking.json        parking lots/garages near campus from OSM (names/refs only - no invented permits)
+  public/data/art.json            public art & landmarks from OSM
+
+Cars, people and parked cars are DECORATION (randomised, not real traffic). Landmark positions come from OSM
+(Riding into the Sunset / Will Rogers & Soapsuds, Preston Smith statue, Memorial Circle); the Masked Rider statue is
+not in OSM and is placed beside the Frazier Alumni Pavilion, where Wikipedia says it stands (approximate).
+"""
+from __future__ import annotations
+
+import math
+import random
+import sys
+from pathlib import Path
+
+from shapely.geometry import LineString, Point, Polygon, mapping
+from shapely.affinity import rotate, translate
+
+sys.path.insert(0, str(Path(__file__).parent))
+from common import (  # noqa: E402
+    CAMPUS_WAY_ID, LAT0, LON0, PUBLIC_DATA, element_line, element_polygon, load_osm_elements, local_polygon, osm_key,
+    save_json, to_local, to_lonlat,
+)
+
+rng = random.Random(1923)  # Texas Tech was founded in 1923
+CORE = (-101.905, 33.567, -101.850, 33.606)
+STADIUM_REL = "r9104954"
+FIELD_WAY = "w242315852"
+
+
+def local_line(ln: LineString) -> LineString:
+    return LineString([to_local(x, y) for x, y in ln.coords])
+
+
+def ll(x, y):
+    lon, lat = to_lonlat(x, y)
+    return [round(lon, 7), round(lat, 7)]
+
+
+def poly_ll(p):
+    def ring(r):
+        return [ll(x, y) for x, y in r.coords]
+    if p.geom_type == "Polygon":
+        return {"type": "Polygon", "coordinates": [ring(p.exterior)] + [ring(i) for i in p.interiors]}
+    return {"type": "MultiPolygon", "coordinates": [[ring(q.exterior)] + [ring(i) for i in q.interiors] for q in p.geoms]}
+
+
+def main():
+    els = load_osm_elements()
+    by = {osm_key(e): e for e in els}
+    campus = local_polygon(element_polygon(by[f"w{CAMPUS_WAY_ID}"]))
+    area_of_interest = campus.buffer(450)
+
+    # ------------------------------------------------------------------ parking (OSM) + parked cars
+    lots, parked = [], []
+    for e in els:
+        t = e.get("tags", {})
+        if t.get("amenity") != "parking" or e["type"] == "node":
+            continue
+        p = element_polygon(e)
+        if p is None or p.is_empty:
+            continue
+        lp = local_polygon(p)
+        if not area_of_interest.contains(lp.representative_point()):
+            continue
+        kind = "garage" if t.get("parking") in ("multi-storey", "underground", "rooftop") or "building" in t else "surface"
+        c = p.representative_point()
+        on_campus = campus.contains(lp.representative_point())
+        lots.append({
+            "id": osm_key(e), "name": t.get("name"), "ref": t.get("ref"), "kind": kind, "access": t.get("access"),
+            "fee": t.get("fee"), "capacity": t.get("capacity"), "operator": t.get("operator"), "on_campus": on_campus,
+            "lonlat": [round(c.x, 6), round(c.y, 6)], "bbox": [round(v, 6) for v in p.bounds], "area_m2": round(lp.area),
+        })
+        if kind != "surface" or lp.area < 300:
+            continue
+        # decorative cars in stall rows aligned with the lot's long axis
+        mrr = lp.minimum_rotated_rectangle
+        pts = list(mrr.exterior.coords)
+        edges = [(pts[i], pts[i + 1]) for i in range(4)]
+        (ax, ay), (bx, by_) = max(edges, key=lambda ab: math.dist(*ab))
+        ang = math.atan2(by_ - ay, bx - ax)
+        inner = lp.buffer(-1.2)
+        if inner.is_empty:
+            continue
+        cx, cy = lp.centroid.x, lp.centroid.y
+        # in lot-aligned coordinates: stalls 2.8 m wide along u, rows of 5.5 m deep with 7 m aisles between row pairs
+        rot = rotate(inner, -ang, origin=(cx, cy), use_radians=True)
+        minx, miny, maxx, maxy = rot.bounds
+        occupancy = 0.35 + 0.45 * rng.random()
+        v = miny + 2.75
+        row = 0
+        while v < maxy - 2.0:
+            u = minx + 1.4
+            facing = 1 if row % 2 == 0 else -1
+            while u < maxx - 1.4:
+                if rot.contains(Point(u, v)) and rng.random() < occupancy:
+                    x = cx + (u - cx) * math.cos(ang) - (v - cy) * math.sin(ang)
+                    y = cy + (u - cx) * math.sin(ang) + (v - cy) * math.cos(ang)
+                    a = ang + (math.pi / 2 if facing > 0 else -math.pi / 2) + rng.uniform(-0.06, 0.06)
+                    parked.append((round(x, 1), round(y, 1), round(a, 2), rng.randrange(12)))
+                u += 2.8
+            v += 5.5 if row % 2 == 0 else 7.0 + 5.5
+            row += 1
+    rng.shuffle(parked)
+    parked = parked[:3500]
+
+    # ------------------------------------------------------------------ drive & walk routes (local metres)
+    speeds = {"motorway": 26, "trunk": 22, "primary": 15, "secondary": 14, "tertiary": 12, "residential": 9,
+              "unclassified": 9, "living_street": 6, "motorway_link": 15, "primary_link": 11, "secondary_link": 11}
+    drive, walk = [], []
+    view = Polygon.from_bounds(*[*to_local(CORE[0], CORE[1]), *to_local(CORE[2], CORE[3])])
+    for e in els:
+        t = e.get("tags", {})
+        hw = t.get("highway")
+        if e["type"] != "way" or not hw:
+            continue
+        ln = element_line(e)
+        if ln is None:
+            continue
+        lln = local_line(ln).intersection(view)
+        if lln.is_empty:
+            continue
+        parts = [lln] if lln.geom_type == "LineString" else [g for g in getattr(lln, "geoms", []) if g.geom_type == "LineString"]
+        for g in parts:
+            if g.length < 40:
+                continue
+            g = g.simplify(1.0)
+            flat = [round(c, 1) for xy in g.coords for c in xy]
+            if hw in speeds:
+                oneway = t.get("oneway") == "yes" or hw.startswith("motorway")
+                lanes = 2 if hw in ("motorway", "trunk", "primary", "secondary") else 1
+                drive.append({"c": flat, "v": speeds[hw], "o": 1 if oneway else 0, "l": lanes, "len": round(g.length)})
+            elif hw in ("footway", "path", "pedestrian") and area_of_interest.contains(g.interpolate(0.5, normalized=True)):
+                walk.append({"c": flat, "len": round(g.length), "on": 1 if campus.contains(g.interpolate(0.5, normalized=True)) else 0})
+
+    # ------------------------------------------------------------------ landmarks
+    landmarks = []
+    def osm_point(name):
+        for e in els:
+            if e.get("tags", {}).get("name") == name and e["type"] == "node":
+                return to_local(e["lon"], e["lat"]), osm_key(e)
+        return None, None
+    mc = local_polygon(element_polygon(by["w337402493"]))
+    landmarks.append({"kind": "flags", "name": "Memorial Circle flagpoles", "x": round(mc.centroid.x, 1), "y": round(mc.centroid.y, 1),
+                      "source": "Memorial Circle centre from OSM w337402493; flag design simplified", "approx": False})
+    (wx, wy), wid = osm_point("Riding into the Sunset")
+    if wid:
+        landmarks.append({"kind": "horse", "variant": "will-rogers", "name": "Will Rogers & Soapsuds (“Riding into the Sunset”)",
+                          "x": round(wx, 1), "y": round(wy, 1), "heading": 200, "source": f"OSM {wid}", "approx": False})
+    (px, py), pid = osm_point("Preston Smith Statue")
+    if pid:
+        landmarks.append({"kind": "person", "name": "Preston Smith Statue", "x": round(px, 1), "y": round(py, 1), "heading": 180,
+                          "source": f"OSM {pid}", "approx": False})
+    fz = next(e for e in els if e.get("tags", {}).get("name") == "Frazier Alumni Pavilion")
+    fp = local_polygon(element_polygon(fz))
+    minx, miny, maxx, maxy = fp.bounds
+    landmarks.append({"kind": "horse", "variant": "masked-rider", "name": "Masked Rider statue (approximate position)",
+                      "x": round((minx + maxx) / 2, 1), "y": round(miny - 9, 1), "heading": 180,
+                      "source": "Not in OSM. Wikipedia: outside the Frazier Alumni Pavilion; placed just south of it", "approx": True})
+
+    # ------------------------------------------------------------------ stadium: stepped bowl + field
+    st = local_polygon(element_polygon(by[STADIUM_REL]))
+    field = local_polygon(element_polygon(by[FIELD_WAY]))
+    outer = Polygon(st.exterior) if st.geom_type == "Polygon" else max(st.geoms, key=lambda g: g.area)
+    hole = Polygon(outer.interiors[0]) if outer.interiors else field.buffer(8)
+    outer = Polygon(outer.exterior)
+    bowl = outer.difference(hole)
+    tiers = []
+    n = 7
+    depth = max(8.0, min(outer.bounds[2] - outer.bounds[0], outer.bounds[3] - outer.bounds[1]) / 2 - max(hole.bounds[2] - hole.bounds[0], hole.bounds[3] - hole.bounds[1]) / 2)
+    # rings from the field edge (low) to the outer wall (high)
+    for i in range(n):
+        inner_r = hole.buffer(depth * i / n, join_style=2)
+        outer_r = hole.buffer(depth * (i + 1) / n, join_style=2)
+        ring = outer_r.difference(inner_r).intersection(bowl)
+        if ring.is_empty:
+            continue
+        h = 4 + (i + 1) * 4.2
+        tiers.append({"type": "Feature", "properties": {"k": "tier", "h": round(h, 1), "b": 0, "i": i, "id": STADIUM_REL}, "geometry": poly_ll(ring)})
+    rest = bowl.difference(hole.buffer(depth, join_style=2))
+    if not rest.is_empty and rest.area > 50:
+        tiers.append({"type": "Feature", "properties": {"k": "tier", "h": 4 + n * 4.2 + 3, "b": 0, "i": n, "id": STADIUM_REL}, "geometry": poly_ll(rest)})
+
+    # field frame from the pitch rectangle
+    r = field.minimum_rotated_rectangle
+    pts = list(r.exterior.coords)[:4]
+    e0 = (pts[0], pts[1]); e1 = (pts[1], pts[2])
+    long_e = e0 if math.dist(*e0) > math.dist(*e1) else e1
+    L = max(math.dist(*e0), math.dist(*e1)); W = min(math.dist(*e0), math.dist(*e1))
+    ang = math.atan2(long_e[1][1] - long_e[0][1], long_e[1][0] - long_e[0][0])
+    cx, cy = r.centroid.x, r.centroid.y
+    ux, uy = math.cos(ang), math.sin(ang)     # along the field
+    vx, vy = -uy, ux                           # across the field
+
+    def F(u, v):  # field coords (m) -> lon/lat
+        return ll(cx + u * ux + v * vx, cy + u * uy + v * vy)
+
+    def rect(u0, u1, v0, v1):
+        return {"type": "Polygon", "coordinates": [[F(u0, v0), F(u1, v0), F(u1, v1), F(u0, v1), F(u0, v0)]]}
+
+    marks = []
+    ez = 9.144  # 10 yards
+    half = L / 2
+    marks.append({"type": "Feature", "properties": {"k": "turf"}, "geometry": rect(-half, half, -W / 2, W / 2)})
+    marks.append({"type": "Feature", "properties": {"k": "endzone", "label": "TEXAS TECH", "rot": round(-(math.degrees(ang) + 90), 1)}, "geometry": rect(-half, -half + ez, -W / 2, W / 2)})
+    marks.append({"type": "Feature", "properties": {"k": "endzone", "label": "RED RAIDERS", "rot": round(-(math.degrees(ang) + 90) + 180, 1)}, "geometry": rect(half - ez, half, -W / 2, W / 2)})
+    play = L - 2 * ez
+    for i in range(0, 21):  # every 5 yards
+        u = -play / 2 + i * play / 20
+        marks.append({"type": "Feature", "properties": {"k": "yardline", "w": 2 if i % 2 == 0 else 1},
+                      "geometry": {"type": "LineString", "coordinates": [F(u, -W / 2 + 0.3), F(u, W / 2 - 0.3)]}})
+        if i % 2 == 0 and 0 < i < 20:
+            yd = 50 - abs(10 - i) * 5
+            for side in (-1, 1):
+                marks.append({"type": "Feature", "properties": {"k": "number", "label": str(yd), "rot": round(-math.degrees(ang) + (90 if side > 0 else -90), 1)},
+                              "geometry": {"type": "Point", "coordinates": F(u, side * (W / 2 - 9))}})
+    marks.append({"type": "Feature", "properties": {"k": "outline"},
+                  "geometry": {"type": "LineString", "coordinates": [F(-half, -W / 2), F(half, -W / 2), F(half, W / 2), F(-half, W / 2), F(-half, -W / 2)]}})
+    # Double T at midfield: two offset "T" shapes (simplified logo)
+    def T(du, dv, s):
+        bar_w, bar_h, stem_w, stem_h = 9 * s, 2.2 * s, 2.6 * s, 7 * s
+        top = Polygon([(-bar_w / 2, stem_h), (bar_w / 2, stem_h), (bar_w / 2, stem_h + bar_h), (-bar_w / 2, stem_h + bar_h)])
+        stem = Polygon([(-stem_w / 2, 0), (stem_w / 2, 0), (stem_w / 2, stem_h + 0.01), (-stem_w / 2, stem_h + 0.01)])
+        shape = top.union(stem)
+        shape = translate(shape, 0, -(stem_h + bar_h) / 2)
+        return translate(shape, du, dv)
+    for (du, dv, s, k) in [(0.0, 0.0, 1.25, "logo-back"), (0.0, 0.0, 1.0, "logo")]:
+        for off in (-1.6, 1.6):
+            t = T(off * s, (0.9 if off > 0 else -0.9) * s, s)
+            # logo drawn readable from the west stands: T's vertical axis along the field's cross axis
+            coords = [F(v, u) for u, v in t.exterior.coords]
+            marks.append({"type": "Feature", "properties": {"k": k}, "geometry": {"type": "Polygon", "coordinates": [coords]}})
+
+    stadium_fc = {"type": "FeatureCollection", "features": tiers + marks}
+    save_json(PUBLIC_DATA / "stadium.geojson", stadium_fc, compact=True)
+
+    # tree positions for the rounded 3D trees drawn by the live layer (same trees as trees.geojson)
+    import json as _json
+    trees = []
+    for f in _json.loads((PUBLIC_DATA / "trees.geojson").read_text(encoding="utf-8"))["features"]:
+        ring = f["geometry"]["coordinates"][0][:-1]
+        lon = sum(c[0] for c in ring) / len(ring); lat = sum(c[1] for c in ring) / len(ring)
+        x, y = to_local(lon, lat)
+        trees += [round(x, 1), round(y, 1), f["properties"]["h"]]
+
+    fun = {
+        "origin": [LON0, LAT0],
+        "trees": trees,
+        "note": "Decorative only: cars and people are randomised, not live data.",
+        "parked": [v for p in parked for v in p],
+        "drive": drive, "walk": walk, "landmarks": landmarks,
+        "stadium": {"cx": round(cx, 1), "cy": round(cy, 1), "angle": round(ang, 4), "length": round(L, 1), "width": round(W, 1),
+                    "outer": [round(c, 1) for xy in outer.exterior.coords for c in xy], "rim": round(4 + n * 4.2 + 3, 1)},
+    }
+    save_json(PUBLIC_DATA / "fun.json", fun, compact=True)
+    lots.sort(key=lambda l: (not l["on_campus"], l["kind"] != "garage", (l["name"] or l["ref"] or "~")))
+    save_json(PUBLIC_DATA / "parking.json", {"source": "OpenStreetMap", "official_maps": "https://www.depts.ttu.edu/parking/", "lots": lots}, compact=True)
+
+    art = []
+    for e in els:
+        t = e.get("tags", {})
+        if not t.get("name") or not (t.get("tourism") in ("artwork", "attraction") or t.get("historic") == "memorial"):
+            continue
+        if e["type"] == "node":
+            x, y = to_local(e["lon"], e["lat"])
+            lon, lat = e["lon"], e["lat"]
+        else:
+            p = element_polygon(e)
+            if p is None:
+                continue
+            c = p.representative_point(); lon, lat = c.x, c.y; x, y = to_local(lon, lat)
+        if not campus.buffer(50).contains(Point(x, y)):
+            continue
+        art.append({"id": osm_key(e), "name": t["name"], "type": t.get("artwork_type") or t.get("tourism") or t.get("historic"),
+                    "artist": t.get("artist_name"), "lonlat": [round(lon, 6), round(lat, 6)]})
+    save_json(PUBLIC_DATA / "art.json", {"source": "OpenStreetMap", "items": art}, compact=True)
+    print(f"lots {len(lots)} parked cars {len(parked)} drive {len(drive)} walk {len(walk)} landmarks {len(landmarks)} tiers {len(tiers)} art {len(art)}")
+    print("stadium field", round(L, 1), "x", round(W, 1), "angle deg", round(math.degrees(ang), 1))
+
+
+if __name__ == "__main__":
+    main()

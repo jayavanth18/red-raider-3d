@@ -6,7 +6,7 @@ import { activeNotices, openNow } from '../lib/hours';
 import { Chip, Ext, Section, SourceLine } from './ui';
 import { OutletRow } from './Panels';
 
-export interface LayerState { dining: boolean; stops: boolean; routes: boolean; facilities: boolean; food: boolean; trees: boolean; labels: boolean }
+export interface LayerState { dining: boolean; stops: boolean; routes: boolean; facilities: boolean; food: boolean; trees: boolean; labels: boolean; art: boolean; parking: boolean; live: boolean }
 
 const ESSENTIALS: { name: string; why: string }[] = [
   { name: 'Student Union', why: 'Student Union Building (SUB)' },
@@ -65,8 +65,9 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
       </Section>
       <Section title="Map layers">
         <div className="toggles">
-          {L('dining', 'Dining pins')}{L('labels', 'Building names')}{L('stops', 'Bus stops')}{L('routes', 'Bus routes')}
-          {L('facilities', 'Campus facilities (OSM)')}{L('food', 'Off-campus food (OSM)')}{L('trees', 'Trees')}
+          {L('dining', 'Dining pins')}{L('labels', 'Names')}{L('stops', 'Bus stops')}{L('routes', 'Bus routes')}
+          {L('parking', 'Parking lot numbers')}{L('art', 'Public art')}{L('facilities', 'Other facilities')}{L('food', 'Food off campus')}
+          {L('trees', 'Trees')}{L('live', 'Cars & people')}
         </div>
       </Section>
     </div>
