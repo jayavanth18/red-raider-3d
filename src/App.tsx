@@ -69,6 +69,9 @@ export default function App() {
   const [nearbyGroup, setNearbyGroup] = useState<NearbyGroup>('food');
   const [dir, setDir] = useState<DirState>({ from: null, to: null, mode: 'walk' });
   const sel = stack[stack.length - 1] ?? null;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // a new selection or tab opens at the top of the panel, not wherever the previous list was scrolled to
+  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [sel?.kind, sel?.id, tab]);
 
   // ---------- boot
   useEffect(() => {
@@ -278,7 +281,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="panel-scroll">{body}</div>
+        <div className="panel-scroll" ref={scrollRef}>{body}</div>
       </aside>
       <div className="map-buttons">
         <button onClick={() => setUiHidden(true)} title="Hide the menus and just explore the map" aria-label="Hide menus">⤢</button>

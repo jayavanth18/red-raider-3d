@@ -26,10 +26,18 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
 
 ## What it does
 
-- **3D campus.** Every building on campus is drawn from its real footprint. You can rotate, tilt and zoom, search
-  for anything, and click a building to see what it is, what's inside, and the closest bus stops.
+- **3D campus.** Every building on campus is drawn from its real footprint, at the height a 2018 USGS laser scan
+  measured. Towers and raised sections get their own measured height, so the Media & Communication tower and the
+  Chitwood/Weymouth and Coleman towers stand up the way they do in real life. You can rotate, tilt and zoom, search for
+  anything, and click a building to see what it is, what's inside, and the closest bus stops.
 - **Food.** The 27 dining spots from TTU's official list, each pinned to the building it's in, with weekly hours,
   whether it's open right now, holiday closures, and what TTU says each place serves.
+- **Nearby.** Food, groceries, Walmart, Target, pharmacies, banks, the post office and other places students
+  actually need, from OpenStreetMap. Each one shows how long the walk is from the Student Union and which Citibus
+  routes go there from campus without changing buses, and the trip planner works for all of them.
+- **The Rec and Urbanovsky Park.** What's inside the Rec Center, what's in the park (sand volleyball, basketball,
+  disc golf, the bonfire pit), the Leisure Pool's season, all from University Recreation's own pages. The sand and
+  basketball courts are drawn with nets and hoops.
 - **Housing.** 33 apartment complexes around campus: the 28 on TTU's off-campus housing list, plus five that aren't on
   it, including Heritage and The Bloc. Their buildings are in 3D where the data exists, with the nearest
   stops and how far they are from campus.
@@ -51,6 +59,7 @@ I also wanted it to cost nothing to run, so it can stay up after I graduate.
 |---|---|
 | ![Student Union selected with its dining list](docs/building-dining.jpg) | ![Bus and walking directions](docs/bus-directions.jpg) |
 | ![The football stadium](docs/stadium.jpg) | <img src="docs/mobile-housing.jpg" alt="Heritage Apartments on a phone" width="260"> |
+| ![The Rec Center, the Leisure Pool and Urbanovsky Park with its sand volleyball courts](docs/rec-urbanovsky.jpg) | ![Walmart in the Nearby tab, with the walk time and the Citibus routes from campus](docs/nearby-walmart.jpg) |
 
 ## How it's built
 
@@ -80,10 +89,14 @@ OpenStreetMap underneath (all 217 of its buildings match OSM footprints) with de
 The 3D-print model was a single merged mesh with no coordinates. The official PDF was useful for one thing: building
 numbers, which I matched to footprints by position (100 buildings). The reports are in `data/reports/`.
 
-**Heights are honest, even when that means boring.** OSM has a real height or floor count for only 16 of the 238
-campus buildings. Everything else gets an estimate from its type and size, and the info panel says so. I tried
-Microsoft's machine-learning building heights as a shortcut, but they put the 12-storey residence towers at 8 to 19
-metres, so I left them out. If you add `building:levels` to a building in OpenStreetMap, it'll show up properly here.
+**Heights come from a laser scan.** OSM only has a height or floor count for 16 of the 238 campus buildings, so for
+a long time everything else was an estimate. I tried Microsoft's machine-learning building heights, but they put the
+12-storey residence towers at 8 to 19 metres, so I left them out. What finally worked was the USGS airborne LiDAR
+survey of Lubbock from 2018. It's public domain, and `scripts/fetch_lidar.py` downloads only the tiles over campus
+(about 64 million points) and measures each roof against the ground around it. Before trusting it I checked it
+against buildings with a known floor count: three-storey apartments come out at 10 to 12 m and the 12-storey towers at
+36 m to the main roof, which is about right. 219 campus buildings now have a measured height. The other 18 show bare
+ground in the scan (the Womble Basketball Center, for one, broke ground in 2019), so they keep an estimate. The info panel says which is which.
 
 **Food is tied to real buildings.** TTU's dining page has a map pin for every location. The build checks that each
 pin lands on (or right next to) the building TTU names, and all 27 do. Floors are only shown when TTU lists them.
@@ -114,6 +127,7 @@ Dining hours and bus schedules change every semester. To refresh everything:
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt     # macOS/Linux: .venv/bin/python
 .venv/Scripts/python scripts/fetch_sources.py              # downloads OSM, GTFS and TTU pages
+.venv/Scripts/python scripts/fetch_lidar.py                # building heights (one-off ~320 MB download, cached)
 .venv/Scripts/python scripts/build_all.py                  # rebuilds public/data
 npm run build
 ```
@@ -136,6 +150,9 @@ Any static host works if you'd rather not use Cloudflare; just upload `dist/`.
 | What | Source |
 |---|---|
 | Buildings, paths, footbridges, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
+| Building heights | USGS 3D Elevation Program LiDAR, 2018 (public domain) |
+| Off-campus places (Nearby tab) | OpenStreetMap (ODbL); walk times and bus routes computed |
+| Rec Center, Urbanovsky Park, Leisure Pool details | TTU University Recreation web pages |
 | Positions of the seal, Entrance Fountain, Memorial Circle and statues | OpenStreetMap (Masked Rider: Wikipedia, approximate; Memorial Circle flagpole spots: estimated from photos) |
 | Background map | OpenFreeMap / OpenMapTiles |
 | Bus routes and schedules | Citibus GTFS feed via Trillium (no licence stated; used with credit) |
@@ -162,7 +179,7 @@ public/data/     what the browser loads
 
 ## Things I'd like to add
 
-- Floor counts for the main academic buildings, so heights stop being guesses.
+- Heights for the buildings finished after 2018, once a newer scan or official numbers are available.
 - Student food recommendations, once there's a sensible way to collect and check them.
 - Building entrances, so walking directions end at a door instead of the middle of a building.
 - Live bus locations, if Citibus ever publishes an open real-time feed.
