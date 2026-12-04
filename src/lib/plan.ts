@@ -3,9 +3,15 @@ import type { LngLat } from './types';
 import type { Journey, RideLeg } from './transit';
 import { sliceShape } from './transit';
 import type { WalkResult } from './walk';
+import { haversine } from './walk';
 import type { PlanDrawing } from '../map/CampusMap';
 
 export const MAX_ACCESS_M = 1200; // longest walk to/from a stop we consider (~15 min)
+/** Places further than this from the mapped walking network (much of Lubbock outside campus) use straight-line
+ * distance to stops, padded for street detours, instead of the network. */
+const OFF_NETWORK_M = 150;
+const DETOUR = 1.3;
+const NEAR_FALLBACK_M = 600;
 
 export interface TransitOption {
   journey: Journey;
@@ -38,7 +44,13 @@ function reach(d: AppData, p: LngLat) {
   const sn = ensureStopNodes(d)!;
   const a = d.walk.nearest(p);
   const out = new Map<number, number>();
-  if (!a) return { out, sssp: null, node: -1, snap: 0 };
+  if (!a || a.dist > OFF_NETWORK_M) {
+    d.transit!.d.stops.forEach((s, i) => {
+      const m = haversine(p, [s.lon, s.lat]) * DETOUR;
+      if (m <= MAX_ACCESS_M) out.set(i, Math.round(m / d.walk.speed));
+    });
+    return { out, sssp: null, node: -1, snap: 0 };
+  }
   const sssp = d.walk.sssp(a.node, MAX_ACCESS_M * 10 * 1.4);
   for (let i = 0; i < sn.length; i++) {
     const n = sn[i];
@@ -48,6 +60,12 @@ function reach(d: AppData, p: LngLat) {
     const metres = c / 10 + a.dist;
     if (metres <= MAX_ACCESS_M * 1.15) out.set(i, Math.round(metres / d.walk.speed));
   }
+  // stops the network can't reach (stop or place on a disconnected scrap of path): close ones by straight line
+  d.transit!.d.stops.forEach((s, i) => {
+    if (out.has(i)) return;
+    const m = haversine(p, [s.lon, s.lat]);
+    if (m <= NEAR_FALLBACK_M) out.set(i, Math.round((m * DETOUR) / d.walk.speed));
+  });
   return { out, sssp, node: a.node, snap: a.dist };
 }
 
@@ -90,18 +108,26 @@ function buildOption(d: AppData, j: Journey, from: LngLat, to: LngLat, A: Return
   const first = rides[0], last = rides[rides.length - 1];
   const sll = (i: number): LngLat => [tr.stop(i).lon, tr.stop(i).lat];
   let accessWalk: WalkResult | null = null, egressWalk: WalkResult | null = null;
-  if (A.sssp && sn[first.fromStop] >= 0) {
+  if (A.sssp && sn[first.fromStop] >= 0 && isFinite(A.sssp.dist[sn[first.fromStop]])) {
     const p = d.walk.pathTo(A.sssp.prev, A.node, sn[first.fromStop]);
     const dist = p.distance + A.snap;
     accessWalk = { distance: dist, seconds: dist / d.walk.speed, coords: [from, ...p.coords, sll(first.fromStop)], kinds: p.kinds };
     drawing.walk.push(accessWalk.coords);
+  } else {
+    const dist = haversine(from, sll(first.fromStop)) * DETOUR;
+    accessWalk = { distance: dist, seconds: dist / d.walk.speed, coords: [from, sll(first.fromStop)], kinds: {} };
+    drawing.walk.push(accessWalk.coords);
   }
-  if (B.sssp && sn[last.toStop] >= 0) {
+  if (B.sssp && sn[last.toStop] >= 0 && isFinite(B.sssp.dist[sn[last.toStop]])) {
     const p = d.walk.pathTo(B.sssp.prev, B.node, sn[last.toStop]);
     const dist = p.distance + B.snap;
     const coords = [to, ...p.coords, sll(last.toStop)].reverse() as LngLat[];
     egressWalk = { distance: dist, seconds: dist / d.walk.speed, coords, kinds: p.kinds };
     drawing.walk.push(coords);
+  } else {
+    const dist = haversine(to, sll(last.toStop)) * DETOUR;
+    egressWalk = { distance: dist, seconds: dist / d.walk.speed, coords: [sll(last.toStop), to], kinds: {} };
+    drawing.walk.push(egressWalk.coords);
   }
   rides.forEach((r, k) => {
     const pat = tr.pattern(r.pattern);

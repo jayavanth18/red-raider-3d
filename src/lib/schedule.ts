@@ -23,7 +23,7 @@ export const EMPTY: Schedule = { v: 1, classes: [], home: null };
 export const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const DAY_LETTER = ['M', 'T', 'W', 'R', 'F', 'S', 'U'];
 
-const isTime = (s: unknown) => typeof s === 'string' && /^\d{2}:\d{2}$/.test(s);
+const isTime = (s: unknown) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 
 function clean(raw: unknown): ClassItem[] {
   if (!Array.isArray(raw)) return [];
@@ -34,6 +34,7 @@ function clean(raw: unknown): ClassItem[] {
       title: c.title.slice(0, 60), b: c.b, room: typeof c.room === 'string' ? c.room.slice(0, 20) : undefined,
       days: [...new Set(c.days.filter((x) => Number.isInteger(x) && x >= 0 && x < 7))].sort(), start: c.start, end: c.end,
     }))
+    .filter((c) => c.days.length > 0 && c.end > c.start)
     .slice(0, 40);
 }
 
@@ -41,7 +42,7 @@ export function loadSchedule(): Schedule {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     if (!s) return EMPTY;
-    const home = s.home && typeof s.home.label === 'string' && Array.isArray(s.home.ll) ? { label: s.home.label, ll: s.home.ll as LngLat } : null;
+    const home = s.home && typeof s.home.label === 'string' && Array.isArray(s.home.ll) && s.home.ll.length === 2 && s.home.ll.every(Number.isFinite) ?{ label: s.home.label, ll: s.home.ll as LngLat } : null;
     return { v: 1, classes: clean(s.classes), home };
   } catch { return EMPTY; }
 }

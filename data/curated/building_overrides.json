@@ -2,7 +2,13 @@
   "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), render_height_m (draw height only, for buildings modelled separately), description, website, about[] (facts shown under 'What's here', each from about_source).",
   "buildings": {
     "w78290252": {
-      "aliases": ["Robert H. Ewalt Student Recreation Center", "Rec Center", "the Rec", "UREC", "gym"],
+      "aliases": [
+        "Robert H. Ewalt Student Recreation Center",
+        "Rec Center",
+        "the Rec",
+        "UREC",
+        "gym"
+      ],
       "website": "https://www.depts.ttu.edu/recreation/facilities/reccenter.php",
       "about": [
         "The Robert H. Ewalt Student Recreation Center opened in spring 1980 and has 242,000 square feet of activity space.",
@@ -18,7 +24,11 @@
     },
     "r9104954": {
       "official_name": "Galaxy Stadium",
-      "aliases": ["Jones AT&T Stadium", "Jones Stadium", "football stadium"],
+      "aliases": [
+        "Jones AT&T Stadium",
+        "Jones Stadium",
+        "football stadium"
+      ],
       "category": "athletics",
       "render_height_m": 1.5,
       "description": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
@@ -35,6 +45,23 @@
       "website": "https://www.depts.ttu.edu/swco/",
       "source": "https://www.depts.ttu.edu/swco/ (page title gives the name; OSM's website swco.ttu.edu currently fails with an invalid TLS certificate)",
       "verified": "2026-11-28"
+    },
+    "w75509106": {
+      "aliases": [
+        "SUB",
+        "Student Union Building"
+      ]
+    },
+    "w78290254": {
+      "aliases": [
+        "United Spirit Arena"
+      ]
+    },
+    "w75508850": {
+      "aliases": [
+        "Library",
+        "Main library"
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@ import type { Endpoint, LngLat, Selection } from '../lib/types';
 import type { PlanDrawing } from '../map/CampusMap';
 import { busLeaveBy, type TransitOption } from '../lib/plan';
 import { openAt } from '../lib/hours';
-import { addDays, fmtDistance, fmtDuration, fmtSecs, lubbockNow } from '../lib/time';
+import { addDays, fmtDistance, fmtDuration, fmtSecs, lubbockNow, ymdToIso } from '../lib/time';
 import { DAY_LETTER, DAY_SHORT, encodeShare, hmToMin, type ClassItem, type Schedule } from '../lib/schedule';
 import { SearchBox } from './Search';
 import { Chip, Monogram, Section, SourceLine } from './ui';
@@ -17,7 +17,7 @@ const MAX_WALK_M = 3200; // past about 40 minutes we stop suggesting the walk
 export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, onDirections, draw }: {
   d: AppData; sched: Schedule; setSched: (s: Schedule) => void;
   shared: ClassItem[] | null; clearShared: () => void;
-  onSelect: (s: Selection) => void; onDirections: (from: Endpoint, to: Endpoint, mode: 'walk' | 'bus') => void;
+  onSelect: (s: Selection) => void; onDirections: (from: Endpoint, to: Endpoint, mode: 'walk' | 'bus', when?: { date: string; time: string }) => void;
   draw: (p: PlanDrawing | null) => void;
 }) {
   const now = lubbockNow();
@@ -38,6 +38,7 @@ export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, on
 
   const isToday = day === now.weekday;
   const ymd = addDays(now.ymd, (day - now.weekday + 7) % 7);
+  const whenFor = (min: number) => ({ date: ymdToIso(ymd), time: `${String(Math.floor(Math.max(0, min) / 60)).padStart(2, '0')}:${String(Math.max(0, min) % 60).padStart(2, '0')}` });
   const nowMin = Math.floor(now.seconds / 60);
   const list = useMemo(() => sched.classes.filter((c) => c.days.includes(day) && center(c.b)).sort((a, b) => a.start.localeCompare(b.start)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,6 +120,7 @@ export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, on
 
   const totalWalk = legs.reduce((s, l) => s + (l?.walk?.distance ?? 0), 0);
   const daysWithClasses = new Set(sched.classes.flatMap((c) => c.days));
+  const lost = sched.classes.filter((c) => c.days.includes(day) && !center(c.b));
 
   return (
     <div className="panel-body today">
@@ -172,7 +174,7 @@ export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, on
                 <span className="tl-dot home" aria-hidden />
                 <div className="tl-body">
                   <b>From {sched.home.label}</b>
-                  <HomeLeg fromHome={fromHome} onGo={(mode) => onDirections({ label: sched.home!.label, lonlat: sched.home!.ll }, ep(first.b), mode)} />
+                  <HomeLeg fromHome={fromHome} onGo={(mode) => onDirections({ label: sched.home!.label, lonlat: sched.home!.ll }, ep(first.b), mode, whenFor(mode === 'bus' && fromHome.bus ? Math.floor(fromHome.bus.journey.depart / 60) - 10 : (fromHome.walkLeave ?? hmToMin(first.start) - 30)))} />
                 </div>
               </li>
             )}
@@ -181,7 +183,7 @@ export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, on
               const leg = legs[i];
               return (
                 <li key={c.id} className={`tl-class ${st ?? ''} ${i === nextIdx ? 'next' : ''}`}>
-                  {leg && <Gap d={d} leg={leg} prev={list[i - 1]} day={day} onSelect={onSelect} onGo={() => onDirections(ep(list[i - 1].b), ep(c.b), 'walk')} />}
+                  {leg && <Gap d={d} leg={leg} prev={list[i - 1]} day={day} onSelect={onSelect} onGo={() => onDirections(ep(list[i - 1].b), ep(c.b), 'walk', whenFor(hmToMin(list[i - 1].end)))} />}
                   <span className="tl-dot" aria-hidden>{i + 1}</span>
                   <div className="tl-body">
                     <div className="tl-head">
@@ -204,6 +206,12 @@ export function TodayTab({ d, sched, setSched, shared, clearShared, onSelect, on
             })}
           </ol>
           {list.length === 0 && <p className="muted">Nothing on {DAY_SHORT[day]}.</p>}
+          {lost.length > 0 && (
+            <div className="notice">
+              {lost.length === 1 ? 'This class points' : 'These classes point'} to a building the map doesn't have (maybe from an old share link):
+              {lost.map((c) => <div key={c.id}><b>{c.title}</b> <button className="linkish small" onClick={() => setEditing(c)}>Fix building</button></div>)}
+            </div>
+          )}
 
           <div className="btn-row">
             <button className="btn primary small" onClick={() => setEditing('new')}>+ Add class</button>
@@ -254,8 +262,9 @@ function NowCard({ isToday, list, current, nextIdx, nowMin, bname, fromHome, hom
     if (nextIdx === 0 && fromHome) {
       const walkLeave = fromHome.walkLeave;
       const busDep = fromHome.bus ? Math.floor(fromHome.bus.journey.depart / 60) : null;
-      if (fromHome.bus && (walkLeave == null || (fromHome.walk && fromHome.walk.distance > 2400))) leave = `Leave ${homeLabel} by ${fmtMin(busDep!)} for the bus`;
-      else if (walkLeave != null) leave = `Leave ${homeLabel} by ${fmtMin(walkLeave)} to walk`;
+      const by = (m: number, how: string) => (m <= nowMin ? `Leave ${homeLabel} now ${how}` : `Leave ${homeLabel} by ${fmtMin(m)} ${how}`);
+      if (fromHome.bus && (walkLeave == null || (fromHome.walk && fromHome.walk.distance > 2400))) leave = busDep! <= nowMin ? `The ${fmtMin(busDep!)} bus has left; see Route for later ones` : by(busDep!, 'for the bus');
+      else if (walkLeave != null) leave = by(walkLeave, 'to walk');
     } else if (nextIdx > 0) {
       const w = legs[nextIdx]?.walk;
       if (w) leave = `${fmtDuration(w.seconds)} walk from ${bname(list[nextIdx - 1].b)}`;

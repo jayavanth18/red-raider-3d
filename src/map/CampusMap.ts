@@ -367,7 +367,15 @@ export class CampusMap {
     this.map.jumpTo({ center: CAMPUS_CENTER, padding: this.padding() });
     window.addEventListener('resize', () => this.refreshPadding());
     // start with the compact attribution collapsed (it is still one tap away via the (i) button)
-    this.map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    // MapLibre re-opens it each time a source adds attribution text (the 3D extras load later), which on a phone
+    // covers a strip of the map, so keep closing it until the user opens it themselves.
+    const attrib = this.map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+    let userOpened = false;
+    attrib?.querySelector('.maplibregl-ctrl-attrib-button')?.addEventListener('click', () => { userOpened = true; });
+    const collapse = () => { if (!userOpened) attrib?.classList.remove('maplibregl-compact-show'); };
+    collapse();
+    this.map.on('sourcedata', collapse);
+    setTimeout(() => this.map.off('sourcedata', collapse), 30000);
     this.map.once('idle', () => this.onRendered());
     this.onReady();
   }

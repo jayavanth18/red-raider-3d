@@ -251,13 +251,13 @@ export default function App() {
   useEffect(() => { if (tab !== 'directions' && tab !== 'today') draw(null); }, [tab, draw]);
 
   const startDirections = useCallback((e: Endpoint, as: 'from' | 'to') => {
-    setDir((d) => ({ ...d, [as]: e, mode: d.mode }));
+    setDir((d) => ({ ...d, [as]: e, mode: d.mode, when: undefined })); // "Directions here" plans for now, not a day picked on Today
     setStack([]);
     setTab('directions');
     setSheetOpen(true);
   }, []);
-  const routeBetween = useCallback((from: Endpoint, to: Endpoint, mode: 'walk' | 'bus') => {
-    setDir({ from, to, mode });
+  const routeBetween = useCallback((from: Endpoint, to: Endpoint, mode: 'walk' | 'bus', when?: DirState['when']) => {
+    setDir({ from, to, mode, when });
     setStack([]);
     setTab('directions');
     setSheetOpen(true);

@@ -1726,7 +1726,9 @@
     "wikidata": "Q378655",
     "operator": null,
     "building_type": "yes",
-    "aliases": [],
+    "aliases": [
+      "United Spirit Arena"
+    ],
     "description": null,
     "override_source": null,
     "is_part": false,
@@ -2146,7 +2148,10 @@
     "wikidata": null,
     "operator": null,
     "building_type": "yes",
-    "aliases": [],
+    "aliases": [
+      "Library",
+      "Main library"
+    ],
     "description": null,
     "override_source": null,
     "is_part": false,
@@ -3028,7 +3033,10 @@
     "wikidata": null,
     "operator": null,
     "building_type": "yes",
-    "aliases": [],
+    "aliases": [
+      "SUB",
+      "Student Union Building"
+    ],
     "description": null,
     "override_source": null,
     "is_part": false,

@@ -64,7 +64,9 @@ from the Student Union and which buses go there directly.
 **Bus.** All 16 Citibus routes, a departure board for any stop on any date, and Raider Ride info.
 
 **Route.** Directions between any two places, walking or bus plus walking, with transfers. You can start it from any
-building ("Directions here") or from a class on the Today tab.
+building ("Directions here") or from a class on the Today tab, which fills in that class's day and time.
+
+Search knows the common nicknames, so "SUB", "the Rec", "HEB" and "Sam's Club" find what you'd expect.
 
 The ⤢ button on the map hides all the menus so you can just look around. It has a slow spin mode too.
 
@@ -87,7 +89,9 @@ The ⤢ button on the map hides all the menus so you can just look around. It ha
   Parking Services for those.
 - **Buses** that follow the calendar: holidays are applied, and when a semester's schedule ends the app says so
   instead of showing old times.
-- **Walking directions** on real sidewalks and paths, including the footbridges over Marsha Sharp Freeway.
+- **Walking directions** on real sidewalks and paths, including the footbridges over Marsha Sharp Freeway. When a
+  place sits away from any mapped path (some stores and restaurants off campus), the short walk to or from the bus
+  stop is an estimate: straight-line distance plus 30%, drawn as a straight line.
 - **Decoration**: cars on the real streets, people on the paths, Memorial Circle with its flags, the seal at the
   Broadway entrance, the Will Rogers & Soapsuds and Masked Rider statues, and the stadium. The traffic is random, not
   live, and the statues are simple models.

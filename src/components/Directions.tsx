@@ -9,7 +9,8 @@ import { SearchBox } from './Search';
 import { FeedBanner } from './Bus';
 import { Chip, SourceLine } from './ui';
 
-export interface DirState { from: Endpoint | null; to: Endpoint | null; mode: 'walk' | 'bus' }
+/** `when` (YYYY-MM-DD, HH:MM) lets other tabs open a trip for a given day and time, e.g. a class next Monday. */
+export interface DirState { from: Endpoint | null; to: Endpoint | null; mode: 'walk' | 'bus'; when?: { date: string; time: string } }
 
 function placeToEndpoint(p: Place): Endpoint {
   return { label: p.n, lonlat: p.ll, ref: { kind: p.t === 'dining' || p.t === 'concept' ? 'outlet' : (p.t === 'food' ? 'food' : p.t) as never, id: p.id } };
@@ -17,8 +18,9 @@ function placeToEndpoint(p: Place): Endpoint {
 
 export function DirectionsTab({ d, st, setSt, draw }: { d: AppData; st: DirState; setSt: (s: DirState) => void; draw: (p: PlanDrawing | null) => void }) {
   const now = lubbockNow();
-  const [date, setDate] = useState(now.iso);
-  const [time, setTime] = useState(() => `${String(Math.floor(now.seconds / 3600)).padStart(2, '0')}:${String(Math.floor((now.seconds % 3600) / 60)).padStart(2, '0')}`);
+  const [date, setDate] = useState(st.when?.date ?? now.iso);
+  const [time, setTime] = useState(() => st.when?.time ?? `${String(Math.floor(now.seconds / 3600)).padStart(2, '0')}:${String(Math.floor((now.seconds % 3600) / 60)).padStart(2, '0')}`);
+  useEffect(() => { if (st.when) { setDate(st.when.date); setTime(st.when.time); } }, [st.when]);
   const [chosen, setChosen] = useState(0);
   const [geoErr, setGeoErr] = useState<string | null>(null);
 

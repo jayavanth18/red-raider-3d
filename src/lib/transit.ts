@@ -33,7 +33,11 @@ export class Transit {
   readonly feedStart: string;
 
   constructor(readonly d: TransitData, walkSpeed = 1.3) {
-    for (const r of d.routes) this.routeById.set(r.id, r);
+    for (const r of d.routes) {
+      // some routes (205, 211, 214, 025) have no name of their own in the feed, only the number again
+      if (!r.long.trim() || r.long.trim() === r.short.trim()) r.long = `Route ${r.short}`;
+      this.routeById.set(r.id, r);
+    }
     // Headsigns: some Citibus trips have none, and the campus loops all say "Loop Route". Show the last stop instead
     // of a blank (the UI used to fall back to the route name, giving "toward 205"), and "loop" for loops.
     for (const p of d.patterns) {

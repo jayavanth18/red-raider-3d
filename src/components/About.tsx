@@ -54,7 +54,8 @@ export function AboutTab({ d, onBack }: { d: AppData; onBack: () => void }) {
         </p>
         <p>
           Bus times are the published schedule, not live tracking. The footbridges over the freeway are real (from
-          OpenStreetMap) and walking directions use them. The cars, students, flags, statues, the seal at the Broadway entrance
+          OpenStreetMap) and walking directions use them. Where a place isn't near any mapped path, the walk to or from its
+          bus stop is estimated as the straight-line distance plus 30%. The cars, students, flags, statues, the seal at the Broadway entrance
           and the fountain behind it are there for fun: the traffic is random and the models are simplified, not replicas.
           The Masked Rider statue's exact spot isn't mapped, so it's placed by the Frazier Alumni Pavilion.
         </p>
