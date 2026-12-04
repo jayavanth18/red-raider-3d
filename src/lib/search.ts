@@ -40,7 +40,8 @@ export function search(index: Indexed[], q: string, limit = 12): Place[] {
   const seen = new Set<string>();
   const out: Place[] = [];
   for (const [, p] of scored) {
-    const k = `${p.t}:${p.n}:${p.t === 'stop' ? p.id : ''}`;
+    // stops and off-campus places are separate spots even when they share a name (chain branches)
+    const k = `${p.t}:${p.n}:${p.t === 'stop' || p.t === 'food' ? p.id : ''}`;
     if (seen.has(k)) continue;
     seen.add(k);
     out.push(p);

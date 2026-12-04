@@ -311,7 +311,9 @@ def main():
             places.append({"t": "facility", "id": f["id"], "n": f["name"], "s": f["kind"], "ll": f["lonlat"]})
     for f in food_osm:
         sub = (f.get("cuisine") or f["kind"]).split(";")[0].replace("_", " ") if f["group"] == "food" else f["kind"]
-        places.append({"t": "food", "id": f["id"], "n": f["name"], "s": f"Off campus · {sub}", "ll": f["lonlat"], "k": f["kind"]})
+        # the street tells apart chains with several branches (three Walmart Supercenters, many Sonics)
+        where = f" · {f['address']}" if f.get("address") else ""
+        places.append({"t": "food", "id": f["id"], "n": f["name"], "s": f"Off campus · {sub}{where}", "ll": f["lonlat"], "k": f["kind"]})
     save_json(PUBLIC_DATA / "places.json", places, compact=True)
     save_json(PUBLIC_DATA / "notices.json", notices, compact=True)
 
