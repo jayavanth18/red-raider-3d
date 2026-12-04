@@ -301,11 +301,15 @@ export class CampusMap {
       paint: { 'text-color': '#4d3780', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
     });
     m.addLayer({
-      id: 'food', type: 'circle', source: 'food', minzoom: 14, layout: { visibility: 'none' },
-      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 3, 18, 6], 'circle-color': '#e08a1e', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 },
+      id: 'food', type: 'circle', source: 'food', minzoom: 11, layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 18, 6.5],
+        'circle-color': ['match', ['get', 'g'], 'grocery', '#2f8f4e', 'shopping', '#3d6fb8', 'health', '#c0392b', 'services', '#6b4fa3', 'fun', '#b8860b', '#e08a1e'],
+        'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5,
+      },
     });
     m.addLayer({
-      id: 'food-labels', type: 'symbol', source: 'food', minzoom: 16.5, layout: {
+      id: 'food-labels', type: 'symbol', source: 'food', minzoom: 15.5, layout: {
         visibility: 'none', 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-max-width': 8,
       },
       paint: { 'text-color': '#8a4d00', 'text-halo-color': '#fff', 'text-halo-width': 1.4 },
@@ -427,10 +431,10 @@ export class CampusMap {
     });
   }
 
-  setPointSource(id: 'stops' | 'facilities' | 'food', pts: { id: string; n: string; ll: LngLat }[]) {
+  setPointSource(id: 'stops' | 'facilities' | 'food', pts: { id: string; n: string; ll: LngLat; g?: string }[]) {
     (this.map.getSource(id) as GeoJSONSource).setData({
       type: 'FeatureCollection',
-      features: pts.map((p) => ({ type: 'Feature', id: undefined, properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
+      features: pts.map((p) => ({ type: 'Feature', id: undefined, properties: { id: p.id, n: p.n, g: p.g ?? '' }, geometry: { type: 'Point', coordinates: p.ll } })),
     });
   }
 

@@ -1,20 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CampusMap, type DiningGroup, type PlanDrawing } from './map/CampusMap';
 import { DATA_BASE, loadAll, type AppData } from './lib/data';
-import type { Category, Endpoint, Place, Selection } from './lib/types';
+import type { Category, Endpoint, NearbyGroup, Place, Selection } from './lib/types';
 import { SearchBox } from './components/Search';
 import { BuildingPanel, HousingPanel, OutletPanel, SimplePlacePanel, StopPanel } from './components/Panels';
 import { DiningTab, ExploreTab, HousingTab, type LayerState } from './components/Tabs';
 import { BusTab, RoutePanel } from './components/Bus';
 import { DirectionsTab, type DirState } from './components/Directions';
 import { AboutTab } from './components/About';
+import { NearbyTab } from './components/Nearby';
 import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
 
-type Tab = 'explore' | 'dining' | 'housing' | 'parking' | 'bus' | 'directions' | 'about';
+type Tab = 'explore' | 'dining' | 'nearby' | 'housing' | 'parking' | 'bus' | 'directions' | 'about';
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'explore', label: 'Explore', icon: '🧭' },
   { id: 'dining', label: 'Dining', icon: '🍽' },
+  { id: 'nearby', label: 'Nearby', icon: '🛒' },
   { id: 'housing', label: 'Housing', icon: '🏠' },
   { id: 'parking', label: 'Parking', icon: '🅿️' },
   { id: 'bus', label: 'Bus', icon: '🚌' },
@@ -64,6 +66,7 @@ export default function App() {
   const [layers, setLayers] = useState<LayerState>({
     dining: true, stops: false, routes: false, facilities: false, food: false, trees: true, labels: true, art: false, parking: true, live: true,
   });
+  const [nearbyGroup, setNearbyGroup] = useState<NearbyGroup>('food');
   const [dir, setDir] = useState<DirState>({ from: null, to: null, mode: 'walk' });
   const sel = stack[stack.length - 1] ?? null;
 
@@ -96,7 +99,6 @@ export default function App() {
     cm.setArt(data.art.map((a) => ({ id: a.id, n: a.name, ll: a.lonlat })));
     if (data.transit) cm.setPointSource('stops', data.transit.d.stops.map((s) => ({ id: s.id, n: s.n, ll: [s.lon, s.lat] })));
     cm.setPointSource('facilities', data.facilities.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat })));
-    cm.setPointSource('food', data.food.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat })));
     if (data.transit) cm.setRouteColors(Object.fromEntries(data.transit.d.routes.map((r) => [r.id, r.color])));
     cm.onSelect = (s) => {
       if (!s) return;
@@ -106,6 +108,14 @@ export default function App() {
     const h = selFromHash();
     if (h) select(h);
   }, [data, mapReady, select]);
+
+  // ---------- off-campus places: on the Nearby tab show only the chosen group
+  useEffect(() => {
+    const cm = mapRef.current;
+    if (!data || !mapReady || !cm) return;
+    const pts = tab === 'nearby' ? data.food.filter((f) => f.group === nearbyGroup || (sel?.kind === 'food' && sel.id === f.id)) : data.food;
+    cm.setPointSource('food', pts.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat, g: f.group })));
+  }, [data, mapReady, tab, nearbyGroup, sel]);
 
   // ---------- dining pins
   const groups: DiningGroup[] = useMemo(() => {
@@ -134,7 +144,7 @@ export default function App() {
     cm.setLayerGroupVisible('stops', layers.stops || busy);
     cm.setLayerGroupVisible('routes', layers.routes || sel?.kind === 'route');
     cm.setLayerGroupVisible('facilities', layers.facilities);
-    cm.setLayerGroupVisible('food', layers.food || sel?.kind === 'food');
+    cm.setLayerGroupVisible('food', layers.food || sel?.kind === 'food' || tab === 'nearby');
     cm.setLayerGroupVisible('trees', layers.trees && is3D);
     cm.setLayerGroupVisible('labels', layers.labels);
     cm.setLayerGroupVisible('art', layers.art || sel?.kind === 'art');
@@ -242,6 +252,7 @@ export default function App() {
   } else {
     body = tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => setTab(t as Tab)} />
       : tab === 'dining' ? <DiningTab d={data} onSelect={select} />
+      : tab === 'nearby' ? <NearbyTab d={data} group={nearbyGroup} setGroup={setNearbyGroup} onSelect={select} />
       : tab === 'housing' ? <HousingTab d={data} onSelect={select} />
       : tab === 'parking' ? <ParkingTab d={data} onSelect={select} />
       : tab === 'bus' ? <BusTab d={data} onSelect={select} />

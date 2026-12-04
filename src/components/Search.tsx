@@ -8,7 +8,7 @@ const TYPE_LABEL: Record<Place['t'], string> = {
 };
 const TYPE_ICON: Record<Place['t'], string> = { building: '🏛', dining: '🍽', concept: '🍴', housing: '🏠', stop: '🚌', facility: '📍', food: '🥡' };
 
-export function SearchBox({ index, onPick, placeholder = 'Search buildings, food, housing, bus stops…', autoFocus, compact, value }: {
+export function SearchBox({ index, onPick, placeholder = 'Search buildings, food, stores, bus stops…', autoFocus, compact, value }: {
   index: Indexed[]; onPick: (p: Place) => void; placeholder?: string; autoFocus?: boolean; compact?: boolean; value?: string;
 }) {
   const [q, setQ] = useState(value ?? '');

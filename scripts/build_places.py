@@ -257,6 +257,9 @@ def main():
                 facilities.append({"id": osm_key(e), "name": name or t.get("ref") or label, "kind": label, "lonlat": [round(lon, 6), round(lat, 6)],
                                    "ref": t.get("ref"), "access": t.get("access")})
                 break
+    # off-campus places students use (food, groceries, stores, services) across Lubbock, with walk/bus reachability
+    from around import build_around
+    food_osm = build_around(campus_poly, transit, load_json(PUBLIC_DATA / "walk_graph.json"), bidx)
     save_json(PUBLIC_DATA / "facilities.json", {"source": "OpenStreetMap", "facilities": facilities, "nearby_food": food_osm}, compact=True)
 
     # ---------- per-building info & search index
@@ -291,7 +294,8 @@ def main():
         if f["kind"] not in ("Parking",) or f.get("ref"):
             places.append({"t": "facility", "id": f["id"], "n": f["name"], "s": f["kind"], "ll": f["lonlat"]})
     for f in food_osm:
-        places.append({"t": "food", "id": f["id"], "n": f["name"], "s": f"Off-campus food · {f.get('cuisine') or f['kind']}".replace("_", " "), "ll": f["lonlat"]})
+        sub = (f.get("cuisine") or f["kind"]).split(";")[0].replace("_", " ") if f["group"] == "food" else f["kind"]
+        places.append({"t": "food", "id": f["id"], "n": f["name"], "s": f"Off campus · {sub}", "ll": f["lonlat"], "k": f["kind"]})
     save_json(PUBLIC_DATA / "places.json", places, compact=True)
     save_json(PUBLIC_DATA / "notices.json", notices, compact=True)
 

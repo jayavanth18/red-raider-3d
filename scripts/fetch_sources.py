@@ -61,6 +61,8 @@ def fetch_osm():
     (RAW / "osm").mkdir(parents=True, exist_ok=True)
     overpass(ROOT / "scripts" / "overpass_query.ql", RAW / "osm" / "osm_extract.json")
     (RAW / "osm" / "retrieved_at.txt").write_text(now())
+    # student-useful places across Lubbock (stores, groceries, food, services) for the "Around town" tab
+    overpass(ROOT / "scripts" / "overpass_around.ql", RAW / "osm" / "around_lubbock.json")
 
 
 def fetch_gtfs():

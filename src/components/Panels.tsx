@@ -6,6 +6,7 @@ import { haversine } from '../lib/walk';
 import { activeNotices } from '../lib/hours';
 import { addDays, fmtDistance, fmtSecs, isoToYmd, lubbockNow, prettyDate, ymdToIso } from '../lib/time';
 import { Back, Chip, Ext, HoursTable, Monogram, OpenBadge, Section, SourceLine } from './ui';
+import { groupStyle, walkMin } from './Nearby';
 
 interface P {
   d: AppData;
@@ -296,8 +297,24 @@ export function SimplePlacePanel({ d, sel, onSelect, onBack, onDirections }: P) 
       {f && <div className="chips"><Chip>{f.kind}</Chip>{f.access && <Chip tone="muted">access: {f.access}</Chip>}</div>}
       {food && (
         <>
-          <div className="chips"><Chip tone="warn">Off-campus food</Chip>{food.cuisine && <Chip>{food.cuisine.replaceAll(';', ', ').replaceAll('_', ' ')}</Chip>}</div>
+          <div className="chips">
+            <Chip><span aria-hidden>{groupStyle(food.group).icon}</span> {food.kind}</Chip>
+            {food.cuisine && <Chip tone="muted">{food.cuisine.replaceAll(';', ', ').replaceAll('_', ' ')}</Chip>}
+          </div>
           {food.address && <p>📍 {food.address}</p>}
+          <dl className="facts">
+            <dt>From campus</dt>
+            <dd>{fmtDistance(food.straight_m)} from the Student Union in a straight line</dd>
+            {food.walk_m != null && <><dt>Walk</dt><dd>about {walkMin(food.walk_m)} min from the Student Union, {fmtDistance(food.walk_m)}</dd></>}
+            <dt>Citibus</dt>
+            <dd>
+              {food.stop.straight_m > 800
+                ? <>No stop close by (nearest is {fmtDistance(food.stop.straight_m)} away)</>
+                : food.routes.length
+                  ? <>Direct from campus on {food.routes.map((s) => { const r = d.transit?.d.routes.find((x) => x.short === s); return <span key={s} className="rt-chip" style={r ? { background: r.color, color: r.text } : undefined} title={r?.long}>{s}</span>; })}, getting off at {food.stop.name}</>
+                  : <>No direct route from campus. Nearest stop: {food.stop.name}; tap Directions here to plan a trip with a transfer.</>}
+            </dd>
+          </dl>
           {food.opening_hours && <p className="muted small">Hours (OpenStreetMap, may be outdated): {food.opening_hours}</p>}
           {food.website && <p><Ext href={food.website}>Website</Ext></p>}
         </>
@@ -305,7 +322,7 @@ export function SimplePlacePanel({ d, sel, onSelect, onBack, onDirections }: P) 
       {!f && !food && ll && <p className="muted">{ll[1].toFixed(5)}, {ll[0].toFixed(5)}</p>}
       {ll && <DirButtons e={{ label: name, lonlat: ll, ref: sel }} onDirections={onDirections} />}
       {ll && <StopList d={d} ll={ll} onSelect={onSelect} />}
-      {(f || food) && <SourceLine>From OpenStreetMap ({sel.id}). Not verified by TTU.</SourceLine>}
+      {(f || food) && <SourceLine>From <Ext href={osmUrl(sel.id)}>OpenStreetMap</Ext> ({sel.id}). Not verified by TTU.{food ? ' Walk and bus details are computed from the map data and the Citibus schedule; check times in Directions.' : ''}</SourceLine>}
     </div>
   );
 }

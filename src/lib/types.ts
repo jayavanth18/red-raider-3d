@@ -118,15 +118,22 @@ export interface Facility {
   access?: string;
 }
 
+export type NearbyGroup = 'food' | 'grocery' | 'shopping' | 'health' | 'services' | 'fun';
+/** An off-campus place from OpenStreetMap (food, stores, services), with reachability computed at build time. */
 export interface FoodOSM {
   id: string;
   name: string;
+  group: NearbyGroup;
   kind: string;
   cuisine?: string;
   lonlat: LngLat;
   address?: string;
   website?: string;
   opening_hours?: string;
+  straight_m: number;
+  walk_m?: number | null; // from the Student Union along the walking network; null when outside it
+  stop: { id: string; name: string; straight_m: number };
+  routes: string[]; // Citibus routes from a campus stop to a stop within 450 m, no transfer
 }
 
 export interface Notice { from: string; to: string; text: string; url: string }

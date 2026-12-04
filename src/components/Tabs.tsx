@@ -66,7 +66,7 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
       <Section title="Map layers">
         <div className="toggles">
           {L('dining', 'Dining pins')}{L('labels', 'Names')}{L('stops', 'Bus stops')}{L('routes', 'Bus routes')}
-          {L('parking', 'Parking lot numbers')}{L('art', 'Public art')}{L('facilities', 'Other facilities')}{L('food', 'Food off campus')}
+          {L('parking', 'Parking lot numbers')}{L('art', 'Public art')}{L('facilities', 'Other facilities')}{L('food', 'Off-campus places')}
           {L('trees', 'Trees')}{L('live', 'Cars & people')}
         </div>
       </Section>
