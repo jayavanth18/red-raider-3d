@@ -4,7 +4,7 @@ import { search } from '../lib/search';
 import type { Place } from '../lib/types';
 
 const TYPE_LABEL: Record<Place['t'], string> = {
-  building: 'Building', dining: 'Dining', concept: 'Food concept', housing: 'Housing', stop: 'Bus stop', facility: 'Facility', food: 'Nearby food',
+  building: 'Building', dining: 'Dining', concept: 'Food concept', housing: 'Housing', stop: 'Bus stop', facility: 'Facility', food: 'Nearby',
 };
 const TYPE_ICON: Record<Place['t'], string> = { building: '🏛', dining: '🍽', concept: '🍴', housing: '🏠', stop: '🚌', facility: '📍', food: '🥡' };
 

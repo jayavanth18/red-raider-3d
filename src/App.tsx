@@ -13,14 +13,14 @@ import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
 
 type Tab = 'explore' | 'dining' | 'nearby' | 'housing' | 'parking' | 'bus' | 'directions' | 'about';
-const TABS: { id: Tab; label: string; icon: string }[] = [
+const TABS: { id: Tab; label: string; icon: string; short?: string }[] = [
   { id: 'explore', label: 'Explore', icon: '🧭' },
   { id: 'dining', label: 'Dining', icon: '🍽' },
   { id: 'nearby', label: 'Nearby', icon: '🛒' },
   { id: 'housing', label: 'Housing', icon: '🏠' },
   { id: 'parking', label: 'Parking', icon: '🅿️' },
   { id: 'bus', label: 'Bus', icon: '🚌' },
-  { id: 'directions', label: 'Directions', icon: '➜' },
+  { id: 'directions', label: 'Directions', icon: '➜', short: 'Route' },
   { id: 'about', label: 'About', icon: 'ⓘ' },
 ];
 
@@ -273,8 +273,8 @@ export default function App() {
         <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-label={sheetOpen ? 'Collapse panel' : 'Expand panel'}><span /></button>
         <nav className="tabs" role="tablist">
           {TABS.map((t) => (
-            <button key={t.id} role="tab" aria-selected={!sel && tab === t.id} className={!sel && tab === t.id ? 'on' : ''} onClick={() => { setStack([]); setTab(t.id); setSheetOpen(true); }}>
-              <span aria-hidden>{t.icon}</span>{t.label}
+            <button key={t.id} role="tab" aria-label={t.label} aria-selected={!sel && tab === t.id} className={!sel && tab === t.id ? 'on' : ''} onClick={() => { setStack([]); setTab(t.id); setSheetOpen(true); }}>
+              <span aria-hidden>{t.icon}</span>{t.short ? <><i className="lbl-long">{t.label}</i><i className="lbl-short" aria-hidden>{t.short}</i></> : t.label}
             </button>
           ))}
         </nav>

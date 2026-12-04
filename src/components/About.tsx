@@ -28,7 +28,7 @@ export function AboutTab({ d }: { d: AppData }) {
           The building outlines are real ({q.campus} on campus, from OpenStreetMap). So are most of the heights: {q.lidar} campus
           buildings are measured from a 2018 USGS airborne laser scan (LiDAR) of Lubbock, and where a building has a tower or a
           raised section, that part is drawn at its own measured height. Buildings finished after 2018 weren't in the scan,
-          so those {q.estimated} still use an estimate from their type and size (or a floor count, where one is mapped). Each building's info panel tells you which one it is.
+          so {q.estimated} still use an estimate from their type and size. Each building's info panel tells you which one it is.
         </p>
         <p>
           Building numbers come from TTU's 2018 campus map ({q.numbered} matched). Roofs are drawn flat, sloped ones included,
@@ -38,6 +38,11 @@ export function AboutTab({ d }: { d: AppData }) {
           The {d.dining.outlets.length} dining spots are the ones on TTU's dining page, pinned to the building TTU says they're in.
           I only list a floor when TTU publishes it. Housing locations come from OpenStreetMap; {d.housing.properties.length - q.located} of
           the {d.housing.properties.length} places on the list couldn't be located, so they show up in the list but not on the map.
+        </p>
+        <p>
+          The {d.food.length} places in the Nearby tab (restaurants, groceries, stores, banks and so on) are whatever
+          OpenStreetMap has around Lubbock, so a new or closed place may be missing or still listed. The walking times and
+          bus routes next to them are worked out from the map and the Citibus schedule, not copied from anywhere.
         </p>
         <p>
           Bus times are the published schedule, not live tracking. The footbridges over the freeway are real (from
@@ -52,7 +57,9 @@ export function AboutTab({ d }: { d: AppData }) {
           <li>Buildings, paths, trees and parking lots: © <Ext href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</Ext> (ODbL).</li>
           <li>Background map: <Ext href="https://openfreemap.org">OpenFreeMap</Ext>, © OpenMapTiles.</li>
           {m && <li>Bus schedules: the Citibus GTFS feed (covering {prettyDate(d.transit!.feedStart)} to {prettyDate(d.transit!.feedEnd)}, downloaded {m.downloaded_at.slice(0, 10)}). Schedule data © City of Lubbock / Citibus.</li>}
+          <li>Building heights: the <Ext href="https://www.usgs.gov/3d-elevation-program">USGS 3D Elevation Program</Ext> LiDAR survey of 2018 (public domain).</li>
           <li>Dining, Raider Ride and the off-campus housing list: Texas Tech's public web pages, checked {d.dining.collected}.</li>
+          <li>Rec Center, Urbanovsky Park and Leisure Pool details: University Recreation's web pages.</li>
           <li>Restaurant names are trademarks of their owners, so I used letter badges instead of logos.</li>
         </ul>
       </Section>

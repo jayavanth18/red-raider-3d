@@ -10,6 +10,7 @@ Raw downloads are kept in `data/raw/`; hand-curated, source-cited files are in `
 - **Retrieved:** 2026-11-27T20:22:10Z (OSM database timestamp 2026-11-27T20:11:23Z).
 - **Licence:** © OpenStreetMap contributors, **Open Database License (ODbL 1.0)**. The GeoJSON files in `public/data/` that derive from OSM are a derivative database and are likewise made available under the ODbL; attribution is shown on the map and in the About panel.
 - **Limitations:** heights/floors are mapped for few campus buildings; roof shapes almost never; building entrances rarely; restrooms not mapped. Names can be outdated.
+- **Places around Lubbock** (Nearby tab): a second Overpass query, `scripts/overpass_around.ql` (bbox 33.46,-102.03 -> 33.66,-101.76), for named shops, food, banks, pharmacies, post offices and similar. Saved to `data/raw/osm/around_lubbock.json`. Walking distances (from the Student Union, over the app's own walking graph) and direct Citibus routes (a campus stop earlier on the same trip pattern as a stop within 450 m) are computed in `scripts/around.py`.
 
 ## 2. OpenFreeMap vector tiles (basemap)
 - **What:** streets, land use, water and place labels around the campus; fonts (glyphs).
@@ -37,11 +38,20 @@ Raw downloads are kept in `data/raw/`; hand-curated, source-cited files are in `
 - **Use:** facts (names, buildings, hours, addresses) are summarised; descriptions are not republished; only items explicitly named by TTU are shown as "featured". No authenticated systems were accessed.
 - **Logos:** not used (brand logos are trademarks); monogram fallbacks instead.
 
-## 5. Evaluated but not used
+## 5. USGS 3DEP airborne LiDAR (building heights)
+- **What:** the `USGS_LPC_TX_West_Central_B5_2018` point cloud (classified; ground = class 2), read as an Entwine Point Tile index from the public `usgs-lidar-public` AWS bucket. Only tiles touching a campus or housing building are downloaded (about 64 million points).
+- **How:** `scripts/fetch_lidar.py` -> `data/processed/lidar_heights.json`. Ground = median ground return 3-8 m outside each footprint; roof = median of non-ground returns more than 2 m above it inside the footprint. Roofs with clearly separate levels (a sharp step of 2 m or more at the edge) are split into sections, each with its own median height. Raw tiles are cached in `data/raw/lidar/` (git-ignored).
+- **Licence:** USGS data is in the **public domain**.
+- **Limitations:** flown in 2018, so newer buildings show bare ground and keep an estimated height; trees overhanging a roof can add noise; sloped roofs are drawn flat at their median height.
+
+## 6. Texas Tech University Recreation pages
+- Rec Center facts (`data/curated/building_overrides.json`) and Urbanovsky Park / Leisure Pool facts (`data/curated/places_info.json`), from https://www.depts.ttu.edu/recreation/facilities/reccenter.php, https://www.depts.ttu.edu/recreation/spaces/urbanovsky.php, https://www.depts.ttu.edu/recreation/facilities/outdoorspaceinfo.php and https://www.depts.ttu.edu/urec/aquatics/facilities.php (checked 2026-12-03). Summarised as short facts, not copied.
+
+## 7. Evaluated but not used
 - **Microsoft Global ML Building Footprints** (ODbL; quadkey 023103313, release 2026-02-03) — height estimates too low for multi-storey buildings; see `data/reports/ms_heights_evaluation.md`. Raw file in `data/raw/msbf/` (git-ignored; re-download via the dataset-links.csv URL in the script).
 - **Elevation (AWS Terrain Tiles / Terrarium)** — sampled once to measure campus relief (~10–15 m); terrain not rendered.
 
-## 6. Supplied resources (read-only; never modified; kept out of the public repository)
+## 8. Supplied resources (read-only; never modified; kept out of the public repository)
 | File | Size | SHA-256 (first 16) |
 |---|---|---|
 | `Resources/Map-2021.pdf` | 2,404,441 bytes | `ac8887e2dcde13f1` |
