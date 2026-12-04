@@ -117,6 +117,19 @@ function buildOption(d: AppData, j: Journey, from: LngLat, to: LngLat, A: Return
   return { journey: j, accessWalk, egressWalk, drawing };
 }
 
+/** Latest scheduled bus trip that still arrives `margin` seconds before `arriveBy`. Searches a few departure windows. */
+export function busLeaveBy(d: AppData, from: LngLat, to: LngLat, ymd: string, arriveBy: number, margin = 180): { best: TransitOption | null; note?: string } {
+  let best: TransitOption | null = null;
+  for (const back of [90, 65, 45, 30]) {
+    const p = planTransit(d, from, to, ymd, arriveBy - back * 60);
+    if (p.note) return { best: null, note: p.note };
+    for (const o of p.options) {
+      if (o.journey.arrive <= arriveBy - margin && (!best || o.journey.depart > best.journey.depart)) best = o;
+    }
+  }
+  return { best, note: best ? undefined : 'No scheduled Citibus trip gets there in time.' };
+}
+
 export function walkDrawing(w: WalkResult, from: LngLat, to: LngLat): PlanDrawing {
   return { walk: [w.coords], rides: [], points: [{ lonlat: from, kind: 'origin' }, { lonlat: to, kind: 'destination' }] };
 }

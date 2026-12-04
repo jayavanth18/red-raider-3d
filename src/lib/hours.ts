@@ -26,6 +26,19 @@ export function openNow(hours: HoursPeriod[] | null, notices: Notice[] = []): Op
   return { state: 'closed', text: nextOpen ? `Closed · opens ${fmtHM(nextOpen)}` : 'Closed today' };
 }
 
+/** Whether regular hours say a place is open on a weekday (0=Mon) at a time (seconds after midnight). null = no hours. */
+export function openAt(hours: HoursPeriod[] | null, weekday: number, secs: number): boolean | null {
+  if (!hours || !hours.length) return null;
+  const v0 = DAY_KEYS[weekday];
+  for (const p of hours) {
+    const v = p.week[v0];
+    if (!Array.isArray(v)) continue;
+    const o = hmToSecs(v[0]), c = hmToSecs(v[1]);
+    if (secs >= o && secs < (c <= o ? c + 86400 : c)) return true;
+  }
+  return false;
+}
+
 export function activeNotices(notices: Notice[]): Notice[] {
   const now = lubbockNow();
   return notices.filter((n) => n.from <= now.iso && now.iso <= n.to);

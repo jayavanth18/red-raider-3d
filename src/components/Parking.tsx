@@ -7,7 +7,7 @@ import { Back, Chip, Ext, Section, SourceLine } from './ui';
 
 const lotName = (l: ParkingLot) => l.name ?? (l.ref ? `Lot ${l.ref}` : l.kind === 'garage' ? 'Parking garage' : 'Parking lot');
 
-export function ParkingTab({ d, onSelect }: { d: AppData; onSelect: (s: Selection) => void }) {
+export function ParkingTab({ d, onSelect, onBack }: { d: AppData; onSelect: (s: Selection) => void; onBack: () => void }) {
   const [q, setQ] = useState('');
   const lots = useMemo(() => {
     const named = d.parking.lots.filter((l) => l.on_campus && (l.name || l.ref || l.kind === 'garage'));
@@ -19,6 +19,7 @@ export function ParkingTab({ d, onSelect }: { d: AppData; onSelect: (s: Selectio
   const unnamed = d.parking.lots.filter((l) => l.on_campus && !l.name && !l.ref && l.kind !== 'garage').length;
   return (
     <div className="panel-body">
+      <Back onClick={onBack} />
       <h2>Parking</h2>
       <p className="callout">
         Most campus lots need a TTU permit, and the zone rules change by lot and time of day. This map shows where the lots

@@ -4,25 +4,36 @@ import { DATA_BASE, loadAll, type AppData } from './lib/data';
 import type { Category, Endpoint, NearbyGroup, Place, Selection } from './lib/types';
 import { SearchBox } from './components/Search';
 import { BuildingPanel, HousingPanel, OutletPanel, SimplePlacePanel, StopPanel } from './components/Panels';
-import { DiningTab, ExploreTab, HousingTab, type LayerState } from './components/Tabs';
+import { ExploreTab, FoodTab, HousingTab, type LayerState } from './components/Tabs';
 import { BusTab, RoutePanel } from './components/Bus';
 import { DirectionsTab, type DirState } from './components/Directions';
 import { AboutTab } from './components/About';
-import { NearbyTab } from './components/Nearby';
+import { AroundTab } from './components/Nearby';
+import { TodayTab } from './components/Today';
 import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
+import { Icon, type IconName } from './components/icons';
+import { decodeShare, loadSchedule, saveSchedule, type ClassItem, type Schedule } from './lib/schedule';
 
-type Tab = 'explore' | 'dining' | 'nearby' | 'housing' | 'parking' | 'bus' | 'directions' | 'about';
-const TABS: { id: Tab; label: string; icon: string; short?: string }[] = [
-  { id: 'explore', label: 'Explore', icon: '🧭' },
-  { id: 'dining', label: 'Dining', icon: '🍽' },
-  { id: 'nearby', label: 'Nearby', icon: '🛒' },
-  { id: 'housing', label: 'Housing', icon: '🏠' },
-  { id: 'parking', label: 'Parking', icon: '🅿️' },
-  { id: 'bus', label: 'Bus', icon: '🚌' },
-  { id: 'directions', label: 'Directions', icon: '➜', short: 'Route' },
-  { id: 'about', label: 'About', icon: 'ⓘ' },
+// Six tabs in the bar; housing, parking and about are views opened from Explore / Around / the header.
+type Tab = 'today' | 'explore' | 'food' | 'around' | 'bus' | 'directions' | 'housing' | 'parking' | 'about';
+const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'today', label: 'Today', icon: 'today' },
+  { id: 'explore', label: 'Explore', icon: 'explore' },
+  { id: 'food', label: 'Food', icon: 'food' },
+  { id: 'around', label: 'Around', icon: 'around' },
+  { id: 'bus', label: 'Bus', icon: 'bus' },
+  { id: 'directions', label: 'Route', icon: 'route' },
 ];
+const PARENT: Partial<Record<Tab, Tab>> = { housing: 'explore', parking: 'explore', about: 'explore' };
+
+/** A schedule shared by link (#day=...) is offered for import on the Today tab. */
+function sharedFromHash(): ClassItem[] | null {
+  const m = location.hash.match(/^#day=([A-Za-z0-9_-]+)$/);
+  if (!m) return null;
+  const c = decodeShare(m[1]);
+  return c.length ? c : null;
+}
 
 function placeToSelection(p: Place): Selection {
   switch (p.t) {
@@ -56,7 +67,12 @@ export default function App() {
   const [err, setErr] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [rendered, setRendered] = useState(false);
-  const [tab, setTab] = useState<Tab>('explore');
+  const [sched, setSchedState] = useState<Schedule>(loadSchedule);
+  const setSched = useCallback((s: Schedule) => { setSchedState(s); saveSchedule(s); }, []);
+  const [shared, setShared] = useState<ClassItem[] | null>(sharedFromHash);
+  // returning students with a schedule land on Today; everyone else starts on Explore
+  const [tab, setTab] = useState<Tab>(() => (shared || loadSchedule().classes.length ? 'today' : 'explore'));
+  const [foodSeg, setFoodSeg] = useState<'campus' | 'off'>('campus');
   const [stack, setStack] = useState<Selection[]>([]);
   const [sheetOpen, setSheetOpen] = useState(true);
   const [is3D, setIs3D] = useState(true);
@@ -66,7 +82,7 @@ export default function App() {
   const [layers, setLayers] = useState<LayerState>({
     dining: true, stops: false, routes: false, facilities: false, food: false, trees: true, labels: true, art: false, parking: true, live: true,
   });
-  const [nearbyGroup, setNearbyGroup] = useState<NearbyGroup>('food');
+  const [aroundGroup, setAroundGroup] = useState<NearbyGroup | null>(null);
   const [dir, setDir] = useState<DirState>({ from: null, to: null, mode: 'walk' });
   const sel = stack[stack.length - 1] ?? null;
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -112,13 +128,18 @@ export default function App() {
     if (h) select(h);
   }, [data, mapReady, select]);
 
-  // ---------- off-campus places: on the Nearby tab show only the chosen group
+  // ---------- off-campus places: the Food and Around tabs show only what their list shows
+  const offFood = tab === 'food' && foodSeg === 'off';
+  const showFood = offFood || tab === 'around';
   useEffect(() => {
     const cm = mapRef.current;
     if (!data || !mapReady || !cm) return;
-    const pts = tab === 'nearby' ? data.food.filter((f) => f.group === nearbyGroup || (sel?.kind === 'food' && sel.id === f.id)) : data.food;
+    const keep = offFood ? (g: NearbyGroup) => g === 'food'
+      : tab === 'around' ? (g: NearbyGroup) => (aroundGroup ? g === aroundGroup : g !== 'food')
+      : () => true;
+    const pts = data.food.filter((f) => keep(f.group) || (sel?.kind === 'food' && sel.id === f.id));
     cm.setPointSource('food', pts.map((f) => ({ id: f.id, n: f.name, ll: f.lonlat, g: f.group })));
-  }, [data, mapReady, tab, nearbyGroup, sel]);
+  }, [data, mapReady, tab, offFood, aroundGroup, sel]);
 
   // ---------- dining pins
   const groups: DiningGroup[] = useMemo(() => {
@@ -147,12 +168,12 @@ export default function App() {
     cm.setLayerGroupVisible('stops', layers.stops || busy);
     cm.setLayerGroupVisible('routes', layers.routes || sel?.kind === 'route');
     cm.setLayerGroupVisible('facilities', layers.facilities);
-    cm.setLayerGroupVisible('food', layers.food || sel?.kind === 'food' || tab === 'nearby');
+    cm.setLayerGroupVisible('food', layers.food || sel?.kind === 'food' || showFood);
     cm.setLayerGroupVisible('trees', layers.trees && is3D);
     cm.setLayerGroupVisible('labels', layers.labels);
     cm.setLayerGroupVisible('art', layers.art || sel?.kind === 'art');
     cm.setLayerGroupVisible('parking', layers.parking || tab === 'parking' || sel?.kind === 'parking');
-  }, [layers, mapReady, tab, sel, is3D]);
+  }, [layers, mapReady, tab, sel, is3D, showFood]);
 
   // live campus: wait until the campus itself has rendered so it never slows the first paint
   useEffect(() => {
@@ -223,8 +244,11 @@ export default function App() {
   useEffect(() => { if (sel) setUiHidden(false); }, [sel]);
   useEffect(() => { mapRef.current?.setUiHidden(uiHidden); if (!uiHidden) { mapRef.current?.stopOrbit(); setOrbiting(false); } }, [uiHidden]);
 
-  const draw = useCallback((p: PlanDrawing | null) => { mapRef.current?.drawPlan(p); }, []);
-  useEffect(() => { if (tab !== 'directions') draw(null); }, [tab, draw]);
+  // the Today tab can ask for a drawing before the map style has loaded; keep it and draw once the map is ready
+  const lastPlan = useRef<PlanDrawing | null>(null);
+  const draw = useCallback((p: PlanDrawing | null) => { lastPlan.current = p; mapRef.current?.drawPlan(p); }, []);
+  useEffect(() => { if (mapReady && lastPlan.current) mapRef.current?.drawPlan(lastPlan.current); }, [mapReady]);
+  useEffect(() => { if (tab !== 'directions' && tab !== 'today') draw(null); }, [tab, draw]);
 
   const startDirections = useCallback((e: Endpoint, as: 'from' | 'to') => {
     setDir((d) => ({ ...d, [as]: e, mode: d.mode }));
@@ -232,6 +256,13 @@ export default function App() {
     setTab('directions');
     setSheetOpen(true);
   }, []);
+  const routeBetween = useCallback((from: Endpoint, to: Endpoint, mode: 'walk' | 'bus') => {
+    setDir({ from, to, mode });
+    setStack([]);
+    setTab('directions');
+    setSheetOpen(true);
+  }, []);
+  const openTab = useCallback((t: Tab) => { setStack([]); setTab(t); setSheetOpen(true); }, []);
 
   const toggle3D = () => { const v = !is3D; setIs3D(v); mapRef.current?.set3D(v); };
   const toggleOrbit = () => {
@@ -253,22 +284,28 @@ export default function App() {
       : sel.kind === 'art' ? <ArtPanel {...props} />
       : <SimplePlacePanel {...props} />;
   } else {
-    body = tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => setTab(t as Tab)} />
-      : tab === 'dining' ? <DiningTab d={data} onSelect={select} />
-      : tab === 'nearby' ? <NearbyTab d={data} group={nearbyGroup} setGroup={setNearbyGroup} onSelect={select} />
-      : tab === 'housing' ? <HousingTab d={data} onSelect={select} />
-      : tab === 'parking' ? <ParkingTab d={data} onSelect={select} />
+    const up = () => openTab(PARENT[tab] ?? 'explore');
+    body = tab === 'today' ? <TodayTab d={data} sched={sched} setSched={setSched} shared={shared} clearShared={() => { setShared(null); history.replaceState(null, '', location.pathname + location.search); }} onSelect={select} onDirections={routeBetween} draw={draw} />
+      : tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => openTab(t as Tab)} hasSchedule={sched.classes.length > 0} />
+      : tab === 'food' ? <FoodTab d={data} seg={foodSeg} setSeg={setFoodSeg} onSelect={select} />
+      : tab === 'around' ? <AroundTab d={data} group={aroundGroup} setGroup={setAroundGroup} onSelect={select} onOpen={(v) => openTab(v)} />
+      : tab === 'housing' ? <HousingTab d={data} onSelect={select} onBack={up} />
+      : tab === 'parking' ? <ParkingTab d={data} onSelect={select} onBack={up} />
       : tab === 'bus' ? <BusTab d={data} onSelect={select} />
       : tab === 'directions' ? <DirectionsTab d={data} st={dir} setSt={setDir} draw={draw} />
-      : <AboutTab d={data} />;
+      : <AboutTab d={data} onBack={up} />;
   }
+  const activeTab = PARENT[tab] ?? tab;
 
   return (
     <div className={`app ${uiHidden ? 'ui-hidden' : ''}`}>
       <div ref={mapEl} className="map" role="application" aria-label="3D map of the Texas Tech campus" />
       <header className="topbar">
-        <div className="brand" onClick={() => { setStack([]); setTab('explore'); mapRef.current?.resetView(); }} role="button" tabIndex={0} aria-label="Reset view">
-          <span className="logo" aria-hidden>RR</span><span><b>Red Raider 3D</b><small>Texas Tech campus navigator</small></span>
+        <div className="brand-row">
+          <div className="brand" onClick={() => { setStack([]); setTab('explore'); mapRef.current?.resetView(); }} role="button" tabIndex={0} aria-label="Reset view">
+            <span className="logo" aria-hidden>RR</span><span><b>Red Raider 3D</b><small>Unofficial Texas Tech campus guide</small></span>
+          </div>
+          <button className={`about-btn ${tab === 'about' && !sel ? 'on' : ''}`} onClick={() => openTab('about')} aria-label="About this map" title="About this map"><Icon name="info" /></button>
         </div>
         {data && <SearchBox index={data.index} onPick={(p) => { setTab(tab === 'directions' ? 'explore' : tab); select(placeToSelection(p)); }} />}
       </header>
@@ -276,8 +313,10 @@ export default function App() {
         <button className="sheet-handle" onClick={() => setSheetOpen((o) => !o)} aria-label={sheetOpen ? 'Collapse panel' : 'Expand panel'}><span /></button>
         <nav className="tabs" role="tablist">
           {TABS.map((t) => (
-            <button key={t.id} role="tab" aria-label={t.label} aria-selected={!sel && tab === t.id} className={!sel && tab === t.id ? 'on' : ''} onClick={() => { setStack([]); setTab(t.id); setSheetOpen(true); }}>
-              <span aria-hidden>{t.icon}</span>{t.short ? <><i className="lbl-long">{t.label}</i><i className="lbl-short" aria-hidden>{t.short}</i></> : t.label}
+            <button key={t.id} role="tab" aria-selected={!sel && activeTab === t.id} className={!sel && activeTab === t.id ? 'on' : ''}
+              onClick={() => { if (t.id === 'around' && tab === 'around') setAroundGroup(null); openTab(t.id); }}>
+              <Icon name={t.icon} />{t.label}
+              {t.id === 'today' && sched.classes.length === 0 && <span className="tab-dot" aria-hidden />}
             </button>
           ))}
         </nav>

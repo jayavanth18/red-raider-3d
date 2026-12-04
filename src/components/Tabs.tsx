@@ -3,8 +3,9 @@ import type { AppData } from '../lib/data';
 import type { Category, Selection } from '../lib/types';
 import { CATEGORY_STYLE } from '../map/style';
 import { activeNotices, openNow } from '../lib/hours';
-import { Chip, Ext, Section, SourceLine } from './ui';
+import { Back, Chip, Ext, Section, SourceLine } from './ui';
 import { OutletRow } from './Panels';
+import { OffCampusFood } from './Nearby';
 
 export interface LayerState { dining: boolean; stops: boolean; routes: boolean; facilities: boolean; food: boolean; trees: boolean; labels: boolean; art: boolean; parking: boolean; live: boolean }
 
@@ -19,9 +20,9 @@ const ESSENTIALS: { name: string; why: string }[] = [
   { name: 'Housing Services', why: 'University Student Housing' },
 ];
 
-export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, onTab }: {
+export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, onTab, hasSchedule }: {
   d: AppData; layers: LayerState; setLayers: (l: LayerState) => void; focus: Set<Category>; setFocus: (s: Set<Category>) => void;
-  onSelect: (s: Selection) => void; onTab: (t: string) => void;
+  onSelect: (s: Selection) => void; onTab: (t: string) => void; hasSchedule?: boolean;
 }) {
   const byName = useMemo(() => {
     const m = new Map<string, string>();
@@ -36,6 +37,12 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
   const dineBuildings = Object.keys(d.dining.by_building).length;
   return (
     <div className="panel-body">
+      {!hasSchedule && (
+        <button className="promo" onClick={() => onTab('today')}>
+          <b>Add your classes</b>
+          <span>Get leave-by times, walks between buildings and food open in your breaks, every day. Saved only on this device.</span>
+        </button>
+      )}
       <Section title="New to Texas Tech? Start here">
         <ul className="essentials">
           {ESSENTIALS.map((e) => {
@@ -48,9 +55,10 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
               </button></li>
             );
           })}
-          <li><button onClick={() => onTab('dining')}><b>Where to eat</b><small>{d.dining.outlets.length} official on-campus outlets in {dineBuildings} buildings</small></button></li>
+          <li><button onClick={() => onTab('food')}><b>Where to eat</b><small>{d.dining.outlets.length} official on-campus outlets in {dineBuildings} buildings</small></button></li>
           <li><button onClick={() => onTab('bus')}><b>Buses & night rides</b><small>Citibus routes, schedules and Raider Ride</small></button></li>
           <li><button onClick={() => onTab('housing')}><b>Student housing nearby</b><small>Apartments around campus and how to get to class</small></button></li>
+          <li><button onClick={() => onTab('parking')}><b>Parking</b><small>Garages and numbered lots</small></button></li>
         </ul>
         <p className="muted small">Tip: drag to pan, right-drag (or two fingers) to rotate and tilt, scroll or pinch to zoom. Tap any building.</p>
       </Section>
@@ -90,8 +98,7 @@ export function DiningTab({ d, onSelect }: { d: AppData; onSelect: (s: Selection
   }, [d, openOnly, cat]);
   const cats = [...new Set(d.dining.outlets.map((o) => o.category))].sort();
   return (
-    <div className="panel-body">
-      <h2>On-campus dining</h2>
+    <>
       {activeNotices(d.notices).map((n) => <p key={n.text} className="notice">⚠ {n.text} <Ext href={n.url}>Official notice</Ext></p>)}
       <div className="filters">
         <label className="toggle"><input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} /> Open now</label>
@@ -107,14 +114,29 @@ export function DiningTab({ d, onSelect }: { d: AppData; onSelect: (s: Selection
         </Section>
       ))}
       <SourceLine>Official TTU directory and Hospitality Services pages, collected {d.dining.collected}. Logos are shown as monograms; brand logos are trademarks of their owners.</SourceLine>
+    </>
+  );
+}
+
+export function FoodTab({ d, seg, setSeg, onSelect }: { d: AppData; seg: 'campus' | 'off'; setSeg: (s: 'campus' | 'off') => void; onSelect: (s: Selection) => void }) {
+  const offCount = d.food.filter((p) => p.group === 'food').length;
+  return (
+    <div className="panel-body">
+      <h2>Food</h2>
+      <div className="seg" role="tablist" aria-label="On or off campus">
+        <button role="tab" aria-selected={seg === 'campus'} className={seg === 'campus' ? 'on' : ''} onClick={() => setSeg('campus')}>On campus · {d.dining.outlets.length}</button>
+        <button role="tab" aria-selected={seg === 'off'} className={seg === 'off' ? 'on' : ''} onClick={() => setSeg('off')}>Off campus · {offCount}</button>
+      </div>
+      {seg === 'campus' ? <DiningTab d={d} onSelect={onSelect} /> : <OffCampusFood d={d} onSelect={onSelect} />}
     </div>
   );
 }
 
-export function HousingTab({ d, onSelect }: { d: AppData; onSelect: (s: Selection) => void }) {
+export function HousingTab({ d, onSelect, onBack }: { d: AppData; onSelect: (s: Selection) => void; onBack: () => void }) {
   const props = [...d.housing.properties].sort((a, b) => (a.nearest_campus_building?.straight_m ?? 1e9) - (b.nearest_campus_building?.straight_m ?? 1e9));
   return (
     <div className="panel-body">
+      <Back onClick={onBack} />
       <h2>Student housing near campus</h2>
       <p className="muted small">Off-campus apartments (blue outlines on the map). Sorted by straight-line distance to the nearest campus building. On-campus residence halls are the brick-coloured buildings.</p>
       <ul className="list">
