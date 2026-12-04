@@ -20,6 +20,8 @@ export interface FunData {
     poles?: { flag: 'us' | 'texas' | 'ttu'; dx: number; dy: number; h: number }[];
   }[];
   stadium: { cx: number; cy: number; angle: number; length: number; width: number; outer: number[]; rim: number };
+  /** single sport courts from OSM (oriented rectangle; a = long-axis angle) for nets and hoops */
+  courts?: { sport: string; x: number; y: number; a: number; l: number; w: number; hoops: number | null }[];
 }
 
 const CAR_COLOURS = [0xf4f4f2, 0xc9ccd1, 0x1d1f22, 0x6d7278, 0xb3121b, 0xcc0000, 0x1f4fa3, 0x1c2a44, 0x5e1a1f, 0xd8cdb5, 0x2f5d3a, 0xe0b400];
@@ -648,6 +650,39 @@ export function createFunLayer(map: MLMap, data: FunData, opts: { lite: boolean 
     boardGroup.rotation.z = st.angle + (southEnd < 0 ? 0 : Math.PI); // board at +u end must face -u
     scene.add(boardGroup);
     for (const sgn of [-1, 1]) { const leg = cyl(0.5, 0.5, st.rim + 4, steel, 6); leg.geometry.rotateX(Math.PI / 2); const [lx, ly] = at(southEnd * 0.9, sgn * 12); leg.position.set(lx, ly, (st.rim + 4) / 2); scene.add(leg); }
+  }
+
+  // ---- sport courts: nets across the middle, hoops at the ends (standard layouts on the real court outlines)
+  if (data.courts?.length) {
+    const post = new THREE.MeshLambertMaterial({ color: 0x6f747a });
+    const netMat = new THREE.MeshLambertMaterial({ color: 0xf2f2f2, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+    const board = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    const rimMat = new THREE.MeshLambertMaterial({ color: 0xe0561b });
+    for (const c of data.courts) {
+      const g = new THREE.Group();
+      g.position.set(c.x, c.y, 0);
+      g.rotation.z = c.a; // local +x runs along the court's long side
+      if (c.sport === 'beachvolleyball' || c.sport === 'volleyball' || c.sport === 'tennis') {
+        const volley = c.sport !== 'tennis';
+        const top = volley ? 2.43 : 1.07, band = volley ? 1.0 : 0.9;
+        const span = Math.min(c.w, volley ? 10 : 12.8) + 0.6;
+        for (const s of [-1, 1]) {
+          const p = cyl(0.05, 0.05, top + 0.05, post, 6); p.geometry.rotateX(Math.PI / 2); p.position.set(0, (s * span) / 2, (top + 0.05) / 2); g.add(p);
+        }
+        const net = new THREE.Mesh(new THREE.PlaneGeometry(span, band), netMat);
+        net.geometry.rotateX(Math.PI / 2); net.geometry.rotateZ(Math.PI / 2);
+        net.position.set(0, 0, top - band / 2); g.add(net);
+      } else if (c.sport === 'basketball') {
+        const ends = c.hoops === 1 ? [1] : [-1, 1];
+        for (const s of ends) {
+          const x = s * (c.l / 2 - 0.6);
+          const pole = cyl(0.08, 0.08, 3.4, post, 6); pole.geometry.rotateX(Math.PI / 2); pole.position.set(x, 0, 1.7); g.add(pole);
+          const bb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.8, 1.05), board); bb.position.set(x - s * 0.45, 0, 3.4); g.add(bb);
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 4, 12), rimMat); rim.position.set(x - s * 0.75, 0, 3.05); g.add(rim);
+        }
+      }
+      scene.add(g);
+    }
   }
 
   function step(dt: number, t: number) {

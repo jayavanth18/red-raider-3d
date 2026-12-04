@@ -33,6 +33,9 @@ export interface BuildingInfo {
   description?: string;
   override_source?: string;
   is_part?: boolean;
+  about?: string[]; // hand-checked facts (data/curated/building_overrides.json), from about_source
+  about_source?: string;
+  opening_hours?: string; // OSM tag, may be outdated
 }
 
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
@@ -116,6 +119,11 @@ export interface Facility {
   lonlat: LngLat;
   ref?: string;
   access?: string;
+  about?: string[];
+  about_source?: string;
+  website?: string;
+  map_note?: string;
+  opening_hours?: string;
 }
 
 export type NearbyGroup = 'food' | 'grocery' | 'shopping' | 'health' | 'services' | 'fun';

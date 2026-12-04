@@ -345,8 +345,33 @@ def main():
         x, y = to_local(lon, lat)
         trees += [round(x, 1), round(y, 1), f["properties"]["h"]]
 
+    # sport courts (OSM leisure=pitch): oriented rectangles for the 3D nets and hoops
+    courts = []
+    for e in els:
+        t = e.get("tags", {})
+        if e["type"] == "node" or t.get("leisure") != "pitch" or t.get("sport") not in ("beachvolleyball", "volleyball", "basketball", "tennis"):
+            continue
+        p = element_polygon(e)
+        if p is None or p.is_empty:
+            continue
+        lp = local_polygon(p)
+        if not campus.buffer(50).contains(lp.representative_point()) or lp.area > 3000:
+            continue
+        r = lp.minimum_rotated_rectangle
+        xs, ys = r.exterior.coords.xy
+        e1 = (xs[1] - xs[0], ys[1] - ys[0]); e2 = (xs[2] - xs[1], ys[2] - ys[1])
+        l1, l2 = math.hypot(*e1), math.hypot(*e2)
+        long_e, L, W = (e1, l1, l2) if l1 >= l2 else (e2, l2, l1)
+        c = r.centroid
+        # one net / one pair of hoops only makes sense on a single court; outlines covering a row of courts are skipped
+        if L * W > {"tennis": 900, "basketball": 900}.get(t["sport"], 600) or W < 6:
+            continue
+        courts.append({"sport": t["sport"], "x": round(c.x, 2), "y": round(c.y, 2), "a": round(math.atan2(long_e[1], long_e[0]), 4),
+                       "l": round(L, 1), "w": round(W, 1), "hoops": int(t["hoops"]) if str(t.get("hoops", "")).isdigit() else None})
+
     fun = {
         "origin": [LON0, LAT0],
+        "courts": courts,
         "trees": trees,
         "note": "Decorative only: cars and people are randomised, not live data.",
         "parked": [v for p in parked for v in p],

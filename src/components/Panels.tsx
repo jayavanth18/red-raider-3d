@@ -70,6 +70,18 @@ export function OutletRow({ o, d, onClick }: { o: Outlet; d: AppData; onClick: (
   );
 }
 
+function AboutList({ about, source, note }: { about: string[]; source?: string; note?: string }) {
+  const urls = (source ?? '').match(/https?:\/\/\S+/g) ?? [];
+  const short = (u: string) => { const p = u.replace(/^https?:\/\/(www\.)?/, '').split('/').filter(Boolean); return p.length > 2 ? `${p[0]}/…/${p[p.length - 1]}` : p.join('/'); };
+  return (
+    <Section title="What's here">
+      <ul className="bullets">{about.map((a) => <li key={a}>{a}</li>)}</ul>
+      {note && <p className="muted small">{note}</p>}
+      <SourceLine>From {urls.length ? urls.map((u, i) => <span key={u}>{i ? ' and ' : ''}<Ext href={u}>{short(u)}</Ext></span>) : source}.</SourceLine>
+    </Section>
+  );
+}
+
 export function BuildingPanel({ d, sel, onSelect, onBack, onDirections }: P) {
   const b = d.buildings[sel.id];
   const [showData, setShowData] = useState(false);
@@ -105,6 +117,9 @@ export function BuildingPanel({ d, sel, onSelect, onBack, onDirections }: P) {
           <SourceLine>Outlets from the official TTU dining directory ({d.dining.collected}). Floors are shown only where TTU publishes them.</SourceLine>
         </Section>
       )}
+
+      {b.about && <AboutList about={b.about} source={b.about_source} />}
+      {b.opening_hours && <p className="muted small">Hours on OpenStreetMap: {b.opening_hours}. These may be out of date{b.website ? <>; check the <Ext href={b.website}>official page</Ext></> : ''}.</p>}
 
       <StopList d={d} ll={b.center} onSelect={onSelect} />
 
@@ -295,6 +310,8 @@ export function SimplePlacePanel({ d, sel, onSelect, onBack, onDirections }: P) 
       <Back onClick={onBack} />
       <h2>{name}</h2>
       {f && <div className="chips"><Chip>{f.kind}</Chip>{f.access && <Chip tone="muted">access: {f.access}</Chip>}</div>}
+      {f?.about && <AboutList about={f.about} source={f.about_source} note={f.map_note} />}
+      {f?.website && !f.about_source?.includes(f.website) && <p><Ext href={f.website}>Website</Ext></p>}
       {food && (
         <>
           <div className="chips">
@@ -322,7 +339,7 @@ export function SimplePlacePanel({ d, sel, onSelect, onBack, onDirections }: P) 
       {!f && !food && ll && <p className="muted">{ll[1].toFixed(5)}, {ll[0].toFixed(5)}</p>}
       {ll && <DirButtons e={{ label: name, lonlat: ll, ref: sel }} onDirections={onDirections} />}
       {ll && <StopList d={d} ll={ll} onSelect={onSelect} />}
-      {(f || food) && <SourceLine>From <Ext href={osmUrl(sel.id)}>OpenStreetMap</Ext> ({sel.id}). Not verified by TTU.{food ? ' Walk and bus details are computed from the map data and the Citibus schedule; check times in Directions.' : ''}</SourceLine>}
+      {(f || food) && <SourceLine>{f?.about ? 'Location from' : 'From'} <Ext href={osmUrl(sel.id)}>OpenStreetMap</Ext> ({sel.id}).{f?.about ? '' : ' Not verified by TTU.'}{food ? ' Walk and bus details are computed from the map data and the Citibus schedule; check times in Directions.' : ''}</SourceLine>}
     </div>
   );
 }

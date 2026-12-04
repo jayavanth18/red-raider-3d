@@ -245,6 +245,7 @@ def main():
                 "wikipedia": t.get("wikipedia"), "wikidata": t.get("wikidata"), "operator": t.get("operator"),
                 "building_type": btype or t.get("building:part"), "aliases": ov.get("aliases", []),
                 "description": ov.get("description"), "override_source": ov.get("source"), "is_part": is_part,
+                "about": ov.get("about"), "about_source": ov.get("about_source"), "opening_hours": t.get("opening_hours"),
             })
 
     # draw parts and taller buildings last so they sit on top visually
@@ -263,7 +264,10 @@ def main():
         ("highway", "pedestrian"): "plaza", ("place", "square"): "plaza", ("landuse", "village_green"): "grass",
         ("natural", "grassland"): "grass", ("leisure", "dog_park"): "park", ("landuse", "cemetery"): "grass",
     }
-    order = {"farmland": 0, "wood": 1, "scrub": 1, "grass": 2, "park": 2, "garden": 3, "wetland": 3, "sand": 4, "parking": 5, "plaza": 5, "pitch": 6, "track": 7, "water": 8}
+    order = {"farmland": 0, "wood": 1, "scrub": 1, "grass": 2, "park": 2, "garden": 3, "wetland": 3, "sand": 4, "parking": 5, "plaza": 5, "pitch": 6, "court": 6, "track": 7, "water": 8}
+    SPORT_LABEL = {"beachvolleyball": "Sand volleyball", "basketball": "Basketball", "tennis": "Tennis", "pickleball": "Pickleball",
+                   "soccer": "Soccer", "softball": "Softball", "baseball": "Baseball", "american_football": "Football", "multi": "Sports field"}
+    area_labels = []
     ground = []
     for e in els:
         t = e.get("tags", {})
@@ -280,6 +284,20 @@ def main():
             # Memorial Circle's centre: OSM maps only the ring walk around the flagpoles (a closed footway, no
             # area tag). The inside is paved in reality, so it is drawn as plaza instead of park grass.
             kind = "plaza"
+        if kind == "pitch" and (t.get("surface") == "sand" or t.get("sport") == "beachvolleyball"):
+            kind = "sand"  # sand volleyball courts are sand, not grass
+        elif kind == "pitch" and t.get("sport") in ("basketball", "tennis", "pickleball") and t.get("surface") not in ("grass", "artificial_turf"):
+            kind = "court"  # hard courts
+        if e["type"] != "node" and t.get("name") and t.get("leisure") in ("park", "pitch", "swimming_pool", "firepit", "sports_centre", "track"):
+            lp = element_polygon(e)
+            if lp is not None and not lp.is_empty and (CORE[0] < lp.centroid.x < CORE[2]) and (CORE[1] < lp.centroid.y < CORE[3]):
+                area_labels.append({"type": "Feature", "properties": {"k": "label", "n": t["name"], "o": 99},
+                                    "geometry": rnd(lp.representative_point())})
+        elif e["type"] != "node" and t.get("leisure") == "pitch" and t.get("sport") in SPORT_LABEL:
+            lp = element_polygon(e)
+            if lp is not None and not lp.is_empty and (CORE[0] < lp.centroid.x < CORE[2]) and (CORE[1] < lp.centroid.y < CORE[3]):
+                area_labels.append({"type": "Feature", "properties": {"k": "label", "n": SPORT_LABEL[t["sport"]], "o": 99, "small": 1},
+                                    "geometry": rnd(lp.representative_point())})
         if not kind:
             continue
         if t.get("highway") == "pedestrian" and t.get("area") != "yes" and e["type"] == "way":
@@ -290,10 +308,10 @@ def main():
         minx, miny, maxx, maxy = poly.bounds
         if maxx < CORE[0] or minx > CORE[2] or maxy < CORE[1] or miny > CORE[3]:
             continue
-        p = {"k": kind, "o": order.get(kind, 2)}
+        p = {"k": kind, "o": 6 if t.get("leisure") == "pitch" and kind in ("sand", "court") else order.get(kind, 2)}
         if t.get("name") and kind in ("park", "pitch", "water", "parking", "plaza", "garden"):
             p["n"] = t["name"]
-        if kind == "pitch" and t.get("sport"):
+        if kind in ("pitch", "sand", "court") and t.get("sport"):
             p["sport"] = t["sport"]
         if kind == "parking":
             p["id"] = osm_key(e)
@@ -302,6 +320,14 @@ def main():
             if t.get("access"):
                 p["access"] = t["access"]
         ground.append({"type": "Feature", "properties": p, "geometry": rnd(poly)})
+    # named spots that are mapped as single points (e.g. the disc golf course)
+    for e in els:
+        t = e.get("tags", {})
+        if e["type"] == "node" and t.get("name") and t.get("leisure") in ("disc_golf_course", "firepit", "park"):
+            if CORE[0] < e["lon"] < CORE[2] and CORE[1] < e["lat"] < CORE[3]:
+                area_labels.append({"type": "Feature", "properties": {"k": "label", "n": t["name"] if t.get("leisure") != "disc_golf_course" else f"Disc golf ({t['name']})", "o": 99},
+                                    "geometry": {"type": "Point", "coordinates": [round(e["lon"], 6), round(e["lat"], 6)]}})
+    ground += area_labels
     ground.sort(key=lambda f: f["properties"]["o"])
     save_json(PUBLIC_DATA / "ground.geojson", {"type": "FeatureCollection", "features": ground}, compact=True)
 

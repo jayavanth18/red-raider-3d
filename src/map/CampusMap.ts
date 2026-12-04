@@ -119,7 +119,7 @@ export class CampusMap {
       paint: {
         'fill-color': ['match', ['get', 'k'],
           'grass', '#cfe2ad', 'park', '#c7df9f', 'garden', '#bfdc94', 'pitch', '#a9d38a', 'track', '#d9967a', 'parking', '#dad7d1',
-          'water', '#94c6e6', 'sand', '#eedfb8', 'wood', '#b5d397', 'scrub', '#cbd9a6', 'farmland', '#e7e2c6', 'plaza', '#ece2cf', 'wetland', '#c3dccb', '#dfe8c9'],
+          'water', '#94c6e6', 'sand', '#eedfb8', 'court', '#b7b2a8', 'wood', '#b5d397', 'scrub', '#cbd9a6', 'farmland', '#e7e2c6', 'plaza', '#ece2cf', 'wetland', '#c3dccb', '#dfe8c9'],
         'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 15, 0.95],
       },
     });
@@ -129,10 +129,14 @@ export class CampusMap {
       filter: ['match', ['get', 'k'], ['grass', 'park', 'garden', 'pitch'], true, false],
       paint: { 'fill-pattern': 'grass-tex', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 16.5, 0.6] },
     });
-    // paving and water that sit inside a park (Memorial Circle's centre, fountain basins) go back on top of the grass texture
+    // paving, water and courts that sit inside a park (Memorial Circle's centre, fountain basins, sand volleyball) go back on top of the grass texture
     m.addLayer({
-      id: 'ground-over', type: 'fill', source: 'ground', minzoom: 15, filter: ['match', ['get', 'k'], ['plaza', 'water'], true, false],
-      paint: { 'fill-color': ['match', ['get', 'k'], 'water', '#94c6e6', '#ece2cf'] },
+      id: 'ground-over', type: 'fill', source: 'ground', minzoom: 15, filter: ['match', ['get', 'k'], ['plaza', 'water', 'sand', 'court'], true, false],
+      paint: { 'fill-color': ['match', ['get', 'k'], 'water', '#94c6e6', 'sand', '#eedfb8', 'court', '#b7b2a8', '#ece2cf'] },
+    });
+    m.addLayer({
+      id: 'court-lines', type: 'line', source: 'ground', minzoom: 16.5, filter: ['match', ['get', 'k'], ['sand', 'court'], true, false],
+      paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 16.5, 0.6, 19, 2], 'line-opacity': 0.9 },
     });
     m.addLayer({
       id: 'parking-outline', type: 'line', source: 'ground', minzoom: 16, filter: ['==', ['get', 'k'], 'parking'],
@@ -256,6 +260,16 @@ export class CampusMap {
         'text-max-width': 9, 'text-padding': 4,
       },
       paint: { 'text-color': '#3f5f9e', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 },
+    });
+    // names of parks, fields, pools and courts (label points made at build time)
+    m.addLayer({
+      id: 'area-labels', type: 'symbol', source: 'ground', minzoom: 15.4,
+      filter: ['all', ['==', ['get', 'k'], 'label'], ['any', ['!', ['has', 'small']], ['>=', ['zoom'], 17.2]]],
+      layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Italic'], 'text-size': ['case', ['has', 'small'], 10.5, 12],
+        'text-max-width': 8, 'text-padding': 3,
+      },
+      paint: { 'text-color': '#3f6b2a', 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.4 },
     });
     m.addLayer({
       id: 'art', type: 'circle', source: 'art', minzoom: 15, layout: { visibility: 'none' },
@@ -441,7 +455,7 @@ export class CampusMap {
   setLayerGroupVisible(group: 'stops' | 'facilities' | 'food' | 'routes' | 'trees' | 'labels' | 'art' | 'parking', on: boolean) {
     const ids = {
       stops: ['stops', 'stop-labels'], facilities: ['facilities', 'facility-labels'], food: ['food', 'food-labels'], routes: ['transit-routes'],
-      trees: ['trees'], labels: ['building-labels', 'housing-labels'], art: ['art', 'art-labels'], parking: ['parking-labels'],
+      trees: ['trees'], labels: ['building-labels', 'housing-labels', 'area-labels'], art: ['art', 'art-labels'], parking: ['parking-labels'],
     }[group];
     if (group === 'trees') {
       // while the live layer is on it draws nicer rounded trees, so the flat extrusions stay hidden

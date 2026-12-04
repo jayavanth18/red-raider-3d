@@ -1,6 +1,21 @@
 {
-  "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), render_height_m (draw height only, for buildings modelled separately), description, website.",
+  "_doc": "Manual, source-backed corrections keyed by OSM id (w=way, r=relation). Every override must give a 'source' (URL or document) and 'verified' date. Supported fields: official_name, official_number, aliases[], category, floors, height_m, height_kind ('measured'|'official'), render_height_m (draw height only, for buildings modelled separately), description, website, about[] (facts shown under 'What's here', each from about_source).",
   "buildings": {
+    "w78290252": {
+      "aliases": ["Robert H. Ewalt Student Recreation Center", "Rec Center", "the Rec", "UREC", "gym"],
+      "website": "https://www.depts.ttu.edu/recreation/facilities/reccenter.php",
+      "about": [
+        "The Robert H. Ewalt Student Recreation Center opened in spring 1980 and has 242,000 square feet of activity space.",
+        "Seven courts for basketball, volleyball and badminton, four racquetball/handball courts and a squash court.",
+        "A 6,530 sq ft free-weight room, a circuit room, and over 85 cardio machines in two areas.",
+        "An elevated 1/8-mile indoor jogging track, studios, a mat room, and locker rooms with showers and saunas.",
+        "The Outdoor Pursuits Center is just outside the north entrance; the outdoor Leisure Pool is next door.",
+        "Hours change with the semester and finals, so check University Recreation's hours page before you go."
+      ],
+      "about_source": "https://www.depts.ttu.edu/recreation/facilities/reccenter.php",
+      "source": "Aliases and facts: TTU University Recreation, Student Rec Center page (checked 2026-12-03)",
+      "verified": "2026-12-03"
+    },
     "r9104954": {
       "official_name": "Galaxy Stadium",
       "aliases": ["Jones AT&T Stadium", "Jones Stadium", "football stadium"],

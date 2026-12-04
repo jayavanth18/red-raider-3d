@@ -1,0 +1,33 @@
+{
+  "_doc": "Hand-checked descriptions for campus places that aren't buildings (parks, pools, fields), keyed by OSM id. Every entry needs 'source' (official page) and 'verified'. Only facts stated on the source page.",
+  "places": {
+    "w403782910": {
+      "name": "Urbanovsky Park",
+      "about": [
+        "A 26-acre green space run by University Recreation. It started out as the outdoor intramural fields when the department was founded in 1975.",
+        "Nine-hole, par-three disc golf course (walk-up play only, it can't be reserved).",
+        "Five sand volleyball courts, six tennis courts and six pickleball courts, all regulation size and lit at night.",
+        "Two outdoor basketball courts: one with a 10-foot rim and one at 8 1/2 feet.",
+        "A jogging track of up to 1.2 miles per lap, outdoor bodyweight fitness stations, two gazebos and an amphitheatre.",
+        "The Homecoming bonfire pit.",
+        "Courts, gazebos, the amphitheatre and field space can be reserved through University Recreation (outdoor bookings need a month's notice)."
+      ],
+      "map_note": "OpenStreetMap only outlines part of the park and doesn't map the tennis or pickleball courts, so the map doesn't draw those.",
+      "website": "https://www.depts.ttu.edu/recreation/spaces/urbanovsky.php",
+      "source": "https://www.depts.ttu.edu/recreation/spaces/urbanovsky.php and https://www.depts.ttu.edu/recreation/facilities/outdoorspaceinfo.php",
+      "verified": "2026-12-03"
+    },
+    "w769211515": {
+      "name": "Leisure Pool",
+      "about": [
+        "Outdoor pool next to the Student Rec Center, open from about April to mid-October, weather permitting.",
+        "Lazy river (opens at 1 pm on weekdays), a dedicated eight-lane lap pool, a 25-person spa and a sun deck.",
+        "From mid-October to April, swimming moves indoors to the Aquatic Center: a 50-metre pool plus a shallow area with a basketball hoop and climbing wall.",
+        "Children under 17 are only allowed during family hours."
+      ],
+      "website": "https://www.depts.ttu.edu/urec/aquatics/facilities.php",
+      "source": "https://www.depts.ttu.edu/urec/aquatics/facilities.php",
+      "verified": "2026-12-03"
+    }
+  }
+}

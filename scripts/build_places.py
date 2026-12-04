@@ -227,7 +227,11 @@ def main():
            ("leisure", "stadium"): "Stadium", ("leisure", "sports_centre"): "Sports centre", ("amenity", "parking"): "Parking",
            ("shop", "supermarket"): "Grocery", ("shop", "convenience"): "Convenience store", ("amenity", "fuel"): None,
            ("amenity", "bicycle_rental"): "Bike/scooter rental", ("amenity", "toilets"): "Restroom", ("amenity", "drinking_water"): None,
-           ("amenity", "fountain"): "Fountain", ("amenity", "studio"): None}
+           ("amenity", "fountain"): "Fountain", ("amenity", "studio"): None,
+           ("leisure", "park"): "Park", ("leisure", "pitch"): "Sports field", ("leisure", "disc_golf_course"): "Disc golf course",
+           ("leisure", "firepit"): "Bonfire pit", ("leisure", "track"): "Running track"}
+    NAMED_ONLY = {"Park", "Sports field", "Running track"}  # unnamed fields and lawns would just be clutter
+    place_info = load_json(CURATED / "places_info.json")["places"]
     FOOD = {"restaurant", "fast_food", "cafe", "food_court", "ice_cream", "bar", "pub"}
     from common import CAMPUS_WAY_ID
     campus_poly = element_polygon(next(e for e in els if e["type"] == "way" and e["id"] == CAMPUS_WAY_ID))
@@ -254,8 +258,20 @@ def main():
             if t.get(k) == v and label and (on_c or k in ("shop",) and False):
                 if k == "amenity" and v == "parking" and not name and not t.get("ref"):
                     break
-                facilities.append({"id": osm_key(e), "name": name or t.get("ref") or label, "kind": label, "lonlat": [round(lon, 6), round(lat, 6)],
-                                   "ref": t.get("ref"), "access": t.get("access")})
+                if label in NAMED_ONLY and not name:
+                    break
+                rec = {"id": osm_key(e), "name": name or t.get("ref") or label, "kind": label, "lonlat": [round(lon, 6), round(lat, 6)],
+                       "ref": t.get("ref"), "access": t.get("access")}
+                info = place_info.get(osm_key(e))
+                if info:
+                    rec.update({"name": info.get("name") or rec["name"], "about": info["about"], "about_source": info["source"],
+                                "website": info.get("website"), "map_note": info.get("map_note")})
+                elif t.get("description") and label == "Disc golf course":
+                    rec["about"] = [t["description"]]
+                    rec["about_source"] = "OpenStreetMap description tag"
+                if t.get("opening_hours"):
+                    rec["opening_hours"] = t["opening_hours"]
+                facilities.append({k2: v2 for k2, v2 in rec.items() if v2 is not None})
                 break
     # off-campus places students use (food, groceries, stores, services) across Lubbock, with walk/bus reachability
     from around import build_around

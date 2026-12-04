@@ -36,7 +36,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177627452",
@@ -75,7 +78,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w777886710",
@@ -114,7 +120,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w777886711",
@@ -153,7 +162,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w777886730",
@@ -192,7 +204,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w777886731",
@@ -231,7 +246,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270826",
@@ -270,7 +288,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270827",
@@ -309,7 +330,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461288434",
@@ -348,7 +372,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461288435",
@@ -387,7 +414,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w581438005",
@@ -426,7 +456,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w671540038",
@@ -465,7 +498,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78057636",
@@ -504,7 +540,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290521",
@@ -543,7 +582,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290537",
@@ -582,7 +624,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290538",
@@ -621,7 +666,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w451964761",
@@ -660,7 +708,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w472210740",
@@ -699,7 +750,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w581438004",
@@ -738,7 +792,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1090598144",
@@ -777,7 +834,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712974",
@@ -816,7 +876,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290253",
@@ -855,7 +918,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177619519",
@@ -894,7 +960,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177621743",
@@ -933,7 +1002,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w178113807",
@@ -972,7 +1044,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464180081",
@@ -1011,7 +1086,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w694636383",
@@ -1050,7 +1128,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78064478",
@@ -1089,7 +1170,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78064479",
@@ -1128,7 +1212,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78064480",
@@ -1167,7 +1254,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337402495",
@@ -1206,7 +1296,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464136799",
@@ -1245,7 +1338,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464136806",
@@ -1284,7 +1380,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464180060",
@@ -1323,7 +1422,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464180061",
@@ -1362,7 +1464,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769002943",
@@ -1401,7 +1506,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w782013056",
@@ -1440,7 +1548,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712944",
@@ -1479,7 +1590,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290251",
@@ -1518,7 +1632,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290252",
@@ -1549,15 +1666,31 @@
     "official_number": "0343",
     "official_number_confidence": "high",
     "address": "3219 Main Street",
-    "website": "https://www.depts.ttu.edu/urec/",
+    "website": "https://www.depts.ttu.edu/recreation/facilities/reccenter.php",
     "wikipedia": null,
     "wikidata": null,
     "operator": null,
     "building_type": "yes",
-    "aliases": [],
+    "aliases": [
+      "Robert H. Ewalt Student Recreation Center",
+      "Rec Center",
+      "the Rec",
+      "UREC",
+      "gym"
+    ],
     "description": null,
-    "override_source": null,
-    "is_part": false
+    "override_source": "Aliases and facts: TTU University Recreation, Student Rec Center page (checked 2026-12-03)",
+    "is_part": false,
+    "about": [
+      "The Robert H. Ewalt Student Recreation Center opened in spring 1980 and has 242,000 square feet of activity space.",
+      "Seven courts for basketball, volleyball and badminton, four racquetball/handball courts and a squash court.",
+      "A 6,530 sq ft free-weight room, a circuit room, and over 85 cardio machines in two areas.",
+      "An elevated 1/8-mile indoor jogging track, studios, a mat room, and locker rooms with showers and saunas.",
+      "The Outdoor Pursuits Center is just outside the north entrance; the outdoor Leisure Pool is next door.",
+      "Hours change with the semester and finals, so check University Recreation's hours page before you go."
+    ],
+    "about_source": "https://www.depts.ttu.edu/recreation/facilities/reccenter.php",
+    "opening_hours": "Mo-Fr 06:00-24:00, Sa 08:00-22:00, Su 12:00-24:00"
   },
   {
     "id": "w78290254",
@@ -1596,7 +1729,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421261",
@@ -1635,7 +1771,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421264",
@@ -1674,7 +1813,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421265",
@@ -1713,7 +1855,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421266",
@@ -1752,7 +1897,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421267",
@@ -1791,7 +1939,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464181955",
@@ -1830,7 +1981,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464248548",
@@ -1869,7 +2023,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w75509110",
@@ -1908,7 +2065,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77606345",
@@ -1947,7 +2107,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w75508850",
@@ -1986,7 +2149,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": "Mo-Sa 06:00-02:00, Su 10:00-02:00; PH off"
   },
   {
     "id": "w77612539",
@@ -2025,7 +2191,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612541",
@@ -2064,7 +2233,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692096",
@@ -2103,7 +2275,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692097",
@@ -2142,7 +2317,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77697909",
@@ -2181,7 +2359,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77697917",
@@ -2220,7 +2401,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77697918",
@@ -2259,7 +2443,10 @@
     "aliases": [],
     "description": null,
     "override_source": "https://www.depts.ttu.edu/swco/ (page title gives the name; OSM's website swco.ttu.edu currently fails with an invalid TLS certificate)",
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": "Mo-Fr 09:00-17:00; PH off"
   },
   {
     "id": "w77698773",
@@ -2298,7 +2485,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698775",
@@ -2337,7 +2527,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698778",
@@ -2376,7 +2569,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698785",
@@ -2415,7 +2611,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698786",
@@ -2454,7 +2653,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698787",
@@ -2493,7 +2695,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77698788",
@@ -2532,7 +2737,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177618618",
@@ -2571,7 +2779,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w270670718",
@@ -2610,7 +2821,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w340313066",
@@ -2649,7 +2863,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w456641208",
@@ -2688,7 +2905,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w531617753",
@@ -2727,7 +2947,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": true
+    "is_part": true,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1116086967",
@@ -2766,7 +2989,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w75509106",
@@ -2805,7 +3031,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w75509107",
@@ -2844,7 +3073,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612529",
@@ -2883,7 +3115,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692089",
@@ -2922,7 +3157,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692091",
@@ -2961,7 +3199,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692092",
@@ -3000,7 +3241,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692094",
@@ -3039,7 +3283,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77692095",
@@ -3078,7 +3325,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77693443",
@@ -3117,7 +3367,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77693444",
@@ -3156,7 +3409,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77693451",
@@ -3195,7 +3451,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77693456",
@@ -3234,7 +3493,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78975976",
@@ -3273,7 +3535,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177619518",
@@ -3312,7 +3577,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w270673385",
@@ -3351,7 +3619,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w335654157",
@@ -3390,7 +3661,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337421268",
@@ -3429,7 +3703,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w340313065",
@@ -3468,7 +3745,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78068010",
@@ -3507,7 +3787,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78079383",
@@ -3546,7 +3829,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78079385",
@@ -3585,7 +3871,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78079416",
@@ -3624,7 +3913,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78960324",
@@ -3663,7 +3955,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177627448",
@@ -3702,7 +3997,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177627451",
@@ -3741,7 +4039,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337426993",
@@ -3780,7 +4081,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337426994",
@@ -3819,7 +4123,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464258475",
@@ -3858,7 +4165,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w694138563",
@@ -3897,7 +4207,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769001061",
@@ -3936,7 +4249,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769001062",
@@ -3975,7 +4291,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769001063",
@@ -4014,7 +4333,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769001064",
@@ -4053,7 +4375,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769001074",
@@ -4092,7 +4417,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769009471",
@@ -4131,7 +4459,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769014225",
@@ -4170,7 +4501,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w774222754",
@@ -4209,7 +4543,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1012597992",
@@ -4248,7 +4585,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1012597993",
@@ -4287,7 +4627,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1012597994",
@@ -4326,7 +4669,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1012597995",
@@ -4365,7 +4711,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1012597996",
@@ -4404,7 +4753,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1365030118",
@@ -4443,7 +4795,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1535217079",
@@ -4482,7 +4837,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712923",
@@ -4521,7 +4879,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712927",
@@ -4560,7 +4921,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712935",
@@ -4599,7 +4963,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712986",
@@ -4638,7 +5005,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77712994",
@@ -4677,7 +5047,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77809690",
@@ -4716,7 +5089,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78055457",
@@ -4755,7 +5131,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78055458",
@@ -4794,7 +5173,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w383931841",
@@ -4833,7 +5215,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w383931842",
@@ -4872,7 +5257,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w383931843",
@@ -4911,7 +5299,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464250209",
@@ -4950,7 +5341,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464250210",
@@ -4989,7 +5383,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464250211",
@@ -5028,7 +5425,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w464250212",
@@ -5067,7 +5467,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w465695624",
@@ -5106,7 +5509,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w465695627",
@@ -5145,7 +5551,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240440",
@@ -5184,7 +5593,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240441",
@@ -5223,7 +5635,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240442",
@@ -5262,7 +5677,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240443",
@@ -5301,7 +5719,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240444",
@@ -5340,7 +5761,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240445",
@@ -5379,7 +5803,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240446",
@@ -5418,7 +5845,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240448",
@@ -5457,7 +5887,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240449",
@@ -5496,7 +5929,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240450",
@@ -5535,7 +5971,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240451",
@@ -5574,7 +6013,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w486240452",
@@ -5613,7 +6055,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620892",
@@ -5652,7 +6097,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620893",
@@ -5691,7 +6139,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620894",
@@ -5730,7 +6181,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620895",
@@ -5769,7 +6223,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620897",
@@ -5808,7 +6265,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620899",
@@ -5847,7 +6307,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620900",
@@ -5886,7 +6349,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620901",
@@ -5925,7 +6391,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620902",
@@ -5964,7 +6433,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620903",
@@ -6003,7 +6475,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620904",
@@ -6042,7 +6517,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620905",
@@ -6081,7 +6559,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620906",
@@ -6120,7 +6601,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620907",
@@ -6159,7 +6643,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620908",
@@ -6198,7 +6685,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620909",
@@ -6237,7 +6727,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w781110500",
@@ -6276,7 +6769,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w406115842",
@@ -6315,7 +6811,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": "Tu-Sa 09:45-17:00; Su 13:00-17:00"
   },
   {
     "id": "w486240447",
@@ -6354,7 +6853,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620896",
@@ -6393,7 +6895,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w562620898",
@@ -6432,7 +6937,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w776359773",
@@ -6471,7 +6979,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78057635",
@@ -6510,7 +7021,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w776359815",
@@ -6549,7 +7063,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w928179929",
@@ -6588,7 +7105,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1071732932",
@@ -6627,7 +7147,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1071732933",
@@ -6666,7 +7189,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78068009",
@@ -6705,7 +7231,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": "Mo-Sa 10:00-17:00; Su 13:00-17:00"
   },
   {
     "id": "w444495210",
@@ -6744,7 +7273,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495211",
@@ -6783,7 +7315,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495212",
@@ -6822,7 +7357,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495213",
@@ -6861,7 +7399,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495214",
@@ -6900,7 +7441,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495215",
@@ -6939,7 +7483,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495219",
@@ -6978,7 +7525,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495220",
@@ -7017,7 +7567,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495221",
@@ -7056,7 +7609,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495226",
@@ -7095,7 +7651,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444495244",
@@ -7134,7 +7693,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498562",
@@ -7173,7 +7735,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498563",
@@ -7212,7 +7777,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498564",
@@ -7251,7 +7819,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498565",
@@ -7290,7 +7861,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498568",
@@ -7329,7 +7903,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498569",
@@ -7368,7 +7945,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498570",
@@ -7407,7 +7987,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444498574",
@@ -7446,7 +8029,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501300",
@@ -7485,7 +8071,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501301",
@@ -7524,7 +8113,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501313",
@@ -7563,7 +8155,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501314",
@@ -7602,7 +8197,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501315",
@@ -7641,7 +8239,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501329",
@@ -7680,7 +8281,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w444501331",
@@ -7719,7 +8323,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305076",
@@ -7758,7 +8365,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305077",
@@ -7797,7 +8407,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305078",
@@ -7836,7 +8449,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305079",
@@ -7875,7 +8491,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305080",
@@ -7914,7 +8533,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w769226265",
@@ -7953,7 +8575,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842470703",
@@ -7992,7 +8617,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842470792",
@@ -8031,7 +8659,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842470967",
@@ -8070,7 +8701,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471008",
@@ -8109,7 +8743,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471010",
@@ -8148,7 +8785,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471081",
@@ -8187,7 +8827,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471133",
@@ -8226,7 +8869,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471143",
@@ -8265,7 +8911,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471193",
@@ -8304,7 +8953,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471197",
@@ -8343,7 +8995,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471204",
@@ -8382,7 +9037,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471265",
@@ -8421,7 +9079,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471341",
@@ -8460,7 +9121,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471496",
@@ -8499,7 +9163,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471629",
@@ -8538,7 +9205,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471681",
@@ -8577,7 +9247,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471708",
@@ -8616,7 +9289,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471744",
@@ -8655,7 +9331,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471798",
@@ -8694,7 +9373,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471806",
@@ -8733,7 +9415,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471858",
@@ -8772,7 +9457,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842471914",
@@ -8811,7 +9499,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472069",
@@ -8850,7 +9541,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472079",
@@ -8889,7 +9583,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472148",
@@ -8928,7 +9625,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472156",
@@ -8967,7 +9667,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472178",
@@ -9006,7 +9709,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w842472180",
@@ -9045,7 +9751,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w977681321",
@@ -9084,7 +9793,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w977731574",
@@ -9123,7 +9835,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612510",
@@ -9162,7 +9877,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612519",
@@ -9201,7 +9919,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612523",
@@ -9240,7 +9961,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612525",
@@ -9279,7 +10003,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612527",
@@ -9318,7 +10045,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77612530",
@@ -9357,7 +10087,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77802364",
@@ -9396,7 +10129,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77802367",
@@ -9435,7 +10171,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78055455",
@@ -9474,7 +10213,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78055459",
@@ -9513,7 +10255,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290525",
@@ -9552,7 +10297,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177618256",
@@ -9591,7 +10339,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177618257",
@@ -9630,7 +10381,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177618619",
@@ -9669,7 +10423,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w337402492",
@@ -9708,7 +10465,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w531384578",
@@ -9747,7 +10507,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w531605594",
@@ -9786,7 +10549,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w531605595",
@@ -9825,7 +10591,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w531605596",
@@ -9864,7 +10633,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1089978293",
@@ -9903,7 +10675,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1089978294",
@@ -9942,7 +10717,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w75509109",
@@ -9981,7 +10759,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77606346",
@@ -10020,7 +10801,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77606347",
@@ -10059,7 +10843,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77688006",
@@ -10098,7 +10885,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77688008",
@@ -10137,7 +10927,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77688027",
@@ -10176,7 +10969,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77689548",
@@ -10215,7 +11011,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177618620",
@@ -10254,7 +11053,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w177621747",
@@ -10293,7 +11095,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w270670719",
@@ -10332,7 +11137,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w405803331",
@@ -10371,7 +11179,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w443113393",
@@ -10410,7 +11221,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w567946419",
@@ -10449,7 +11263,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w580602508",
@@ -10488,7 +11305,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w580602509",
@@ -10527,7 +11347,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w613700657",
@@ -10566,7 +11389,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1071670981",
@@ -10605,7 +11431,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1071670982",
@@ -10644,7 +11473,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1071670983",
@@ -10683,7 +11515,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1088962636",
@@ -10722,7 +11557,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1088962637",
@@ -10761,7 +11599,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1088962638",
@@ -10800,7 +11641,10 @@
     "aliases": [],
     "description": null,
     "override_source": "Spelling fix for OSM 'Mechnical Engineering North'; TTU Main Campus map (2018) labels building 0374 'MECHANICAL ENGINEERING NORTH'",
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290532",
@@ -10839,7 +11683,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w78290533",
@@ -10878,7 +11725,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w693645695",
@@ -10917,7 +11767,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997028",
@@ -10956,7 +11809,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1088962635",
@@ -10995,7 +11851,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w77807810",
@@ -11034,7 +11893,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w406116836",
@@ -11073,7 +11935,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305062",
@@ -11112,7 +11977,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305063",
@@ -11151,7 +12019,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305064",
@@ -11190,7 +12061,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305065",
@@ -11229,7 +12103,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305066",
@@ -11268,7 +12145,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305067",
@@ -11307,7 +12187,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305068",
@@ -11346,7 +12229,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305069",
@@ -11385,7 +12271,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305070",
@@ -11424,7 +12313,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305071",
@@ -11463,7 +12355,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305072",
@@ -11502,7 +12397,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305073",
@@ -11541,7 +12439,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305074",
@@ -11580,7 +12481,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w466305075",
@@ -11619,7 +12523,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997029",
@@ -11658,7 +12565,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997030",
@@ -11697,7 +12607,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997031",
@@ -11736,7 +12649,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997032",
@@ -11775,7 +12691,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997033",
@@ -11814,7 +12733,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997035",
@@ -11853,7 +12775,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997036",
@@ -11892,7 +12817,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997037",
@@ -11931,7 +12859,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997038",
@@ -11970,7 +12901,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997039",
@@ -12009,7 +12943,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997040",
@@ -12048,7 +12985,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w781110493",
@@ -12087,7 +13027,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w781110494",
@@ -12126,7 +13069,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w781110496",
@@ -12165,7 +13111,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w977681320",
@@ -12204,7 +13153,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w749997034",
@@ -12243,7 +13195,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270824",
@@ -12282,7 +13237,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w977673802",
@@ -12321,7 +13279,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270825",
@@ -12360,7 +13321,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270833",
@@ -12399,7 +13363,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270832",
@@ -12438,7 +13405,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270821",
@@ -12477,7 +13447,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270823",
@@ -12516,7 +13489,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w461270822",
@@ -12555,7 +13531,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294234",
@@ -12594,7 +13573,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294237",
@@ -12633,7 +13615,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294238",
@@ -12672,7 +13657,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294239",
@@ -12711,7 +13699,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294241",
@@ -12750,7 +13741,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294243",
@@ -12789,7 +13783,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294245",
@@ -12828,7 +13825,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294246",
@@ -12867,7 +13867,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294248",
@@ -12906,7 +13909,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294249",
@@ -12945,7 +13951,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678294250",
@@ -12984,7 +13993,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307882",
@@ -13023,7 +14035,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307888",
@@ -13062,7 +14077,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307893",
@@ -13101,7 +14119,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307899",
@@ -13140,7 +14161,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341109",
@@ -13179,7 +14203,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341110",
@@ -13218,7 +14245,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341111",
@@ -13257,7 +14287,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341112",
@@ -13296,7 +14329,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341113",
@@ -13335,7 +14371,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341116",
@@ -13374,7 +14413,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341117",
@@ -13413,7 +14455,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341118",
@@ -13452,7 +14497,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341119",
@@ -13491,7 +14539,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341120",
@@ -13530,7 +14581,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678341121",
@@ -13569,7 +14623,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784291",
@@ -13608,7 +14665,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784292",
@@ -13647,7 +14707,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784293",
@@ -13686,7 +14749,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784294",
@@ -13725,7 +14791,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784295",
@@ -13764,7 +14833,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784296",
@@ -13803,7 +14875,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784297",
@@ -13842,7 +14917,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784298",
@@ -13881,7 +14959,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784299",
@@ -13920,7 +15001,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784300",
@@ -13959,7 +15043,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784301",
@@ -13998,7 +15085,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784302",
@@ -14037,7 +15127,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784307",
@@ -14076,7 +15169,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784308",
@@ -14115,7 +15211,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784310",
@@ -14154,7 +15253,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784311",
@@ -14193,7 +15295,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784312",
@@ -14232,7 +15337,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678784313",
@@ -14271,7 +15379,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485093",
@@ -14310,7 +15421,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485094",
@@ -14349,7 +15463,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485095",
@@ -14388,7 +15505,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485096",
@@ -14427,7 +15547,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485098",
@@ -14466,7 +15589,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485099",
@@ -14505,7 +15631,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936430",
@@ -14544,7 +15673,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936440",
@@ -14583,7 +15715,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936441",
@@ -14622,7 +15757,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936444",
@@ -14661,7 +15799,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936445",
@@ -14700,7 +15841,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936446",
@@ -14739,7 +15883,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936447",
@@ -14778,7 +15925,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527889",
@@ -14817,7 +15967,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527890",
@@ -14856,7 +16009,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527912",
@@ -14895,7 +16051,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527913",
@@ -14934,7 +16093,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527914",
@@ -14973,7 +16135,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527918",
@@ -15012,7 +16177,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527922",
@@ -15051,7 +16219,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527927",
@@ -15090,7 +16261,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w958527932",
@@ -15129,7 +16303,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726730",
@@ -15168,7 +16345,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726731",
@@ -15207,7 +16387,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726732",
@@ -15246,7 +16429,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726733",
@@ -15285,7 +16471,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726734",
@@ -15324,7 +16513,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726735",
@@ -15363,7 +16555,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726736",
@@ -15402,7 +16597,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1092726737",
@@ -15441,7 +16639,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485091",
@@ -15480,7 +16681,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485092",
@@ -15519,7 +16723,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485097",
@@ -15558,7 +16765,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603862",
@@ -15597,7 +16807,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603863",
@@ -15636,7 +16849,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603864",
@@ -15675,7 +16891,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603865",
@@ -15714,7 +16933,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603866",
@@ -15753,7 +16975,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603867",
@@ -15792,7 +17017,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603868",
@@ -15831,7 +17059,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815603869",
@@ -15870,7 +17101,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w1089576265",
@@ -15909,7 +17143,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307838",
@@ -15948,7 +17185,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307839",
@@ -15987,7 +17227,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485081",
@@ -16026,7 +17269,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485085",
@@ -16065,7 +17311,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485086",
@@ -16104,7 +17353,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485087",
@@ -16143,7 +17395,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485088",
@@ -16182,7 +17437,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307836",
@@ -16221,7 +17479,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307837",
@@ -16260,7 +17521,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307840",
@@ -16299,7 +17563,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307842",
@@ -16338,7 +17605,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307845",
@@ -16377,7 +17647,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307848",
@@ -16416,7 +17689,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307855",
@@ -16455,7 +17731,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307859",
@@ -16494,7 +17773,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307862",
@@ -16533,7 +17815,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307864",
@@ -16572,7 +17857,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307868",
@@ -16611,7 +17899,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307874",
@@ -16650,7 +17941,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307880",
@@ -16689,7 +17983,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w678307905",
@@ -16728,7 +18025,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485080",
@@ -16767,7 +18067,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485082",
@@ -16806,7 +18109,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w936517218",
@@ -16845,7 +18151,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w936517219",
@@ -16884,7 +18193,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936427",
@@ -16923,7 +18235,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936428",
@@ -16962,7 +18277,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936429",
@@ -17001,7 +18319,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936431",
@@ -17040,7 +18361,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936432",
@@ -17079,7 +18403,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936433",
@@ -17118,7 +18445,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936434",
@@ -17157,7 +18487,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936435",
@@ -17196,7 +18529,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936436",
@@ -17235,7 +18571,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936437",
@@ -17274,7 +18613,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936438",
@@ -17313,7 +18655,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936439",
@@ -17352,7 +18697,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936442",
@@ -17391,7 +18739,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w947936443",
@@ -17430,7 +18781,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485083",
@@ -17469,7 +18823,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485084",
@@ -17508,7 +18865,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485089",
@@ -17547,7 +18907,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "w815485090",
@@ -17586,7 +18949,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r3618990",
@@ -17625,7 +18991,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r4771131",
@@ -17664,7 +19033,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r9403464",
@@ -17703,7 +19075,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r9403465",
@@ -17742,7 +19117,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r10012648",
@@ -17781,7 +19159,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r4771132",
@@ -17820,7 +19201,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r6595533",
@@ -17859,7 +19243,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r6595585",
@@ -17898,7 +19285,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r9104954",
@@ -17941,7 +19331,10 @@
     ],
     "description": "Football stadium (capacity 60,454 per OpenStreetMap). The seating bowl is drawn as stepped tiers; the tier heights are illustrative, not measured.",
     "override_source": "Name/capacity: OpenStreetMap w664397012 (leisure=stadium, wikidata Q3183551); 'JONES STADIUM' label on the TTU Main Campus map (2018)",
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r6069582",
@@ -17980,7 +19373,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r6595985",
@@ -18019,7 +19415,10 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   },
   {
     "id": "r6595986",
@@ -18058,6 +19457,9 @@
     "aliases": [],
     "description": null,
     "override_source": null,
-    "is_part": false
+    "is_part": false,
+    "about": null,
+    "about_source": null,
+    "opening_hours": null
   }
 ]
