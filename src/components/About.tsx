@@ -6,8 +6,9 @@ import { Ext, Section } from './ui';
 export function AboutTab({ d }: { d: AppData }) {
   const q = useMemo(() => {
     const campus = Object.values(d.buildings).filter((b) => b.on_campus && !b.is_part);
-    const measured = campus.filter((b) => b.height_source === 'osm_height' || b.height_source === 'floors' || b.height_source === 'verified').length;
-    return { campus: campus.length, measured, numbered: campus.filter((b) => b.official_number).length, located: d.housing.properties.filter((h) => h.lonlat).length };
+    const lidar = campus.filter((b) => b.height_source === 'lidar').length;
+    const estimated = campus.filter((b) => b.height_source !== 'lidar' && b.height_source !== 'modelled').length;
+    return { campus: campus.length, lidar, estimated, numbered: campus.filter((b) => b.official_number).length, located: d.housing.properties.filter((h) => h.lonlat).length };
   }, [d]);
   const m = d.transit?.d.meta;
   return (
@@ -24,13 +25,14 @@ export function AboutTab({ d }: { d: AppData }) {
 
       <Section title="What's accurate and what isn't">
         <p>
-          The building outlines are real ({q.campus} on campus, from OpenStreetMap). Heights mostly aren't: only {q.measured} buildings
-          have a mapped height or floor count, and the rest are educated guesses based on the type and size of the building.
-          Each building's info panel tells you which one it is.
+          The building outlines are real ({q.campus} on campus, from OpenStreetMap). So are most of the heights: {q.lidar} campus
+          buildings are measured from a 2018 USGS airborne laser scan (LiDAR) of Lubbock, and where a building has a tower or a
+          raised section, that part is drawn at its own measured height. Buildings finished after 2018 weren't in the scan,
+          so those {q.estimated} still use an estimate from their type and size (or a floor count, where one is mapped). Each building's info panel tells you which one it is.
         </p>
         <p>
-          Building numbers come from TTU's 2018 campus map ({q.numbered} matched). Roofs are flat and the ground is flat because
-          there's no good data for roofs, and campus only rises about 10 to 15 metres end to end anyway.
+          Building numbers come from TTU's 2018 campus map ({q.numbered} matched). Roofs are drawn flat, sloped ones included,
+          and the ground is flat because campus only rises about 10 to 15 metres end to end.
         </p>
         <p>
           The {d.dining.outlets.length} dining spots are the ones on TTU's dining page, pinned to the building TTU says they're in.

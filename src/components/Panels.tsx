@@ -76,7 +76,7 @@ export function BuildingPanel({ d, sel, onSelect, onBack, onDirections }: P) {
   const outlets = (d.dining.by_building[b.id] ?? []).map((id) => d.dining.outlets.find((o) => o.id === id)!).filter(Boolean);
   const housing = b.housing_id ? d.housing.properties.find((h) => h.id === b.housing_id) : null;
   const cat = CATEGORY_STYLE[b.category];
-  const hsLabel = { verified: 'verified height', osm_height: 'OSM height tag', floors: 'estimated from floor count', placeholder: 'placeholder estimate', modelled: 'drawn as a separate model' }[b.height_source];
+  const hsLabel = { verified: 'verified height', lidar: 'measured, USGS LiDAR 2018', osm_height: 'OSM height tag', floors: 'estimated from floor count', placeholder: 'placeholder estimate', modelled: 'drawn as a separate model' }[b.height_source];
   return (
     <div className="panel-body">
       <Back onClick={onBack} />

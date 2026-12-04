@@ -114,7 +114,7 @@ def main():
     bgeo = load_json(PUBLIC_DATA / "buildings.geojson")["features"]
     hours = parse_hours(RAW / "dining" / "dining_hours.html")
 
-    named = [f for f in bgeo if f["properties"]["c"] != "context"]
+    named = [f for f in bgeo if f["properties"]["c"] != "context" and not f["properties"].get("sec")]  # sec = LiDAR roof section of a building
     polys = [shape(f["geometry"]) for f in named]
     tree = STRtree(polys)
     binfo = {b["id"]: b for b in bidx}

@@ -15,7 +15,8 @@ export interface BuildingInfo {
   bbox: [number, number, number, number];
   area_m2: number;
   height_m: number;
-  height_source: 'verified' | 'osm_height' | 'floors' | 'placeholder' | 'modelled';
+  height_source: 'verified' | 'lidar' | 'osm_height' | 'floors' | 'placeholder' | 'modelled';
+  height_top_m?: number;
   height_note: string;
   levels?: number;
   levels_source?: string;

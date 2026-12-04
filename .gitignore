@@ -22,3 +22,5 @@ data/raw/dining/*.html
 data/raw/dining/locations/
 data/raw/housing/*.html
 data/raw/transport/
+# USGS LiDAR tiles (re-download with scripts/fetch_lidar.py)
+data/raw/lidar/

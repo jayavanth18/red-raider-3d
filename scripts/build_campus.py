@@ -120,6 +120,8 @@ def main():
     overrides = load_json(CURATED / "building_overrides.json").get("buildings", {})
     housing = load_json(CURATED / "housing.json")["properties"]
     official = load_json(PROCESSED / "official_numbers.json")["by_osm_id"]
+    lidar_file = PROCESSED / "lidar_heights.json"  # from scripts/fetch_lidar.py (needs network); optional
+    lidar = load_json(lidar_file)["buildings"] if lidar_file.exists() else {}
     els = load_osm_elements()
     by_key = {osm_key(e): e for e in els}
 
@@ -169,6 +171,14 @@ def main():
         osm_h = parse_num(t.get("height"))
         if ov.get("height_m"):
             h, hs, hnote = float(ov["height_m"]), "verified", f"{ov.get('height_kind', 'official')} height from {ov.get('source')}"
+        elif key in lidar:
+            lm = lidar[key]
+            if lm.get("zones"):
+                h, hs = lm["base_m"], "lidar"
+                hnote = (f"Measured from the USGS 2018 airborne LiDAR survey: the roof has {len(lm['zones']) + 1} sections, "
+                         f"from {lm['base_m']:g} m to {max(z['h'] for z in lm['zones']):g} m above the ground (median of each section); highest points about {lm['top_m']:g} m")
+            else:
+                h, hs, hnote = lm["roof_m"], "lidar", f"Measured: median roof height above the surrounding ground in the USGS 2018 airborne LiDAR survey ({lm['n']:,} roof returns); highest points about {lm['top_m']:g} m"
         elif osm_h:
             h, hs, hnote = osm_h, "osm_height", "OSM height tag (mapper-reported, not independently verified)"
         elif levels:
@@ -208,6 +218,14 @@ def main():
         # Context (non-campus, non-housing) buildings are background only: ~1 m precision keeps the file small.
         geom = rnd(poly.simplify(0.000004, preserve_topology=True), 5) if cat == "context" else rnd(poly)
         feats.append({"type": "Feature", "properties": props, "geometry": geom})
+        if hs == "lidar" and lidar[key].get("zones"):
+            # raised roof sections (towers, gyms, penthouses) measured by LiDAR, drawn on top of the main block;
+            # they share the building's id so clicking or highlighting one selects the whole building
+            for z in lidar[key]["zones"]:
+                zp = {"id": key, "c": cat, "h": z["h"], "b": h, "part": 1, "sec": 1}
+                if props.get("rc"):
+                    zp["rc"] = props["rc"]
+                feats.append({"type": "Feature", "properties": zp, "geometry": {"type": "Polygon", "coordinates": z["coords"]}})
         stats[cat] += 1
 
         if cat != "context":
@@ -217,7 +235,9 @@ def main():
                 "id": key, "name": name, "osm_name": t.get("name"), "category": cat, "on_campus": on_campus,
                 "housing_id": hid, "center": [round(c.x, 6), round(c.y, 6)],
                 "bbox": [round(v, 6) for v in poly.bounds], "area_m2": round(area),
-                "height_m": h, "height_source": hs, "height_note": hnote,
+                "height_m": max([h] + [z["h"] for z in lidar[key].get("zones", [])]) if hs == "lidar" else h,
+                "height_source": hs, "height_note": hnote,
+                "height_top_m": lidar[key]["top_m"] if hs == "lidar" else None,
                 "levels": levels, "levels_source": ("curated" if ov.get("floors") else "osm") if levels else None,
                 "roof_shape": t.get("roof:shape"), "roof_colour": t.get("roof:colour"),
                 "official_number": no, "official_number_confidence": no_conf,
