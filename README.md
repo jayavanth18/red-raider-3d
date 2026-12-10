@@ -113,4 +113,4 @@ after the next data refresh.
 ---
 
 Not affiliated with Texas Tech University, Citibus or any other organization. Names and trademarks belong to their
-owners. The horse-and-rider drawing on the loading screen was made for this project; it isn't an official logo.
+owners. The horse-and-rider logo was drawn for this project; it isn't an official Texas Tech mark.

@@ -10,7 +10,7 @@ import { DirectionsTab, type DirState } from './components/Directions';
 import { AboutTab } from './components/About';
 import { AroundTab } from './components/Nearby';
 import { TodayTab } from './components/Today';
-import { Splash } from './components/Splash';
+import { RiderArt, Splash } from './components/Splash';
 import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
 import { Icon, type IconName } from './components/icons';
@@ -304,7 +304,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand-row">
           <div className="brand" onClick={() => { setStack([]); setTab('explore'); mapRef.current?.resetView(); }} role="button" tabIndex={0} aria-label="Reset view">
-            <span className="logo" aria-hidden>RR</span><span><b>Red Raider 3D</b><small>Texas Tech · Lubbock, TX</small></span>
+            <span className="logo" aria-hidden><RiderArt size={38} ink="#fff" still /></span><span><b>Texas Tech</b><small>Lubbock, TX</small></span>
           </div>
           <button className={`about-btn ${tab === 'about' && !sel ? 'on' : ''}`} onClick={() => openTab('about')} aria-label="About this map" title="About this map"><Icon name="info" /></button>
         </div>
@@ -323,9 +323,9 @@ export default function App() {
         <div className="panel-scroll" ref={scrollRef}>{body}</div>
       </aside>
       <div className="map-buttons">
-        <button onClick={() => setUiHidden(true)} title="Hide the menus and just explore the map" aria-label="Hide menus">⤢</button>
+        <button onClick={() => setUiHidden(true)} title="Hide the menus and just explore the map" aria-label="Hide menus"><Icon name="expand" size={18} /></button>
         <button onClick={toggle3D} aria-pressed={is3D} title="Switch between 3D and 2D">{is3D ? '2D' : '3D'}</button>
-        <button onClick={() => mapRef.current?.resetView()} title="Back to the whole campus" aria-label="Reset view">⌂</button>
+        <button className="home-ride" onClick={() => mapRef.current?.resetView()} title="Ride back to the whole campus" aria-label="Reset view"><RiderArt size={26} ink="currentColor" still /></button>
       </div>
       {uiHidden && (
         <div className="free-roam">

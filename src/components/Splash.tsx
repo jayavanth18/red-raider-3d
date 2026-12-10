@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
  * Loading screen: an original horse-and-rider silhouette (drawn for this project, not a Texas Tech logo or mascot artwork).
  * It gallops in place until the 3D campus has rendered, then fades out.
  */
-export function RiderArt({ size = 180 }: { size?: number }) {
-  const ink = '#17130f';
+export function RiderArt({ size = 180, ink = '#17130f', cape = 'var(--scarlet, #cc0000)', still = false }: {
+  size?: number; ink?: string; cape?: string; still?: boolean;
+}) {
+  // the still version (header, buttons) drops the ground shadow and crops tight around the horse
   return (
-    <svg className="rider-art" width={size} height={size * 0.72} viewBox="0 0 220 160" aria-hidden>
+    <svg className={`rider-art ${still ? 'still' : ''}`} width={size} height={size * (still ? 0.7 : 0.72)}
+      viewBox={still ? '14 12 172 120' : '0 0 220 160'} aria-hidden focusable="false">
       <g className="rider-bob">
         {/* tail */}
         <path d="M60 76 C46 68 30 72 18 90 C32 84 42 86 56 88 Z" fill={ink} />
@@ -32,7 +35,7 @@ export function RiderArt({ size = 180 }: { size?: number }) {
         <path d="M145 37 C149 30 158 28 163 32 L180 50 C183 55 178 59 172 57 L155 49 Z" fill={ink} />
         <path d="M150 33 L153 22 L157 32 Z" fill={ink} />
         {/* cape */}
-        <path className="cape" d="M117 38 C96 28 70 28 46 40 C60 44 64 50 58 60 C76 54 92 58 106 62 Z" fill="var(--scarlet, #cc0000)" />
+        <path className="cape" d="M117 38 C96 28 70 28 46 40 C60 44 64 50 58 60 C76 54 92 58 106 62 Z" fill={cape} />
         {/* rider */}
         <g fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
           <line x1="103" y1="64" x2="117" y2="40" strokeWidth="14" />
@@ -43,7 +46,7 @@ export function RiderArt({ size = 180 }: { size?: number }) {
         <ellipse cx="121" cy="24.5" rx="12.5" ry="2.6" fill={ink} />
         <rect x="115" y="15" width="12" height="9" rx="2" fill={ink} />
       </g>
-      <ellipse className="rider-shadow" cx="104" cy="146" rx="70" ry="5" fill={ink} opacity=".12" />
+      {!still && <ellipse className="rider-shadow" cx="104" cy="146" rx="70" ry="5" fill={ink} opacity=".12" />}
     </svg>
   );
 }
@@ -56,8 +59,16 @@ export function Splash({ done }: { done: boolean }) {
   return (
     <div className={`splash ${gone ? 'gone' : ''}`} role="status" aria-hidden={gone}>
       <RiderArt />
-      <b>Red Raider 3D</b>
-      <span>Saddling up the 3D campus…</span>
+      <span className="splash-msg">Saddling up the 3D campus…</span>
+      <div className="splash-mark">
+        <Wordmark />
+        <small>Texas Tech · Lubbock, TX</small>
+      </div>
     </div>
   );
+}
+
+/** "RED RAIDER 3D" set in black with a scarlet 3D, used on the loading screen. */
+export function Wordmark() {
+  return <span className="wordmark">RED RAIDER<em>3D</em></span>;
 }
