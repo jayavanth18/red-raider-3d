@@ -146,7 +146,7 @@ function buildOption(d: AppData, j: Journey, from: LngLat, to: LngLat, A: Return
 /** Latest scheduled bus trip that still arrives `margin` seconds before `arriveBy`. Searches a few departure windows. */
 export function busLeaveBy(d: AppData, from: LngLat, to: LngLat, ymd: string, arriveBy: number, margin = 180): { best: TransitOption | null; note?: string } {
   let best: TransitOption | null = null;
-  for (const back of [90, 65, 45, 30]) {
+  for (const back of [150, 120, 90, 65, 45, 30]) { // long trips with transfers can take well over an hour
     const p = planTransit(d, from, to, ymd, arriveBy - back * 60);
     if (p.note) return { best: null, note: p.note };
     for (const o of p.options) {

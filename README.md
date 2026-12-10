@@ -1,209 +1,116 @@
 # Red Raider 3D
 
-A fun side project: a 3D map of the Texas Tech campus that also plans your day. Add your classes and it tells you when
-to leave, how long the walk between buildings is, and what's open to eat in your breaks. It also covers the dining
-spots, the apartments around campus, Citibus, and the stores and errands you need in Lubbock.
+A fun, static 3D map of the Texas Tech campus in Lubbock. Look around campus, tap any building to see what's inside,
+find food on and off campus, and get walking or Citibus directions. No login, nothing to install.
 
-**Live site: https://red-raider-3d.pages.dev**
+**Try it: https://red-raider-3d.pages.dev**
 
-![Memorial Circle with the menus hidden](docs/free-roam.jpg)
+![The Texas Tech campus in 3D, with the stadium, Memorial Circle and the Student Union](docs/campus.jpg)
 
-> **Not official.** This is a personal, just-for-fun project by a student. It is not affiliated with, endorsed by or
-> connected to Texas Tech University, Citibus, or any other company or organisation mentioned here. Names and
-> trademarks belong to their owners. Double-check anything important (hours, schedules, parking rules) with the
-> official sources.
-
-It was vibe coded with [Claude](https://claude.ai) (Anthropic's AI) through Claude Code. I described what I wanted,
-Claude wrote most of the code and the data scripts, and I tested it, pushed back, and decided what stayed.
+I vibe coded it with [Claude](https://claude.ai). I described what I wanted, Claude wrote the code, and I tested
+it, pushed back and decided what stayed.
 
 ## Why I built it
 
-When I started at Tech, finding my way around was harder than it should have been. The PDF campus map tells you
-roughly where a building is, but not what it looks like when you're standing in front of it. Apple Maps and Google
-Maps got me confused more than once, and neither tells you which dining spot is in which hall. Google Maps does have
-the Citibus times, but I still kept flipping between it, TTU's dining page and the campus map just to plan one trip
-from the apartments.
-
-So I wanted one place that looks like the actual campus, with the useful stuff attached to the buildings. Then I
-realised a map is something you open once and forget, so it grew a Today tab: put your classes in once and it's
-useful every morning.
-
-It also had to cost nothing to run, so it can stay up after I graduate. It's a static site with no server, no
-accounts and no tracking.
+I wanted a fun way to explore and find my way around campus. As an international student and someone new to Tech,
+getting around in real life felt more complicated than it should: which building is which, where to eat between
+classes, which bus goes where. So I built the map I wished I'd had in my first week.
 
 ## How to use it
 
-![The Today tab: next class, leave-by time, and the day's route on the map](docs/today.jpg)
+Search at the top finds buildings, food, stores and bus stops, and it knows the nicknames ("SUB", "the Rec", "HEB").
+The ⓘ button opens the About page. The ⤢ button on the map hides the menus so you can just look around, with a slow
+spin if you like.
 
-There are six tabs, plus search at the top and an ⓘ button for the About page.
+**Explore.** The 3D campus. Drag to move, right-drag or two fingers to tilt, and tap a building for what's inside,
+its building number and the nearest bus stops. There are quick links for first-week places, housing and parking.
 
-**Today.** Press *Add class*, type a name like `MATH 1451`, pick the building, the days and the times. Then set where
-you start your day (your apartment, hall or a bus stop). After that the tab shows:
+**Food.** The 27 on-campus dining spots with their hours, plus about 270 restaurants and coffee shops off campus. You
+can filter by what you feel like eating or by how you'd get there.
 
-- what's next and how long until it starts
-- when to leave home, on foot or by Citibus (it picks the latest bus that still gets you there in time)
-- the walk between each pair of classes, with a warning when the break is shorter than the walk
-- dining spots that are open and close by when you have a long break
-- the whole day's route drawn on the 3D map
+**Around.** Errands off campus: groceries, shopping, pharmacies, banks, things to do and apartments, each with the
+walk time and the buses that go there.
 
-Your schedule is saved in your browser only. *Share schedule* makes a link with your classes so a friend can load
-them; your start point is never put in the link.
+**Bus.** All 16 Citibus routes, departure times for any stop and day, and Raider Ride info.
 
-**Explore.** The 3D campus. Drag to move, right-drag or two fingers to tilt and rotate, tap any building for what's
-inside, its building number, measured height and nearest bus stops. This tab also has quick links for first-week
-places, building-type highlights, map layers, student housing and parking.
+**Route.** Walking or bus directions between any two places, transfers included.
 
-**Food.** *On campus* lists the 27 dining spots from TTU's dining page, with hours and whether they're open now.
-*Off campus* lists about 270 restaurants, fast food places and coffee shops. Narrow it down by taste (burgers,
-Mexican, coffee and so on), or by how you'd get there: walking distance, or a Citibus route with no transfer.
-
-**Around.** Errands off campus, sorted into cards: groceries (Walmart, H-E-B, United and others), shopping,
-pharmacies and urgent care, banks and post offices, things to do, and apartments. Every place shows the walk time
-from the Student Union and which buses go there directly.
-
-**Bus.** All 16 Citibus routes, a departure board for any stop on any date, and Raider Ride info.
-
-**Route.** Directions between any two places, walking or bus plus walking, with transfers. You can start it from any
-building ("Directions here") or from a class on the Today tab, which fills in that class's day and time.
-
-Search knows the common nicknames, so "SUB", "the Rec", "HEB" and "Sam's Club" find what you'd expect.
-
-The ⤢ button on the map hides all the menus so you can just look around. It has a slow spin mode too.
+**My day (optional).** Add the times you need to be on campus, like a class, a lab, a work shift or the gym, and where
+you're coming from. It tells you when to be on campus, how much free time you have between blocks, which bus to board
+on the way in and which one to catch home. It's saved only in your browser.
 
 | | |
 |---|---|
-| ![Student Union selected with its dining list](docs/building-dining.jpg) | ![Bus and walking directions](docs/bus-directions.jpg) |
-| ![Around Lubbock: grocery, shopping, health and bank categories](docs/around.jpg) | ![The Rec Center, the Leisure Pool and Urbanovsky Park with its sand volleyball courts](docs/rec-urbanovsky.jpg) |
-| ![The football stadium](docs/stadium.jpg) | <img src="docs/mobile-housing.jpg" alt="Heritage Apartments on a phone" width="260"> |
+| ![Exploring the campus, with first-week places in the panel](docs/explore.jpg) | ![Galaxy Stadium selected, with its nearest bus stops](docs/stadium.jpg) |
+| ![Bus directions from Heritage Apartments to the Student Union](docs/bus-directions.jpg) | ![My day: be on campus by, free time, and the bus in](docs/myday.jpg) |
+| ![Around Lubbock: groceries, shopping, health and banks](docs/around.jpg) | ![The Rec Center and Urbanovsky Park with the menus hidden](docs/rec-urbanovsky.jpg) |
+| <img src="docs/mobile-loading.jpg" alt="The loading screen on a phone" width="240"> | <img src="docs/mobile-explore.jpg" alt="Explore on a phone" width="240"> |
 
 ## What's in it
 
-- **Every campus building in 3D**, from its real footprint, at the height a 2018 USGS laser scan measured. Towers
-  and raised sections get their own height, so the Media & Communication tower and the Chitwood/Weymouth and Coleman
-  towers stand up the way they do in real life.
-- **Dining** pinned to the right building, with weekly hours, holiday closures and what TTU says each place serves.
-- **The Rec and Urbanovsky Park**: what's inside the Rec, the sand volleyball and basketball courts (drawn with nets
-  and hoops), disc golf, the bonfire pit and the Leisure Pool's season, from University Recreation's pages.
-- **Housing**: 33 apartment complexes around campus, with their distance from campus and nearest stops.
-- **Parking**: garages and numbered lots. Permit rules aren't in any open dataset, so it links to TTU Transportation &
-  Parking Services for those.
-- **Buses** that follow the calendar: holidays are applied, and when a semester's schedule ends the app says so
-  instead of showing old times.
-- **Walking directions** on real sidewalks and paths, including the footbridges over Marsha Sharp Freeway. When a
-  place sits away from any mapped path (some stores and restaurants off campus), the short walk to or from the bus
-  stop is an estimate: straight-line distance plus 30%, drawn as a straight line.
-- **Decoration**: cars on the real streets, people on the paths, Memorial Circle with its flags, the seal at the
-  Broadway entrance, the Will Rogers & Soapsuds and Masked Rider statues, and the stadium. The traffic is random, not
-  live, and the statues are simple models.
-
-## Accuracy
-
-I tried hard not to make anything up. Every building's info panel says whether its height was measured or estimated.
-Dining spots are only the ones on TTU's own list, and floors only appear when TTU publishes them. Bus times are the
-published Citibus schedule, not live tracking. Off-campus places come from OpenStreetMap, so a brand-new or
-recently closed place may be missing or still listed. The full breakdown is in
-[data/reports/data_quality.md](data/reports/data_quality.md).
+- Every campus building in 3D, from its real outline and at its measured height
+- Dining pinned to the right building, with hours and holiday closures
+- The Rec and Urbanovsky Park, with the courts, fields and the Leisure Pool
+- 33 apartment complexes around campus, plus garages and parking lots
+- Citibus schedules that follow the calendar, and walking directions on real paths and footbridges
+- Some fun extras: cars and people moving around, Memorial Circle's flags, the statues and the stadium
 
 ## How it's built
 
-- [MapLibre GL JS](https://maplibre.org/) draws the map and the clickable 3D buildings.
-- [Three.js](https://threejs.org/) draws what MapLibre can't: sloped footbridges, trees, statues, the stadium details,
-  court nets, and the moving cars and people. It loads after the campus appears, so it never slows the map down.
+The goal was a site that costs nothing to run, needs no server and loads fast, so it can stay up for free and nobody
+has to sign in.
+
+- [MapLibre GL JS](https://maplibre.org/) draws the map and the 3D buildings. It's free and open source and needs no
+  API key.
+- [Three.js](https://threejs.org/) adds the extras MapLibre can't draw, like trees, footbridges, statues and the
+  moving cars.
 - React, TypeScript and Vite for the interface.
-- The background map is [OpenFreeMap](https://openfreemap.org/), which is free and needs no key.
-- Python scripts do the heavy data work ahead of time; the browser only loads the results.
-- Walking routes use Dijkstra's algorithm and bus trips use RAPTOR, both running in your browser.
-- Hosted on Cloudflare Pages' free plan.
+- Python scripts prepare all the data ahead of time, so the browser only loads finished files.
+- Walking and bus directions are worked out in your browser. Nothing is sent to a server.
+- Hosted on Cloudflare Pages' free plan, with the free [OpenFreeMap](https://openfreemap.org/) background map.
 
-### A few decisions along the way
-
-**MapLibre first, Three.js for extras.** A map library already handles coordinates, labels, clicking buildings, 2D
-mode and phone gestures. Rebuilding that in Three.js would have taken longer than everything else, so Three.js only
-draws the things MapLibre can't.
-
-**OpenStreetMap as the base.** I compared it with a Campus Crusher export (which turned out to be OSM underneath), TTU's
-campus map PDF and a 3D-print model with no coordinates. The PDF was useful for one thing: building numbers, matched
-to footprints by position. The comparisons are in `data/reports/`.
-
-**Heights from a laser scan.** OSM only has heights for 16 of the 238 campus buildings. Microsoft's machine-learning
-heights put the 12-storey towers at 8 to 19 metres, so I left them out. The USGS 2018 LiDAR survey is public domain;
-`scripts/fetch_lidar.py` downloads only the tiles over campus and measures each roof against the ground around it.
-Checked against buildings with known floor counts, it comes out right (three-storey apartments at 10 to 12 m, the
-12-storey towers at 36 m). Buildings finished after 2018, like the Womble Basketball Center (broke ground in 2019),
-show bare ground in the scan and keep an estimate.
-
-**Your schedule stays with you.** The Today tab uses the browser's local storage. There's no account, so there's
-nothing to leak.
-
-## Running it yourself
-
-You need Node.js 20 or newer. The processed data is already in the repo, so you don't need Python just to run it.
+To run it yourself you need Node.js 20 or newer:
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
-npm run preview    # serve the build on http://localhost:4173
 ```
 
-### Updating the data
+Refreshing the data each semester needs Python; the steps are in [data/DATA_SOURCES.md](data/DATA_SOURCES.md) and
+`scripts/build_all.py`.
 
-Dining hours and bus schedules change every semester. To refresh everything:
+## What's next
 
-```bash
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt     # macOS/Linux: .venv/bin/python
-.venv/Scripts/python scripts/fetch_sources.py              # downloads OSM, GTFS and TTU pages
-.venv/Scripts/python scripts/fetch_lidar.py                # building heights (one-off ~320 MB download, cached)
-.venv/Scripts/python scripts/build_all.py                  # rebuilds public/data
-npm run build
-```
+If enough people find it useful, I'd like to turn it into a dynamic site with a database, where people can leave
+feedback on places, mark events on the map and similar things.
 
-After that, read `data/reports/dining_matching.md` to catch new or closed dining spots, and update the hand-written
-files in `data/curated/` (dining list, holiday notices, housing list, building corrections). A new bus feed needs no
-manual changes.
+## Data and accuracy
 
-### Deploying
-
-```bash
-npx wrangler@4 login
-npm run deploy
-```
-
-Any static host works; just upload `dist/`.
-
-## Where the data comes from
+Everything comes from public sources, and it's close but not exact. Treat it as a friendly reference and double-check
+anything important with the official sources.
 
 | What | Source |
 |---|---|
-| Buildings, paths, footbridges, trees, parking lots, apartment outlines | OpenStreetMap (ODbL) |
-| Building heights | USGS 3D Elevation Program LiDAR, 2018 (public domain) |
-| Off-campus places (Food and Around tabs) | OpenStreetMap (ODbL); walk times and bus routes computed |
-| Rec Center, Urbanovsky Park, Leisure Pool details | TTU University Recreation web pages |
-| Positions of the seal, Entrance Fountain, Memorial Circle and statues | OpenStreetMap (Masked Rider: Wikipedia, approximate; flagpole spots estimated from photos) |
+| Buildings, paths, trees, parking lots, off-campus places | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) |
+| Building heights | USGS 3D Elevation Program laser scan, 2018 (public domain) |
+| Bus routes and schedules | Citibus GTFS feed |
+| Dining, Raider Ride, housing list, Rec details | Texas Tech's public web pages |
+| Building numbers | TTU main campus map, 2018 |
 | Background map | OpenFreeMap / OpenMapTiles |
-| Bus routes and schedules | Citibus GTFS feed via Trillium (no licence stated; used with credit) |
-| Dining, Raider Ride, off-campus housing list | Texas Tech's public web pages |
-| Building numbers | TTU Main Campus map, 2018 revision |
 
-The full list with dates and caveats is in [data/DATA_SOURCES.md](data/DATA_SOURCES.md). The OpenStreetMap-derived
-files in this repo are available under the ODbL, like the data they come from.
+- Most heights are measured. Buildings finished after 2018 weren't in the scan, so they use an estimate, and each
+  building's panel says which.
+- Roofs are drawn flat, and the cars, people and statues are just for fun.
+- Bus times are the published schedule, not live tracking.
+- Off-campus places come from OpenStreetMap, so a new or closed place may be missing or still listed.
 
-## Project layout
+The full list, with dates and caveats, is in [data/DATA_SOURCES.md](data/DATA_SOURCES.md), and the checks are in
+[data/reports/data_quality.md](data/reports/data_quality.md). The OpenStreetMap-derived files here are under the
+ODbL, like the data they come from. Spot something wrong? Open an issue, or fix it in OpenStreetMap and it'll show up
+after the next data refresh.
 
-```
-src/map/         map setup, the 3D fun layer, map style
-src/components/  the panel: Today, Explore, Food, Around, Bus, Route, place panels, search
-src/lib/         schedule storage, bus planner, walking router, opening hours, search, dates
-scripts/         Python data pipeline
-data/curated/    hand-checked facts (dining, notices, housing, corrections)
-data/reports/    comparisons and the data quality report
-public/data/     what the browser loads
-```
+---
 
-## Ideas for later
-
-- Heights for the buildings finished after 2018, once a newer scan is available.
-- Building entrances, so directions end at a door instead of the middle of a building.
-- Exporting your schedule to a phone calendar.
-- Live bus locations, if Citibus ever publishes an open real-time feed.
+Not affiliated with Texas Tech University, Citibus or any other organization. Names and trademarks belong to their
+owners. The horse-and-rider drawing on the loading screen was made for this project; it isn't an official logo.

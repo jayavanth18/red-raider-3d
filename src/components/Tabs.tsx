@@ -20,9 +20,9 @@ const ESSENTIALS: { name: string; why: string }[] = [
   { name: 'Housing Services', why: 'University Student Housing' },
 ];
 
-export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, onTab, hasSchedule }: {
+export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, onTab }: {
   d: AppData; layers: LayerState; setLayers: (l: LayerState) => void; focus: Set<Category>; setFocus: (s: Set<Category>) => void;
-  onSelect: (s: Selection) => void; onTab: (t: string) => void; hasSchedule?: boolean;
+  onSelect: (s: Selection) => void; onTab: (t: string) => void;
 }) {
   const byName = useMemo(() => {
     const m = new Map<string, string>();
@@ -37,12 +37,6 @@ export function ExploreTab({ d, layers, setLayers, focus, setFocus, onSelect, on
   const dineBuildings = Object.keys(d.dining.by_building).length;
   return (
     <div className="panel-body">
-      {!hasSchedule && (
-        <button className="promo" onClick={() => onTab('today')}>
-          <b>Add your classes</b>
-          <span>Get leave-by times, walks between buildings and food open in your breaks, every day. Saved only on this device.</span>
-        </button>
-      )}
       <Section title="New to Texas Tech? Start here">
         <ul className="essentials">
           {ESSENTIALS.map((e) => {

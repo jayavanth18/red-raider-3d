@@ -10,6 +10,7 @@ import { DirectionsTab, type DirState } from './components/Directions';
 import { AboutTab } from './components/About';
 import { AroundTab } from './components/Nearby';
 import { TodayTab } from './components/Today';
+import { Splash } from './components/Splash';
 import { ArtPanel, ParkingPanel, ParkingTab } from './components/Parking';
 import { initials } from './components/ui';
 import { Icon, type IconName } from './components/icons';
@@ -18,12 +19,12 @@ import { decodeShare, loadSchedule, saveSchedule, type ClassItem, type Schedule 
 // Six tabs in the bar; housing, parking and about are views opened from Explore / Around / the header.
 type Tab = 'today' | 'explore' | 'food' | 'around' | 'bus' | 'directions' | 'housing' | 'parking' | 'about';
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
-  { id: 'today', label: 'Today', icon: 'today' },
   { id: 'explore', label: 'Explore', icon: 'explore' },
   { id: 'food', label: 'Food', icon: 'food' },
   { id: 'around', label: 'Around', icon: 'around' },
   { id: 'bus', label: 'Bus', icon: 'bus' },
   { id: 'directions', label: 'Route', icon: 'route' },
+  { id: 'today', label: 'My day', icon: 'today' },
 ];
 const PARENT: Partial<Record<Tab, Tab>> = { housing: 'explore', parking: 'explore', about: 'explore' };
 
@@ -70,8 +71,8 @@ export default function App() {
   const [sched, setSchedState] = useState<Schedule>(loadSchedule);
   const setSched = useCallback((s: Schedule) => { setSchedState(s); saveSchedule(s); }, []);
   const [shared, setShared] = useState<ClassItem[] | null>(sharedFromHash);
-  // returning students with a schedule land on Today; everyone else starts on Explore
-  const [tab, setTab] = useState<Tab>(() => (shared || loadSchedule().classes.length ? 'today' : 'explore'));
+  // everyone starts on Explore; a shared day link opens My day so it can be imported
+  const [tab, setTab] = useState<Tab>(() => (shared ? 'today' : 'explore'));
   const [foodSeg, setFoodSeg] = useState<'campus' | 'off'>('campus');
   const [stack, setStack] = useState<Selection[]>([]);
   const [sheetOpen, setSheetOpen] = useState(true);
@@ -286,7 +287,7 @@ export default function App() {
   } else {
     const up = () => openTab(PARENT[tab] ?? 'explore');
     body = tab === 'today' ? <TodayTab d={data} sched={sched} setSched={setSched} shared={shared} clearShared={() => { setShared(null); history.replaceState(null, '', location.pathname + location.search); }} onSelect={select} onDirections={routeBetween} draw={draw} />
-      : tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => openTab(t as Tab)} hasSchedule={sched.classes.length > 0} />
+      : tab === 'explore' ? <ExploreTab d={data} layers={layers} setLayers={setLayers} focus={focus} setFocus={setFocus} onSelect={select} onTab={(t) => openTab(t as Tab)} />
       : tab === 'food' ? <FoodTab d={data} seg={foodSeg} setSeg={setFoodSeg} onSelect={select} />
       : tab === 'around' ? <AroundTab d={data} group={aroundGroup} setGroup={setAroundGroup} onSelect={select} onOpen={(v) => openTab(v)} />
       : tab === 'housing' ? <HousingTab d={data} onSelect={select} onBack={up} />
@@ -303,7 +304,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand-row">
           <div className="brand" onClick={() => { setStack([]); setTab('explore'); mapRef.current?.resetView(); }} role="button" tabIndex={0} aria-label="Reset view">
-            <span className="logo" aria-hidden>RR</span><span><b>Red Raider 3D</b><small>Unofficial Texas Tech campus guide</small></span>
+            <span className="logo" aria-hidden>RR</span><span><b>Red Raider 3D</b><small>Texas Tech · Lubbock, TX</small></span>
           </div>
           <button className={`about-btn ${tab === 'about' && !sel ? 'on' : ''}`} onClick={() => openTab('about')} aria-label="About this map" title="About this map"><Icon name="info" /></button>
         </div>
@@ -316,7 +317,6 @@ export default function App() {
             <button key={t.id} role="tab" aria-selected={!sel && activeTab === t.id} className={!sel && activeTab === t.id ? 'on' : ''}
               onClick={() => { if (t.id === 'around' && tab === 'around') setAroundGroup(null); openTab(t.id); }}>
               <Icon name={t.icon} />{t.label}
-              {t.id === 'today' && sched.classes.length === 0 && <span className="tab-dot" aria-hidden />}
             </button>
           ))}
         </nav>
@@ -334,7 +334,7 @@ export default function App() {
           <button className="pill" onClick={() => setLayers({ ...layers, live: !layers.live })} aria-pressed={layers.live}>{layers.live ? 'Hide cars & people' : 'Show cars & people'}</button>
         </div>
       )}
-      {!rendered && !err && <div className="loading" role="status">Building the 3D campus…</div>}
+      <Splash done={rendered || !!err} />
       {err && <div className="toast">{err}</div>}
     </div>
   );

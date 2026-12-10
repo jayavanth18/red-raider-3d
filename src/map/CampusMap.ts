@@ -447,14 +447,14 @@ export class CampusMap {
   }
 
   setLabels(points: { n: string; ll: LngLat; a: number }[]) {
-    (this.map.getSource('labels') as GeoJSONSource).setData({
+    (this.map.getSource('labels') as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection',
       features: points.map((p) => ({ type: 'Feature', properties: { n: p.n, a: p.a }, geometry: { type: 'Point', coordinates: p.ll } })),
     });
   }
 
   setPointSource(id: 'stops' | 'facilities' | 'food', pts: { id: string; n: string; ll: LngLat; g?: string }[]) {
-    (this.map.getSource(id) as GeoJSONSource).setData({
+    (this.map.getSource(id) as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection',
       features: pts.map((p) => ({ type: 'Feature', id: undefined, properties: { id: p.id, n: p.n, g: p.g ?? '' }, geometry: { type: 'Point', coordinates: p.ll } })),
     });
@@ -478,13 +478,13 @@ export class CampusMap {
   private liveOn = false;
 
   setHousingPoints(pts: { id: string; n: string; ll: LngLat }[]) {
-    (this.map.getSource('housing_pts') as GeoJSONSource).setData({
+    (this.map.getSource('housing_pts') as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
     });
   }
 
   setArt(pts: { id: string; n: string; ll: LngLat }[]) {
-    (this.map.getSource('art') as GeoJSONSource).setData({
+    (this.map.getSource('art') as GeoJSONSource | undefined)?.setData({
       type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { id: p.id, n: p.n }, geometry: { type: 'Point', coordinates: p.ll } })),
     });
   }
